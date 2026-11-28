@@ -1,7 +1,7 @@
 {
   "productName": "Palia Storage Viewer",
   "version": "../package.json",
-  "identifier": "Tauri.React.Vite.Typescript.antd.i18next",  
+  "identifier": "net.vpksoft.paliastorageviewer",  
   "build": {
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build",
