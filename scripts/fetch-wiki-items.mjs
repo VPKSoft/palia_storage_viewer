@@ -53,6 +53,11 @@ const EXCLUDED_SUBCATEGORIES = new Set([
     "Miscellaneous Decor",
 ]);
 
+/** Wiki categories that are wrong for a single item; the item is not put into these sub-categories. */
+const EXCLUDED_ITEM_SUBCATEGORIES = {
+    "Cozy Camp Frilly Pillow": ["Plush"],
+};
+
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const api = async params => {
@@ -315,7 +320,11 @@ const main = async () => {
     let withSubcategory = 0;
     for (const item of Object.values(items)) {
         const paths = pathsByCategory.get(item.category);
-        const found = (pageCategories[item.name] ?? []).map(c => paths?.get(c)).filter(p => p !== undefined);
+        const itemExcluded = new Set(EXCLUDED_ITEM_SUBCATEGORIES[item.name] ?? []);
+        const found = (pageCategories[item.name] ?? [])
+            .filter(c => !itemExcluded.has(c))
+            .map(c => paths?.get(c))
+            .filter(p => p !== undefined);
         // Drop a path that is a prefix of a longer one, e.g. [Decor Set] when [Decor Set, X] is present.
         const keys = found.map(p => p.join(""));
         item.subcategories = found
