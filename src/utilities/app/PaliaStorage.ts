@@ -154,3 +154,41 @@ export const readPaliaStorage = async () => (await invoke("read_palia_storage"))
  * @returns A promise to the saved storage snapshot or `null` if no storage has been saved yet.
  */
 export const loadSavedStorage = async () => (await invoke("load_saved_storage")) as StorageSnapshot | null;
+
+/** One item of the exported JSON file. */
+export type ExportItem = {
+    name: string;
+    count: number;
+    starred: boolean;
+};
+
+/**
+ * Creates the export entries of the view items. The storage and lockbox amounts of the same item and star quality are
+ * combined into one entry.
+ * @param items The view items.
+ * @returns The export entries sorted by name, normal before starred.
+ */
+export const toExportItems = (items: ViewItem[]): ExportItem[] => {
+    const byKey = new Map<string, ExportItem>();
+    for (const item of items) {
+        const starred = item.qualityStars > 0;
+        const key = `${item.name}/${starred}`;
+        const existing = byKey.get(key);
+        if (existing) {
+            existing.count += item.amount;
+        } else {
+            byKey.set(key, { name: item.name, count: item.amount, starred });
+        }
+    }
+    return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name) || Number(a.starred) - Number(b.starred));
+};
+
+/**
+ * Writes the export entries as a JSON array to a file.
+ * @param path The file to write.
+ * @param items The entries to export.
+ * @returns A promise that resolves when the file has been written.
+ */
+export const exportStorage = async (path: string, items: ExportItem[]) => {
+    await invoke("export_storage", { path, items });
+};

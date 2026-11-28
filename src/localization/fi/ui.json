@@ -49,5 +49,10 @@
     "openWikiClick": "Napsauta avataksesi tavaran palia.wiki.gg-sivustolla",
     "savedStorageShown": "Näytetään {{time}} tallennettu varasto. Käynnistä Palia ja lue varasto uudelleen nähdäksesi nykyisen varaston.",
     "savedStorageShownNoTime": "Näytetään tallennettu varasto. Käynnistä Palia ja lue varasto uudelleen nähdäksesi nykyisen varaston.",
-    "readAt": "Luettu {{time}}"
+    "readAt": "Luettu {{time}}",
+    "exportMenu": "Vie JSON-tiedostoon...",
+    "exportTooltip": "Vie varaston esineet JSON-tiedostoon",
+    "exportNothing": "Vietäviä esineitä ei ole. Päivitä varasto ensin.",
+    "exportDone": "Esineet vietiin tiedostoon {{path}}.",
+    "exportFailed": "Vienti epäonnistui: {{error}}"
 }

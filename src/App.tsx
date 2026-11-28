@@ -1,3 +1,4 @@
+import { save } from "@tauri-apps/plugin-dialog";
 import { type } from "@tauri-apps/plugin-os";
 import { exit } from "@tauri-apps/plugin-process";
 import { Drawer } from "antd";
@@ -17,7 +18,14 @@ import { AppMenu } from "./menu/AppMenu";
 import { AppMenuToolbar } from "./menu/AppMenuToolbar";
 import { appMenuItems, type MenuKeys } from "./menu/MenuItems";
 import { useNotify } from "./utilities/app/Notify";
-import { loadSavedStorage, readPaliaStorage, type StorageSnapshot, toViewItems } from "./utilities/app/PaliaStorage";
+import {
+    exportStorage,
+    loadSavedStorage,
+    readPaliaStorage,
+    type StorageSnapshot,
+    toExportItems,
+    toViewItems,
+} from "./utilities/app/PaliaStorage";
 import { useSettings, type ViewMode } from "./utilities/app/Settings";
 
 type AppProps = CommonProps;
@@ -115,6 +123,27 @@ const App = ({ className }: AppProps) => {
             });
     }, [notification]);
 
+    // Saves the storage items as a JSON array to a file the user chooses.
+    const exportItems = React.useCallback(async () => {
+        if (viewItems.length === 0) {
+            notification("info", translate("exportNothing"));
+            return;
+        }
+        try {
+            const path = await save({
+                defaultPath: "palia-storage.json",
+                filters: [{ name: "JSON", extensions: ["json"] }],
+            });
+            if (path === null) {
+                return;
+            }
+            await exportStorage(path, toExportItems(viewItems));
+            notification("success", translate("exportDone", undefined, { path }, false));
+        } catch (error: unknown) {
+            notification("error", translate("exportFailed", undefined, { error: String(error) }, false), 10);
+        }
+    }, [notification, translate, viewItems]);
+
     React.useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === "F5") {
@@ -152,6 +181,10 @@ const App = ({ className }: AppProps) => {
                     }
                     break;
                 }
+                case "exportMenu": {
+                    void exportItems();
+                    break;
+                }
                 case "exitMenu": {
                     void exit(0);
                     break;
@@ -173,7 +206,7 @@ const App = ({ className }: AppProps) => {
                 }
             }
         },
-        [refreshStorage, storageLoading]
+        [exportItems, refreshStorage, storageLoading]
     );
 
     const onPreferencesClose = React.useCallback(() => {

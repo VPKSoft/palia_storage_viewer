@@ -49,5 +49,10 @@
     "openWikiClick": "Click to open the item on palia.wiki.gg",
     "savedStorageShown": "Showing the storage saved on {{time}}. Start Palia and refresh to read the current storage.",
     "savedStorageShownNoTime": "Showing the saved storage. Start Palia and refresh to read the current storage.",
-    "readAt": "Read {{time}}"
+    "readAt": "Read {{time}}",
+    "exportMenu": "Export to JSON...",
+    "exportTooltip": "Export the storage items to a JSON file",
+    "exportNothing": "There are no items to export. Refresh the storage first.",
+    "exportDone": "The items were exported to {{path}}.",
+    "exportFailed": "The export failed: {{error}}"
 }
