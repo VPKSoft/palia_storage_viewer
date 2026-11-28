@@ -14,7 +14,7 @@ mod process;
 #[cfg(windows)]
 mod unreal;
 
-/// One item type in one storage pool with its total amount.
+/// One item type of one star quality in one storage pool with its total amount.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StorageItem {
@@ -22,6 +22,8 @@ pub struct StorageItem {
     pub pool: String,
     /// The game's item asset name, e.g. `DA_ItemType_Wood_Magicwood`.
     pub asset_name: String,
+    /// The star quality of the stacks (`ItemMetaData.QualityStars`); 0 = no star.
+    pub quality_stars: u8,
     /// The in-game display name, empty if the item definition is not loaded.
     pub display_name: String,
     /// The in-game description.
@@ -128,10 +130,11 @@ pub fn read_storage(state: &PaliaState) -> StorageSnapshot {
 
 /// Game type names whose reflection data is needed.
 #[cfg(windows)]
-const TYPES: [&str; 4] = [
+const TYPES: [&str; 5] = [
     "StorageComponent",
     "StoragePool",
     "ValeriaItem",
+    "ItemMetaData",
     "VAL_ItemTypeDefinitionAsset",
 ];
 
@@ -146,6 +149,8 @@ struct Offsets {
     item_size: u64,
     item_amount: u64,
     item_type: u64,
+    /// `ValeriaItem.MetaData` + `ItemMetaData.QualityStars`.
+    item_quality_stars: u64,
     asset_display_name: u64,
     asset_description: u64,
     asset_category: u64,
@@ -185,6 +190,8 @@ fn resolve_offsets(ue: &unreal::Unreal, types: &HashMap<String, u64>) -> Result<
         item_size: ue.struct_size(ty("ValeriaItem")?).unwrap_or(0) as u64,
         item_amount: property("ValeriaItem", "Amount")?.offset,
         item_type: property("ValeriaItem", "ItemType")?.offset,
+        item_quality_stars: property("ValeriaItem", "MetaData")?.offset
+            + property("ItemMetaData", "QualityStars")?.offset,
         asset_display_name: property("VAL_ItemTypeDefinitionAsset", "DisplayName")?.offset,
         asset_description: property("VAL_ItemTypeDefinitionAsset", "Description")?.offset,
         asset_category: category.offset,
@@ -306,9 +313,9 @@ fn read_storage_from(
             .read_bytes(data, count * item_size)
             .ok_or("The storage items could not be read")?;
 
-        // Aggregate the stacks per item type, preserving the first-seen order.
-        let mut order: Vec<String> = Vec::new();
-        let mut totals: HashMap<String, (i64, u32)> = HashMap::new();
+        // Aggregate the stacks per item type and star quality, preserving the first-seen order.
+        let mut order: Vec<(String, u8)> = Vec::new();
+        let mut totals: HashMap<(String, u8), (i64, u32)> = HashMap::new();
         for i in 0..count {
             let item = &bytes[i * item_size..(i + 1) * item_size];
             let at = |offset: u64| offset as usize;
@@ -359,8 +366,10 @@ fn read_storage_from(
                 asset_info.insert(asset_name.clone(), info);
             }
 
-            let entry = totals.entry(asset_name.clone()).or_insert_with(|| {
-                order.push(asset_name.clone());
+            let quality_stars = item[at(offsets.item_quality_stars)];
+            let key = (asset_name, quality_stars);
+            let entry = totals.entry(key.clone()).or_insert_with(|| {
+                order.push(key);
                 (0, 0)
             });
             entry.0 += amount as i64;
@@ -372,8 +381,9 @@ fn read_storage_from(
         info.amount_total = amount_total;
         info.consistent = amount_total == (item_count as i64 + item_count_unlimited as i64);
 
-        for asset_name in order {
-            let (amount, stacks) = totals[&asset_name];
+        for key in order {
+            let (amount, stacks) = totals[&key];
+            let (asset_name, quality_stars) = key;
             let info = &asset_info[&asset_name];
             snapshot.items.push(StorageItem {
                 pool: pool_name.clone(),
@@ -381,6 +391,7 @@ fn read_storage_from(
                 description: info.description.trim().to_string(),
                 game_category: info.category.clone(),
                 asset_name,
+                quality_stars,
                 amount,
                 stacks,
             });
