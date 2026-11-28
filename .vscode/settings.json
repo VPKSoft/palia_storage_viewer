@@ -1,0 +1,6 @@
+{
+  // VS Code blocks a preLaunchTask when the Problems panel has any error, even one unrelated to the
+  // task (e.g. the GitHub Actions extension failing to resolve an action version). The ui:dev task
+  // only starts Vite, and the lldb launch stops on its own if the cargo build fails.
+  "debug.onTaskErrors": "debugAnyway"
+}

@@ -17,6 +17,7 @@ target
 .vscode/*
 !.vscode/extensions.json
 !.vscode/launch.json
+!.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/tauri.code-snippets
 .DS_Store
