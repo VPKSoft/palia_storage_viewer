@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. the `change-name-owner-src/` rename script, the README's template section). The Rust library crate is `tauri_app_lib`.
+A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. the `change-name-owner-src/` rename script). The Rust library crate is `tauri_app_lib`.
 
 ## Hard constraint: read-only
 
