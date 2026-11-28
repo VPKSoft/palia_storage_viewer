@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. the placeholder updater endpoint/public key in `src-tauri/tauri.conf.json`). The Rust library crate is `tauri_app_lib`.
+A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template. The Rust library crate is `tauri_app_lib`.
 
 ## Hard constraint: read-only
 
@@ -16,7 +16,7 @@ Introduce code changes only through pull requests. Never commit or push directly
 
 ## Versioning and releases
 
-Semantic versioning; `package.json` is the source of truth and `src-tauri/tauri.conf.json` has `"version": "../package.json"`. Change the version only with `scripts/version.mjs` (via the npm scripts below) so `package-lock.json`, `src-tauri/Cargo.toml` and `Cargo.lock` stay in sync — `version-check.yml` fails otherwise. `.github/workflows/release.yml` runs on pushes to `develop`: if the tag `v<version>` does not exist it builds the Windows bundles with `tauri-apps/tauri-action`, creates the tag and publishes the release. So a feature PR that should ship also bumps the version (pre-1.0: minor for features, patch for fixes).
+Semantic versioning; `package.json` is the source of truth and `src-tauri/tauri.conf.json` has `"version": "../package.json"`. Change the version only with `scripts/version.mjs` (via the npm scripts below) so `package-lock.json`, `src-tauri/Cargo.toml` and `Cargo.lock` stay in sync — `version-check.yml` fails otherwise. `.github/workflows/release.yml` runs on pushes to `develop`: if the tag `v<version>` does not exist it builds the Windows bundles with `tauri-apps/tauri-action`, creates the tag and publishes the release with a signed `latest.json` for the in-app updater (endpoint and public key in `plugins.updater` of `tauri.conf.json`). `bundle.createUpdaterArtifacts` is on, so a full `tauri build` needs `TAURI_SIGNING_PRIVATE_KEY` (+ `_PASSWORD`); without them use `npm run test-release`. So a feature PR that should ship also bumps the version (pre-1.0: minor for features, patch for fixes).
 
 ## Commands
 
