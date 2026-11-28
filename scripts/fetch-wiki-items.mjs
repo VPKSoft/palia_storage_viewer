@@ -38,7 +38,13 @@ const INFOBOXES = {
 const SUBCATEGORY_DEPTH = 3;
 
 /** Wiki maintenance categories that are not item types; they and their sub-categories are skipped. */
-const EXCLUDED_SUBCATEGORIES = new Set(["No Modification", "Furniture Making", "Uncategorized Decor", "Decor Catalog"]);
+const EXCLUDED_SUBCATEGORIES = new Set([
+    "No Modification",
+    "Furniture Making",
+    "Uncategorized Decor",
+    "Decor Catalog",
+    "Super Lucky Prize",
+]);
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
