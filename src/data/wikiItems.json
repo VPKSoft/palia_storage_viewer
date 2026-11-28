@@ -9235,11 +9235,7 @@
   "name": "Decor Prize Bag",
   "category": "Consumable",
   "group": "",
-  "subcategories": [
-   [
-    "Zeki's Prize Wheel Prize"
-   ]
-  ],
+  "subcategories": [],
   "description": "Open to see which pirate-themed decor item you got!",
   "image": "https://palia.wiki.gg/images/thumb/Decor_Prize_Bag.png/128px-Decor_Prize_Bag.png?5f4194"
  },
@@ -12755,11 +12751,7 @@
   "name": "Fireworks Prize Bag",
   "category": "Consumable",
   "group": "",
-  "subcategories": [
-   [
-    "Zeki's Prize Wheel Prize"
-   ]
-  ],
+  "subcategories": [],
   "description": "Open to see which fireworks you got!",
   "image": "https://palia.wiki.gg/images/thumb/Fireworks_Prize_Bag.png/128px-Fireworks_Prize_Bag.png?918c3c"
  },
@@ -14814,11 +14806,7 @@
   "name": "Gold Prize Bag",
   "category": "Consumable",
   "group": "",
-  "subcategories": [
-   [
-    "Zeki's Prize Wheel Prize"
-   ]
-  ],
+  "subcategories": [],
   "description": "Open to see how much gold you got!",
   "image": "https://palia.wiki.gg/images/thumb/Gold_Prize_Bag.png/128px-Gold_Prize_Bag.png?9c374f"
  },
@@ -19123,11 +19111,7 @@
   "name": "Ingredients Prize Bag",
   "category": "Consumable",
   "group": "",
-  "subcategories": [
-   [
-    "Zeki's Prize Wheel Prize"
-   ]
-  ],
+  "subcategories": [],
   "description": "Open to see which cooking ingredients you got!",
   "image": "https://palia.wiki.gg/images/thumb/Ingredients_Prize_Bag.png/128px-Ingredients_Prize_Bag.png?12fa26"
  },
@@ -23032,11 +23016,7 @@
   "name": "Lucky Coin Prize Bag",
   "category": "Consumable",
   "group": "",
-  "subcategories": [
-   [
-    "Zeki's Prize Wheel Prize"
-   ]
-  ],
+  "subcategories": [],
   "description": "Open to see how many lucky coins you got!",
   "image": "https://palia.wiki.gg/images/thumb/Lucky_Coin_Prize_Bag.png/128px-Lucky_Coin_Prize_Bag.png?ec409b"
  },
@@ -30076,11 +30056,7 @@
   "name": "Plushie Prize Bag",
   "category": "Consumable",
   "group": "",
-  "subcategories": [
-   [
-    "Zeki's Prize Wheel Prize"
-   ]
-  ],
+  "subcategories": [],
   "description": "Open to see which giant plushie you got!",
   "image": "https://palia.wiki.gg/images/thumb/Plushie_Prize_Bag.png/128px-Plushie_Prize_Bag.png?da8edf"
  },
