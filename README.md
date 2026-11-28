@@ -26,6 +26,16 @@ The application is, and will stay, read-only:
 
 Contributions that change the game's memory, automate gameplay or read data beyond the player's own storage (for example world objects or other players) will not be accepted.
 
+## Versioning and releases
+
+The application follows [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`). While the version is `0.x`, new features bump the minor version and fixes the patch version.
+
+* The version is kept in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml` and `Cargo.lock`; `src-tauri/tauri.conf.json` reads it from `package.json`. Change it only with the version script so the files stay in sync:
+  * `npm run bump-version -- minor` (or `major` / `patch`)
+  * `npm run set-version -- 1.2.3`
+  * `npm run check-version` checks that all files agree (also run in CI by [version-check.yml](.github/workflows/version-check.yml)).
+* Bump the version in a pull request. When a version that has no `v<version>` tag yet reaches `develop`, the [release workflow](.github/workflows/release.yml) builds the Windows installers (MSI and NSIS setup) with [tauri-action](https://github.com/tauri-apps/tauri-action), creates the tag and publishes a GitHub release with generated release notes. A version with a pre-release part (`1.0.0-rc.1`) is published as a pre-release; note that the MSI bundler only accepts a numeric pre-release identifier (`1.0.0-1`).
+
 ## Licenses
 
 * The source code is licensed under the [MIT License](LICENSE).
