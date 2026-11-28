@@ -1,0 +1,54 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. `productName: "TauriTemplate"` in `src-tauri/tauri.conf.json`, the package name `tauri_template`, the `change-name-owner-src/` rename script, the README's template section). The Rust library crate is `tauri_app_lib`.
+
+## Hard constraint: read-only
+
+The app must never modify the game process. `scripts/check-read-only.mjs` (run in CI on every push/PR by `.github/workflows/read-only-guard.yml`) fails if `src`, `src-tauri/src`, `src-tauri/examples`, `build.rs` or `src-tauri/Cargo.toml` mention any forbidden identifier (`WriteProcessMemory`, `VirtualAllocEx`, `CreateRemoteThread`, `OpenThread`, `LoadLibrary`, `PROCESS_VM_WRITE`, `PROCESS_ALL_ACCESS`, `Win32_System_LibraryLoader`, …) — even in comments. The process is opened with only `PROCESS_VM_READ | PROCESS_QUERY_INFORMATION` (`src-tauri/src/palia/process.rs`). Do not add features that write memory, automate gameplay, or read beyond the player's own storage (world objects, other players).
+
+## Workflow: changes only via pull requests
+
+Introduce code changes only through pull requests. Never commit or push directly to `develop` (the default branch) or `main`: create a feature branch from `develop`, commit there, push it and open a PR against `develop`.
+
+## Commands
+
+```powershell
+npm install                 # frontend deps
+npm run tauri dev           # run the app (Vite on :1420 + Tauri)
+npm run lint                # biome lint + format + check (CI uses `npx biome ci`)
+npm run lint-fix            # apply Biome fixes
+npm run check-read-only     # the read-only guard
+npm run build               # tsc + vite build (frontend type check)
+npm run test-release        # tauri build --no-bundle (no signing key needed)
+npm run update-wiki-items   # regenerate src/data/wikiItems.json from palia.wiki.gg
+./run-ci-checks.ps1 -SkipInstall -NoBundle   # run all CI checks locally
+```
+
+Backend diagnostics without the UI (in `src-tauri`, needs Palia running):
+
+```powershell
+cargo run --release --example dump_storage
+cargo run --release --example dump_storage -- --json out.json
+```
+
+There are no automated tests. Biome only covers `src/**/*.ts(x)` (4-space indent, 120 columns, LF); Rust uses standard `cargo fmt`/`cargo clippy`. CI uses Node 26.
+
+## Architecture
+
+**Backend → frontend flow.** The frontend calls the Tauri command `read_palia_storage` (`src-tauri/src/lib.rs`) only when the user presses Refresh / F5. The command runs `palia::read_storage` on the blocking pool and returns a `StorageSnapshot` (serde `camelCase`). Its TypeScript mirror lives in `src/utilities/app/PaliaStorage.ts`; keep the two in sync when changing fields. Other commands: `load_settings` / `save_settings` (`src-tauri/src/config.rs` ↔ `src/utilities/app/Settings.ts`).
+
+**Memory reader (`src-tauri/src/palia/`, Windows-only via `#[cfg(windows)]`; other platforms return an error snapshot):**
+- `process.rs` — finds the `PaliaClient*-Win64-Shipping.exe` process, reads memory and enumerates regions.
+- `unreal.rs` — minimal UE5 memory model. The FName pool and the UObject array are located by **scanning** (`locate_globals`), not hard-coded addresses. Only engine-level layouts (UObject, UStruct, FField/FProperty, UEnum, FText) are hard-coded constants at the top of the file.
+- `mod.rs` — `scan` walks every object once to collect the reflection types in `TYPES`, all `StorageComponent` instances and loaded `VAL_ItemTypeDefinitionAsset`s; `resolve_offsets` resolves game-level field offsets **at runtime from reflection data**, so most game patches need no code changes. The local player's component is picked as the one with the most items. The scan result (`Session`) is cached in `PaliaState` and reused while the PID stays the same. `StoragePoolInfo.consistent` flags reads that raced with the game updating storage (the UI should suggest a retry).
+- Items are aggregated per pool (`Primary`/`Lockbox`) + asset name + star quality, so starred and normal stacks are separate entries.
+
+**Frontend.** `src/App.tsx` hosts the custom title bar, menu/toolbar (`src/menu/`) and `src/components/storage/StorageView.tsx` (cards, Fuse.js search over name/category/description, category/pool filters, sorting). `toViewItems` joins backend items with the bundled wiki catalog `src/data/wikiItems.json` by normalized display name; it falls back to the game category enum and a name derived from the asset name. Item images are hot-linked from palia.wiki.gg, not bundled.
+
+**Localization.** i18next with `en` and `fi`, each split into `ui.json`, `messages.json`, `settings.json` under `src/localization/`. Add new keys to every locale. The `rust_i18n_transform` tool is template tooling; the backend does not use rust-i18n currently.
+
+**Data licensing.** `src/data/wikiItems.json` is CC BY-SA 4.0 (Palia Wiki contributors, see `src/data/LICENSE.md`); code is MIT.

@@ -43,5 +43,8 @@
     "stacks": "{{count}} stacks",
     "openWiki": "Open the item on palia.wiki.gg",
     "wikiAttribution": "Item images and categories: palia.wiki.gg contributors, CC BY-SA 4.0",
-    "disclaimer": "Unofficial fan app, not affiliated with the makers of Palia. Read-only; use at your own risk."
+    "disclaimer": "Unofficial fan app, not affiliated with the makers of Palia. Read-only; use at your own risk.",
+    "viewCards": "Card view",
+    "viewIcons": "Icon view",
+    "openWikiClick": "Click to open the item on palia.wiki.gg"
 }
