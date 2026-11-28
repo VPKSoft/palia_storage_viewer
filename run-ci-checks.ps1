@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Mirrors the jobs in .github/workflows:
+      - read-only-guard.yml       -> node scripts/check-read-only.mjs
       - biome-lint.yml            -> biome ci
       - main-lint-test-deploy.yml -> npm ci, npm run lint, npm run tauri build
 
@@ -110,6 +111,9 @@ if (-not $SkipInstall) {
 }
 
 if (-not $failed) {
+    # read-only-guard.yml: the application must only read the game's memory
+    if (-not (Invoke-CiStep 'Read-only guard' { node scripts/check-read-only.mjs })) { $failed = $true }
+
     # biome-lint.yml: Run Biome
     if (-not (Invoke-CiStep 'Biome code quality (biome ci)' { npx --no-install biome ci })) { $failed = $true }
 

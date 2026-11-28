@@ -299,7 +299,10 @@ const StorageViewComponent = ({
                 )}
             </Spin>
 
-            <div className="StorageView-attribution StorageView-muted">{translate("wikiAttribution")}</div>
+            <div className="StorageView-footer StorageView-muted">
+                <span>{translate("disclaimer")}</span>
+                <span>{translate("wikiAttribution")}</span>
+            </div>
         </div>
     );
 };
@@ -418,9 +421,12 @@ const StorageView = styled(StorageViewComponent)`
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
-    .StorageView-attribution {
+    .StorageView-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 16px;
         font-size: 11px;
-        text-align: right;
     }
 `;
 

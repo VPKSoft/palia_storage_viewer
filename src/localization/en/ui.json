@@ -42,5 +42,6 @@
     "readInfo": "PID {{pid}}, read in {{ms}} ms",
     "stacks": "{{count}} stacks",
     "openWiki": "Open the item on palia.wiki.gg",
-    "wikiAttribution": "Item images and categories: palia.wiki.gg contributors, CC BY-SA 4.0"
+    "wikiAttribution": "Item images and categories: palia.wiki.gg contributors, CC BY-SA 4.0",
+    "disclaimer": "Unofficial fan app, not affiliated with the makers of Palia. Read-only; use at your own risk."
 }

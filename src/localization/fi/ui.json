@@ -42,5 +42,6 @@
     "readInfo": "PID {{pid}}, luettu {{ms}} ms:ssa",
     "stacks": "{{count}} pinoa",
     "openWiki": "Avaa tavara palia.wiki.gg-sivustolla",
-    "wikiAttribution": "Tavaroiden kuvat ja kategoriat: palia.wiki.gg:n kirjoittajat, CC BY-SA 4.0"
+    "wikiAttribution": "Tavaroiden kuvat ja kategoriat: palia.wiki.gg:n kirjoittajat, CC BY-SA 4.0",
+    "disclaimer": "Epävirallinen fanisovellus, ei Palian tekijöiden tekemä. Vain luku; käyttö omalla vastuulla."
 }
