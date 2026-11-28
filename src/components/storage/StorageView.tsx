@@ -2,7 +2,7 @@ import type { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { faBoxOpen, faGrip, faRotate, faStar, faTableCellsLarge } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { open } from "@tauri-apps/plugin-shell";
-import { Alert, Button, Empty, Input, Popover, Segmented, Select, Spin, Tooltip } from "antd";
+import { Alert, Button, Empty, Input, Popover, Segmented, Select, Spin, Tooltip, TreeSelect } from "antd";
 import classNames from "classnames";
 import Fuse from "fuse.js";
 import * as React from "react";
@@ -19,6 +19,78 @@ type PoolFilter = "all" | "Primary" | "Lockbox";
 const STAR_COLOR = "#f5b301";
 type QualityFilter = "all" | "starred" | "normal";
 type SortMode = "relevance" | "amount" | "name" | "category";
+
+/** Separates the levels of a category tree key, e.g. `Decor␟Decor Set␟Aristocrat's Decor`. */
+const CATEGORY_SEPARATOR = "";
+
+/** A node of the category filter tree. */
+type CategoryNode = {
+    value: string;
+    title: string;
+    /** The node name without the item count, used by the dropdown search. */
+    name: string;
+    children?: CategoryNode[];
+};
+
+/**
+ * Gets the category tree keys of an item: the category itself and every prefix of its sub-category paths.
+ * @param item The item.
+ * @returns The keys, e.g. `["Decor", "Decor␟Decor Set", "Decor␟Decor Set␟Aristocrat's Decor"]`.
+ */
+const categoryKeys = (item: ViewItem) => {
+    const keys = new Set<string>([item.category]);
+    for (const path of item.subcategories) {
+        let key = item.category;
+        for (const part of path) {
+            key = `${key}${CATEGORY_SEPARATOR}${part}`;
+            keys.add(key);
+        }
+    }
+    return keys;
+};
+
+/**
+ * Builds the category filter tree from the items, with the item count of each node.
+ * @param items The items.
+ * @returns The root nodes sorted by name.
+ */
+const buildCategoryTree = (items: ViewItem[]): CategoryNode[] => {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+        for (const key of categoryKeys(item)) {
+            counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
+    }
+    const roots: CategoryNode[] = [];
+    const nodes = new Map<string, CategoryNode>();
+    // Fewer levels first, so every parent exists before its children.
+    const keys = [...counts.keys()].sort(
+        (a, b) => a.split(CATEGORY_SEPARATOR).length - b.split(CATEGORY_SEPARATOR).length
+    );
+    for (const key of keys) {
+        const separator = key.lastIndexOf(CATEGORY_SEPARATOR);
+        const name = key.slice(separator + 1);
+        const node: CategoryNode = { value: key, name, title: `${name} (${counts.get(key)})` };
+        nodes.set(key, node);
+        const parent = separator < 0 ? undefined : nodes.get(key.slice(0, separator));
+        if (parent === undefined) {
+            roots.push(node);
+        } else {
+            parent.children ??= [];
+            parent.children.push(node);
+        }
+    }
+    const sortNodes = (list: CategoryNode[]) => {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+        for (const node of list) {
+            if (node.children) {
+                sortNodes(node.children);
+            }
+        }
+    };
+    sortNodes(roots);
+    return roots;
+};
 
 /**
  * The props for the {@link StorageView} component.
@@ -80,15 +152,7 @@ const StorageViewComponent = ({
 
     const fuse = React.useMemo(() => new Fuse(items, fuseOptions), [items]);
 
-    const categoryOptions = React.useMemo(() => {
-        const counts = new Map<string, number>();
-        for (const item of items) {
-            counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
-        }
-        return [...counts.entries()]
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([category, count]) => ({ value: category, label: `${category} (${count})` }));
-    }, [items]);
+    const categoryTree = React.useMemo(() => buildCategoryTree(items), [items]);
 
     const visibleItems = React.useMemo(() => {
         const query = search.trim();
@@ -100,8 +164,10 @@ const StorageViewComponent = ({
             result = result.filter(i => i.qualityStars > 0 === (quality === "starred"));
         }
         if (categories.length > 0) {
-            const selected = new Set(categories);
-            result = result.filter(i => selected.has(i.category));
+            result = result.filter(i => {
+                const keys = categoryKeys(i);
+                return categories.some(c => keys.has(c));
+            });
         }
         switch (sortMode === "relevance" && query.length === 0 ? "amount" : sortMode) {
             case "amount": {
@@ -148,15 +214,18 @@ const StorageViewComponent = ({
                     value={search}
                     onChange={onSearchChange}
                 />
-                <Select
+                <TreeSelect<string[]>
                     className="StorageView-categories"
-                    mode="multiple"
+                    multiple
                     allowClear
+                    showSearch={{ treeNodeFilterProp: "name" }}
                     maxTagCount="responsive"
                     placeholder={translate("categoryPlaceholder")}
-                    options={categoryOptions}
+                    treeData={categoryTree}
                     value={categories}
                     onChange={setCategories}
+                    listHeight={400}
+                    popupMatchSelectWidth={320}
                 />
                 <Segmented<PoolFilter>
                     value={pool}

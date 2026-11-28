@@ -6,6 +6,11 @@
  * For each item the infobox `category`, `desc` and `image` fields are read and the image file is
  * resolved to a 128px thumbnail URL.
  *
+ * The sub-categories come from the wiki category tree below Category:Items: for an item whose infobox
+ * category is e.g. `Decor`, every (non-hidden) wiki category of the item page that is a descendant of
+ * Category:Decor (at most SUBCATEGORY_DEPTH levels deep) is stored as a path, e.g.
+ * `["Decor Set", "Aristocrat's Decor"]`.
+ *
  * Usage: node scripts/fetch-wiki-items.mjs
  */
 import { writeFile, mkdir } from "node:fs/promises";
@@ -29,6 +34,9 @@ const INFOBOXES = {
     RanchingInfobox: "Ranching",
 };
 
+/** How many category levels below the item category are followed. */
+const SUBCATEGORY_DEPTH = 3;
+
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const api = async params => {
@@ -38,10 +46,12 @@ const api = async params => {
         if (response.ok) {
             return response.json();
         }
-        if (attempt >= 5) {
+        if (attempt >= 8) {
             throw new Error(`${response.status} ${response.statusText} for ${url}`);
         }
-        await sleep(1000 * attempt);
+        // Honor Retry-After when the wiki rate-limits (429), otherwise back off progressively.
+        const retryAfter = Number(response.headers.get("retry-after"));
+        await sleep(retryAfter > 0 ? retryAfter * 1000 : 2000 * attempt);
     }
 };
 
@@ -78,6 +88,87 @@ const listItemPages = async template => {
         await sleep(250);
     }
     return titles;
+};
+
+/** Runs a query and follows its continuation, merging the `categories` of the returned pages. */
+const queryPageCategories = async titles => {
+    const result = {};
+    let cont = {};
+    for (;;) {
+        const data = await api({
+            action: "query",
+            prop: "categories",
+            clshow: "!hidden",
+            cllimit: "max",
+            titles: titles.join("|"),
+            ...cont,
+        });
+        for (const page of data.query.pages) {
+            result[page.title] ??= [];
+            for (const category of page.categories ?? []) {
+                result[page.title].push(category.title.replace(/^Category:/, ""));
+            }
+        }
+        if (!data.continue) {
+            break;
+        }
+        cont = data.continue;
+        await sleep(250);
+    }
+    return result;
+};
+
+const subcategoryCache = new Map();
+
+/** Lists the direct sub-categories of a category (names without the `Category:` prefix). */
+const listSubcategories = async category => {
+    if (subcategoryCache.has(category)) {
+        return subcategoryCache.get(category);
+    }
+    const names = [];
+    let cont = {};
+    for (;;) {
+        const data = await api({
+            action: "query",
+            list: "categorymembers",
+            cmtitle: `Category:${category}`,
+            cmtype: "subcat",
+            cmlimit: "500",
+            ...cont,
+        });
+        names.push(...data.query.categorymembers.map(m => m.title.replace(/^Category:/, "")));
+        if (!data.continue) {
+            break;
+        }
+        cont = data.continue;
+        await sleep(250);
+    }
+    subcategoryCache.set(category, names);
+    await sleep(500);
+    return names;
+};
+
+/**
+ * Walks the category tree below a category breadth-first.
+ * @returns A map from each descendant category to its shortest path below `root` (root excluded).
+ */
+const categoryPaths = async root => {
+    const paths = new Map();
+    let level = [[root, []]];
+    for (let depth = 0; depth < SUBCATEGORY_DEPTH && level.length > 0; depth++) {
+        const next = [];
+        for (const [category, path] of level) {
+            for (const sub of await listSubcategories(category)) {
+                if (sub !== root && !paths.has(sub)) {
+                    const subPath = [...path, sub];
+                    paths.set(sub, subPath);
+                    next.push([sub, subPath]);
+                }
+            }
+        }
+        level = next;
+    }
+    return paths;
 };
 
 /** Extracts the top-level `name = value` parameters of the first `{{ItemInfobox ...}}` call. */
@@ -180,6 +271,7 @@ const main = async () => {
                 name: page.title,
                 category: plain(infobox.category) || INFOBOXES[template] || "",
                 group: plain(infobox.group ?? infobox.type),
+                subcategories: [],
                 description: plain(infobox.desc ?? infobox.description),
                 imageFile: image.split(/[|,]/)[0].trim(),
                 image: "",
@@ -189,6 +281,35 @@ const main = async () => {
         await sleep(250);
     }
     console.log();
+
+    // Sub-categories from the wiki category tree.
+    const pageCategories = {};
+    for (const batch of chunks(Object.keys(items), 50)) {
+        Object.assign(pageCategories, await queryPageCategories(batch));
+        process.stdout.write(".");
+        await sleep(250);
+    }
+    console.log();
+    const pathsByCategory = new Map();
+    for (const category of new Set(Object.values(items).map(i => i.category).filter(c => c))) {
+        pathsByCategory.set(category, await categoryPaths(category));
+        process.stdout.write(".");
+    }
+    console.log();
+    let withSubcategory = 0;
+    for (const item of Object.values(items)) {
+        const paths = pathsByCategory.get(item.category);
+        const found = (pageCategories[item.name] ?? []).map(c => paths?.get(c)).filter(p => p !== undefined);
+        // Drop a path that is a prefix of a longer one, e.g. [Decor Set] when [Decor Set, X] is present.
+        const keys = found.map(p => p.join(""));
+        item.subcategories = found
+            .filter((_p, i) => !keys.some((k, j) => j !== i && (k.startsWith(`${keys[i]}`) || (k === keys[i] && j < i))))
+            .sort((a, b) => a.join("/").localeCompare(b.join("/")));
+        if (item.subcategories.length > 0) {
+            withSubcategory++;
+        }
+    }
+    console.log(`Items with a sub-category: ${withSubcategory}`);
 
     // Resolve image files to thumbnail URLs.
     const files = [...new Set(Object.values(items).map(i => `File:${i.imageFile}`))];

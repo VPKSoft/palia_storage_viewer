@@ -42,6 +42,8 @@ type WikiItem = {
     name: string;
     category: string;
     group: string;
+    /** The wiki sub-category paths below `category`, e.g. `[["Decor Set", "Aristocrat's Decor"], ["Chair"]]`. */
+    subcategories: string[][];
     description: string;
     image: string;
 };
@@ -56,6 +58,8 @@ export type ViewItem = {
     qualityStars: number;
     name: string;
     category: string;
+    /** The wiki sub-category paths below `category`; empty if the item was not found on the wiki. */
+    subcategories: string[][];
     description: string;
     amount: number;
     stacks: number;
@@ -125,6 +129,8 @@ export const toViewItems = (snapshot: StorageSnapshot): ViewItem[] =>
             qualityStars: item.qualityStars,
             name: item.displayName || wiki?.name || nameFromAsset(item.assetName),
             category: wiki?.category || gameCategory || "Unknown",
+            // The wiki sub-categories are only valid below the wiki category.
+            subcategories: wiki?.category ? (wiki.subcategories ?? []) : [],
             description: item.description || wiki?.description || "",
             amount: item.amount,
             stacks: item.stacks,
