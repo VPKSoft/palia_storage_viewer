@@ -1,5 +1,5 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faBars, faDoorOpen, faGear, faInfo, faRotate } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faDoorOpen, faFileExport, faGear, faInfo, faRotate } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import * as React from "react";
 import type { LocalizeFunction } from "../localization/Localization";
@@ -28,6 +28,12 @@ export const appToolbarItems = (
             title: localize?.("refreshMenu") ?? "Refresh storage (F5)",
             tooltipTitle: localize?.("refreshMenu") ?? "Refresh storage (F5)",
             clickActionObject: "refreshMenu",
+        },
+        {
+            icon: <FontAwesomeIcon icon={faFileExport as IconProp} />,
+            title: localize?.("exportMenu") ?? "Export to JSON...",
+            tooltipTitle: localize?.("exportTooltip") ?? "Export the storage items to a JSON file",
+            clickActionObject: "exportMenu",
         },
         "|",
         {

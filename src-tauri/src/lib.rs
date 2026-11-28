@@ -4,6 +4,7 @@ use config::{get_app_config, get_config_path, set_app_config, AppConfig};
 use palia::{PaliaState, StorageSnapshot};
 
 mod config;
+mod export;
 pub mod palia;
 mod storage_cache;
 
@@ -43,6 +44,19 @@ async fn load_saved_storage(
         .map_err(|e| e.to_string())
 }
 
+/// Saves the exported items as a JSON array to the file the user chose.
+///
+/// # Arguments
+///
+/// `path` - the file to write.
+/// `items` - the items to export.
+#[tauri::command(async)]
+async fn export_storage(path: String, items: Vec<export::ExportItem>) -> Result<(), String> {
+    tokio::task::spawn_blocking(move || export::write(&path, &items))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
 #[tokio::main]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub async fn run() {
@@ -51,12 +65,14 @@ pub async fn run() {
         tauri::Builder::default()
             .manage(Arc::new(PaliaState::default()))
             .plugin(tauri_plugin_os::init())
+            .plugin(tauri_plugin_dialog::init())
             .plugin(tauri_plugin_process::init())
             .plugin(tauri_plugin_shell::init())
             .plugin(tauri_plugin_updater::Builder::default().build())
             .invoke_handler(tauri::generate_handler![
                 read_palia_storage,
                 load_saved_storage,
+                export_storage,
                 load_settings,
                 save_settings,
             ])
@@ -72,6 +88,7 @@ pub async fn run() {
             .plugin(tauri_plugin_shell::init())
             .plugin(tauri_plugin_updater::Builder::default().build())
             .plugin(tauri_plugin_os::init())
+            .plugin(tauri_plugin_dialog::init())
             // The frontend restores the window state only when the "save window state" setting is enabled,
             // so the plugin must not restore it automatically when the window is created.
             .plugin(
@@ -82,6 +99,7 @@ pub async fn run() {
             .invoke_handler(tauri::generate_handler![
                 read_palia_storage,
                 load_saved_storage,
+                export_storage,
                 load_settings,
                 save_settings,
             ])

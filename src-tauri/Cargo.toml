@@ -1,6 +1,6 @@
 [package]
 name = "palia_storage_viewer"
-version = "0.5.0"
+version = "0.6.0"
 description = "Shows the player storage of a running Palia client by reading its memory read-only"
 authors = ["VPKSoft"]
 edition = "2021"
@@ -24,6 +24,7 @@ tauri-plugin-process = "2.4.0"
 tauri-plugin-updater = "2.14.1"
 serde_derive = "1.0.229"
 tauri-plugin-os = "2.4.0"
+tauri-plugin-dialog = "2.8.4"
 
 [target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
 tauri-plugin-window-state = "2.5.0"
