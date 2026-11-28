@@ -46,5 +46,8 @@
     "disclaimer": "Unofficial fan app, not affiliated with the makers of Palia. Read-only; use at your own risk.",
     "viewCards": "Card view",
     "viewIcons": "Icon view",
-    "openWikiClick": "Click to open the item on palia.wiki.gg"
+    "openWikiClick": "Click to open the item on palia.wiki.gg",
+    "savedStorageShown": "Showing the storage saved on {{time}}. Start Palia and refresh to read the current storage.",
+    "savedStorageShownNoTime": "Showing the saved storage. Start Palia and refresh to read the current storage.",
+    "readAt": "Read {{time}}"
 }

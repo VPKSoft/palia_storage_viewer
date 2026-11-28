@@ -5,16 +5,40 @@ use palia::{PaliaState, StorageSnapshot};
 
 mod config;
 pub mod palia;
+mod storage_cache;
 
 /// Reads the player storage from the running Palia client.
 ///
-/// The memory scan is blocking, so it runs on the blocking thread pool.
+/// The memory scan is blocking, so it runs on the blocking thread pool. A complete read is also
+/// saved as the latest known storage (see [`load_saved_storage`]).
 #[tauri::command(async)]
 async fn read_palia_storage(
     state: tauri::State<'_, Arc<PaliaState>>,
+    app_handle: tauri::AppHandle,
 ) -> Result<StorageSnapshot, String> {
     let state = Arc::clone(&state);
-    tokio::task::spawn_blocking(move || palia::read_storage(&state))
+    tokio::task::spawn_blocking(move || {
+        let snapshot = palia::read_storage(&state);
+        if snapshot.is_complete() {
+            // A failed save only means the copy is not updated; the read itself succeeded.
+            let _ = storage_cache::save(&app_handle, &snapshot);
+        }
+        snapshot
+    })
+    .await
+    .map_err(|e| e.to_string())
+}
+
+/// Loads the latest storage saved by [`read_palia_storage`], so the inventory can be shown while
+/// the Palia client is not running.
+///
+/// # Returns
+/// The saved snapshot (with `cached` set), or `None` if no storage has been saved yet.
+#[tauri::command(async)]
+async fn load_saved_storage(
+    app_handle: tauri::AppHandle,
+) -> Result<Option<StorageSnapshot>, String> {
+    tokio::task::spawn_blocking(move || storage_cache::load(&app_handle))
         .await
         .map_err(|e| e.to_string())
 }
@@ -32,6 +56,7 @@ pub async fn run() {
             .plugin(tauri_plugin_updater::Builder::default().build())
             .invoke_handler(tauri::generate_handler![
                 read_palia_storage,
+                load_saved_storage,
                 load_settings,
                 save_settings,
             ])
@@ -56,6 +81,7 @@ pub async fn run() {
             )
             .invoke_handler(tauri::generate_handler![
                 read_palia_storage,
+                load_saved_storage,
                 load_settings,
                 save_settings,
             ])

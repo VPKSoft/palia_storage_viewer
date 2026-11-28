@@ -96,8 +96,10 @@ const buildCategoryTree = (items: ViewItem[]): CategoryNode[] => {
  * The props for the {@link StorageView} component.
  */
 type StorageViewProps = {
-    /** The latest storage snapshot or `null` if the storage has not been read yet. */
+    /** The latest successfully read (or saved) storage snapshot or `null` if there is none. */
     snapshot: StorageSnapshot | null;
+    /** The latest read if it failed, otherwise `null`. */
+    readError: StorageSnapshot | null;
     /** The items of the snapshot combined with the wiki data. */
     items: ViewItem[];
     /** A value indicating whether a refresh is in progress. */
@@ -112,6 +114,7 @@ type StorageViewProps = {
 } & CommonProps;
 
 const numberFormat = new Intl.NumberFormat();
+const dateTimeFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 const compactNumberFormat = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
 const fuseOptions = {
@@ -135,6 +138,7 @@ const fuseOptions = {
 const StorageViewComponent = ({
     className, //
     snapshot,
+    readError,
     items,
     loading,
     onRefresh,
@@ -203,6 +207,9 @@ const StorageViewComponent = ({
     }, []);
 
     const inconsistent = snapshot?.pools.some(p => !p.consistent || !p.fullyLoaded) ?? false;
+    // The items are not live when they were loaded from the saved copy or the latest read failed.
+    const showingSaved = snapshot !== null && (snapshot.cached || readError !== null);
+    const readAt = snapshot !== null && snapshot.readAt > 0 ? dateTimeFormat.format(new Date(snapshot.readAt)) : "";
 
     return (
         <div className={classNames(StorageView.name, className)}>
@@ -292,19 +299,31 @@ const StorageViewComponent = ({
                 </Tooltip>
             </div>
 
-            {snapshot !== null && snapshot.error.length > 0 && (
+            {readError !== null && (readError.processFound || snapshot === null) && (
                 <Alert
                     className="StorageView-alert"
-                    type={snapshot.processFound ? "error" : "info"}
+                    type={readError.processFound ? "error" : "info"}
                     showIcon
-                    title={snapshot.processFound ? snapshot.error : translate("processNotRunning")}
+                    title={readError.processFound ? readError.error : translate("processNotRunning")}
+                />
+            )}
+            {showingSaved && (
+                <Alert
+                    className="StorageView-alert"
+                    type="info"
+                    showIcon
+                    title={
+                        readAt.length > 0
+                            ? translate("savedStorageShown", undefined, { time: readAt })
+                            : translate("savedStorageShownNoTime")
+                    }
                 />
             )}
             {inconsistent && (
                 <Alert className="StorageView-alert" type="warning" showIcon title={translate("storageInconsistent")} />
             )}
 
-            {snapshot !== null && snapshot.error.length === 0 && (
+            {snapshot !== null && (
                 <div className="StorageView-status">
                     {snapshot.pools.map(p => (
                         <span key={p.name}>
@@ -320,6 +339,7 @@ const StorageViewComponent = ({
                         })}
                     </span>
                     <span className="StorageView-muted">
+                        {readAt.length > 0 && `${translate("readAt", undefined, { time: readAt })}, `}
                         {translate("readInfo", undefined, { pid: snapshot.pid, ms: snapshot.elapsedMs })}
                     </span>
                 </div>

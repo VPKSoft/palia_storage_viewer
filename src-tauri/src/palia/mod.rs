@@ -5,9 +5,9 @@
 
 use std::collections::{HashMap, HashSet};
 use std::sync::Mutex;
-use std::time::Instant;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[cfg(windows)]
 mod process;
@@ -15,8 +15,8 @@ mod process;
 mod unreal;
 
 /// One item type of one star quality in one storage pool with its total amount.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase", default)]
 pub struct StorageItem {
     /// The pool the item is stored in (`Primary` or `Lockbox`).
     pub pool: String,
@@ -37,8 +37,8 @@ pub struct StorageItem {
 }
 
 /// Summary information of a storage pool.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase", default)]
 pub struct StoragePoolInfo {
     pub name: String,
     pub item_count: i32,
@@ -55,8 +55,8 @@ pub struct StoragePoolInfo {
 }
 
 /// The result of a storage read.
-#[derive(Debug, Clone, Serialize, Default)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase", default)]
 pub struct StorageSnapshot {
     /// `true` if a Palia client process was found.
     pub process_found: bool,
@@ -67,6 +67,30 @@ pub struct StorageSnapshot {
     /// A message describing why the storage could not be read, empty on success.
     pub error: String,
     pub elapsed_ms: u64,
+    /// When the storage was read, in milliseconds since the Unix epoch.
+    pub read_at: u64,
+    /// `true` when the snapshot was loaded from the saved copy of an earlier read instead of the
+    /// running game.
+    pub cached: bool,
+}
+
+impl StorageSnapshot {
+    /// Returns `true` when the read succeeded and the game had fully loaded the storage, so the
+    /// snapshot is worth keeping as the latest known storage.
+    pub fn is_complete(&self) -> bool {
+        self.process_found
+            && self.error.is_empty()
+            && !self.pools.is_empty()
+            && self.pools.iter().all(|p| p.fully_loaded)
+    }
+}
+
+/// The current time in milliseconds since the Unix epoch.
+fn now_millis() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or_default()
 }
 
 /// What a full memory scan found; reused by later refreshes of the same process.
@@ -104,6 +128,7 @@ pub fn read_storage(_state: &PaliaState) -> StorageSnapshot {
     let _ = &_state.cache;
     StorageSnapshot {
         error: "Reading the Palia storage is only supported on Windows.".into(),
+        read_at: now_millis(),
         ..Default::default()
     }
 }
@@ -111,7 +136,10 @@ pub fn read_storage(_state: &PaliaState) -> StorageSnapshot {
 #[cfg(windows)]
 pub fn read_storage(state: &PaliaState) -> StorageSnapshot {
     let started = Instant::now();
-    let mut snapshot = StorageSnapshot::default();
+    let mut snapshot = StorageSnapshot {
+        read_at: now_millis(),
+        ..Default::default()
+    };
 
     let Some(info) = process::find_process(is_palia_process) else {
         snapshot.error = "The Palia client is not running.".into();
