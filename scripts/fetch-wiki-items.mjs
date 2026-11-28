@@ -37,6 +37,9 @@ const INFOBOXES = {
 /** How many category levels below the item category are followed. */
 const SUBCATEGORY_DEPTH = 3;
 
+/** Wiki maintenance categories that are not item types; they and their sub-categories are skipped. */
+const EXCLUDED_SUBCATEGORIES = new Set(["No Modification", "Furniture Making"]);
+
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const api = async params => {
@@ -159,7 +162,7 @@ const categoryPaths = async root => {
         const next = [];
         for (const [category, path] of level) {
             for (const sub of await listSubcategories(category)) {
-                if (sub !== root && !paths.has(sub)) {
+                if (sub !== root && !paths.has(sub) && !EXCLUDED_SUBCATEGORIES.has(sub)) {
                     const subPath = [...path, sub];
                     paths.set(sub, subPath);
                     next.push([sub, subPath]);
