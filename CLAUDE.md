@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. the app identifier `Tauri.React.Vite.Typescript.antd.i18next` and the placeholder updater endpoint/public key in `src-tauri/tauri.conf.json`). The Rust library crate is `tauri_app_lib`.
+A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. the placeholder updater endpoint/public key in `src-tauri/tauri.conf.json`). The Rust library crate is `tauri_app_lib`.
 
 ## Hard constraint: read-only
 
@@ -45,7 +45,7 @@ There are no automated tests. Biome only covers `src/**/*.ts(x)` (4-space indent
 
 ## Architecture
 
-**Backend → frontend flow.** The frontend calls the Tauri command `read_palia_storage` (`src-tauri/src/lib.rs`) only when the user presses Refresh / F5. The command runs `palia::read_storage` on the blocking pool and returns a `StorageSnapshot` (serde `camelCase`). Its TypeScript mirror lives in `src/utilities/app/PaliaStorage.ts`; keep the two in sync when changing fields. Other commands: `load_settings` / `save_settings` (`src-tauri/src/config.rs` ↔ `src/utilities/app/Settings.ts`).
+**Backend → frontend flow.** The frontend calls the Tauri command `read_palia_storage` (`src-tauri/src/lib.rs`) only when the user presses Refresh / F5. The command runs `palia::read_storage` on the blocking pool and returns a `StorageSnapshot` (serde `camelCase`). Its TypeScript mirror lives in `src/utilities/app/PaliaStorage.ts`; keep the two in sync when changing fields. Other commands: `load_settings` / `save_settings` (`src-tauri/src/config.rs` ↔ `src/utilities/app/Settings.ts`); settings live in the app config dir, `%APPDATA%\net.vpksoft.paliastorageviewer`, which follows the `identifier` in `tauri.conf.json` (changing it orphans existing settings).
 
 **Memory reader (`src-tauri/src/palia/`, Windows-only via `#[cfg(windows)]`; other platforms return an error snapshot):**
 - `process.rs` — finds the `PaliaClient*-Win64-Shipping.exe` process, reads memory and enumerates regions.
