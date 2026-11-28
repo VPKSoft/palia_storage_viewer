@@ -14,6 +14,10 @@ The app must never modify the game process. `scripts/check-read-only.mjs` (run i
 
 Introduce code changes only through pull requests. Never commit or push directly to `develop` (the default branch) or `main`: create a feature branch from `develop`, commit there, push it and open a PR against `develop`.
 
+## Versioning and releases
+
+Semantic versioning; `package.json` is the source of truth and `src-tauri/tauri.conf.json` has `"version": "../package.json"`. Change the version only with `scripts/version.mjs` (via the npm scripts below) so `package-lock.json`, `src-tauri/Cargo.toml` and `Cargo.lock` stay in sync — `version-check.yml` fails otherwise. `.github/workflows/release.yml` runs on pushes to `develop`: if the tag `v<version>` does not exist it builds the Windows bundles with `tauri-apps/tauri-action`, creates the tag and publishes the release. So a feature PR that should ship also bumps the version (pre-1.0: minor for features, patch for fixes).
+
 ## Commands
 
 ```powershell
@@ -25,6 +29,8 @@ npm run check-read-only     # the read-only guard
 npm run build               # tsc + vite build (frontend type check)
 npm run test-release        # tauri build --no-bundle (no signing key needed)
 npm run update-wiki-items   # regenerate src/data/wikiItems.json from palia.wiki.gg
+npm run check-version       # package.json / package-lock.json / Cargo.toml / Cargo.lock agree on the version
+npm run bump-version -- minor   # or major / patch; npm run set-version -- 1.2.3 sets it explicitly
 ./run-ci-checks.ps1 -SkipInstall -NoBundle   # run all CI checks locally
 ```
 

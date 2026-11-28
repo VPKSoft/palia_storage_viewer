@@ -1,7 +1,7 @@
 {
     "name": "tauri_template",
     "private": true,
-    "version": "0.0.0",
+    "version": "0.4.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
@@ -13,7 +13,10 @@
         "lint": "biome lint && biome format && biome check",
         "lint-fix": "biome lint --write && biome format --write && biome check --write",
         "update-wiki-items": "node scripts/fetch-wiki-items.mjs",
-        "check-read-only": "node scripts/check-read-only.mjs"
+        "check-read-only": "node scripts/check-read-only.mjs",
+        "check-version": "node scripts/version.mjs check",
+        "bump-version": "node scripts/version.mjs bump",
+        "set-version": "node scripts/version.mjs set"
     },
     "dependencies": {
         "@ant-design/icons": "^6.3.4",

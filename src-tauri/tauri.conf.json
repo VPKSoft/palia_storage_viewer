@@ -1,6 +1,6 @@
 {
   "productName": "TauriTemplate",
-  "version": "0.0.0",
+  "version": "../package.json",
   "identifier": "Tauri.React.Vite.Typescript.antd.i18next",  
   "build": {
     "beforeDevCommand": "npm run dev",

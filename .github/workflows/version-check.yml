@@ -1,0 +1,23 @@
+name: Version check
+
+# Fails when package.json, package-lock.json, src-tauri/Cargo.toml and Cargo.lock disagree on the
+# application version or the version is not a semantic version.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Check the version
+        run: node scripts/version.mjs check

@@ -1,0 +1,116 @@
+name: Release
+
+# Creates the tag v<version> and a GitHub release with the Windows installers whenever the version in
+# package.json (kept in sync with Cargo.toml by scripts/version.mjs) has no tag yet on develop.
+# Bump the version in a pull request with `npm run bump-version -- <major|minor|patch>`.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+# Never run two releases at the same time; a newer push waits for the running release.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Detect version change
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      release: ${{ steps.tag.outputs.release }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Check that all files agree on the version
+        run: node scripts/version.mjs check
+
+      - name: Read version
+        id: version
+        run: |
+          version="$(node scripts/version.mjs)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" == *-* ]]; then echo "prerelease=true" >> "$GITHUB_OUTPUT"; else echo "prerelease=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Check whether the version is already released
+        id: tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "Tag $TAG already exists, nothing to release."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Tag $TAG does not exist yet, releasing."
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    name: Build and release for Windows
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    environment: Release
+    permissions:
+      contents: write
+    # The application reads the memory of the Windows game client, so only Windows is built.
+    runs-on: windows-latest
+    env:
+      # Only used if updater artifacts are enabled (bundle.createUpdaterArtifacts in tauri.conf.json).
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+    steps:
+      - name: Git configuration
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Rust setup
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: '. -> target'
+
+      - name: Setup Node and npm cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Read-only guard
+        run: npm run check-read-only
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build and publish the release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ needs.version.outputs.tag }}
+          releaseName: Palia Storage Viewer ${{ needs.version.outputs.tag }}
+          releaseCommitish: ${{ github.sha }}
+          releaseDraft: false
+          prerelease: ${{ needs.version.outputs.prerelease }}
+          generateReleaseNotes: true
+          # The updater endpoint and public key in tauri.conf.json are still template placeholders.
+          uploadUpdaterJson: false
