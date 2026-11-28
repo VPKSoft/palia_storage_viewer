@@ -44,6 +44,7 @@ const EXCLUDED_SUBCATEGORIES = new Set([
     "Uncategorized Decor",
     "Decor Catalog",
     "Super Lucky Prize",
+    "Zeki's Wondrous Machine Prize",
 ]);
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
