@@ -1,10 +1,12 @@
 import { invoke } from "@tauri-apps/api/core";
 import wikiItemsJson from "../../data/wikiItems.json";
 
-/** One item type of a storage pool as returned by the `read_palia_storage` command. */
+/** One item type and star quality of a storage pool as returned by the `read_palia_storage` command. */
 export type StorageItem = {
     pool: string;
     assetName: string;
+    /** The star quality of the stacks; 0 = no star. */
+    qualityStars: number;
     displayName: string;
     description: string;
     gameCategory: string;
@@ -46,10 +48,12 @@ type WikiItem = {
 
 /** A storage item combined with the wiki data, as displayed by the card view. */
 export type ViewItem = {
-    /** A unique key: pool + asset name. */
+    /** A unique key: pool + asset name + star quality. */
     key: string;
     pool: string;
     assetName: string;
+    /** The star quality; 0 = no star. */
+    qualityStars: number;
     name: string;
     category: string;
     description: string;
@@ -115,9 +119,10 @@ export const toViewItems = (snapshot: StorageSnapshot): ViewItem[] =>
         const wiki = findWikiItem(item);
         const gameCategory = gameCategoryNames[item.gameCategory] ?? splitWords(item.gameCategory);
         return {
-            key: `${item.pool}/${item.assetName}`,
+            key: `${item.pool}/${item.assetName}/${item.qualityStars}`,
             pool: item.pool,
             assetName: item.assetName,
+            qualityStars: item.qualityStars,
             name: item.displayName || wiki?.name || nameFromAsset(item.assetName),
             category: wiki?.category || gameCategory || "Unknown",
             description: item.description || wiki?.description || "",

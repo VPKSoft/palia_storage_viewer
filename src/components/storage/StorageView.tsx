@@ -1,5 +1,5 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faBoxOpen, faRotate } from "@fortawesome/free-solid-svg-icons";
+import { faBoxOpen, faRotate, faStar } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { open } from "@tauri-apps/plugin-shell";
 import { Alert, Button, Empty, Input, Segmented, Select, Spin, Tag, Tooltip } from "antd";
@@ -13,6 +13,7 @@ import type { StorageSnapshot, ViewItem } from "../../utilities/app/PaliaStorage
 import type { CommonProps } from "../Types";
 
 type PoolFilter = "all" | "Primary" | "Lockbox";
+type QualityFilter = "all" | "starred" | "normal";
 type SortMode = "relevance" | "amount" | "name" | "category";
 
 /**
@@ -61,6 +62,7 @@ const StorageViewComponent = ({
     const [search, setSearch] = React.useState("");
     const [categories, setCategories] = React.useState<string[]>([]);
     const [pool, setPool] = React.useState<PoolFilter>("all");
+    const [quality, setQuality] = React.useState<QualityFilter>("all");
     // "Relevance" keeps the search result order while searching and sorts by amount otherwise.
     const [sortMode, setSortMode] = React.useState<SortMode>("relevance");
     const { token } = useAntdToken();
@@ -83,6 +85,9 @@ const StorageViewComponent = ({
         if (pool !== "all") {
             result = result.filter(i => i.pool === pool);
         }
+        if (quality !== "all") {
+            result = result.filter(i => i.qualityStars > 0 === (quality === "starred"));
+        }
         if (categories.length > 0) {
             const selected = new Set(categories);
             result = result.filter(i => selected.has(i.category));
@@ -93,7 +98,7 @@ const StorageViewComponent = ({
                 break;
             }
             case "name": {
-                result.sort((a, b) => a.name.localeCompare(b.name));
+                result.sort((a, b) => a.name.localeCompare(b.name) || b.qualityStars - a.qualityStars);
                 break;
             }
             case "category": {
@@ -106,7 +111,7 @@ const StorageViewComponent = ({
             }
         }
         return result;
-    }, [categories, fuse, items, pool, search, sortMode]);
+    }, [categories, fuse, items, pool, quality, search, sortMode]);
 
     const visibleAmount = React.useMemo(() => visibleItems.reduce((sum, i) => sum + i.amount, 0), [visibleItems]);
 
@@ -149,6 +154,23 @@ const StorageViewComponent = ({
                         { value: "all", label: translate("allPools") },
                         { value: "Primary", label: translate("poolPrimary") },
                         { value: "Lockbox", label: translate("poolLockbox") },
+                    ]}
+                />
+                <Segmented<QualityFilter>
+                    value={quality}
+                    onChange={setQuality}
+                    options={[
+                        { value: "all", label: translate("allQualities") },
+                        {
+                            value: "starred",
+                            label: (
+                                <span className="StorageView-star-label">
+                                    <FontAwesomeIcon icon={faStar as IconProp} className="StorageView-star" />{" "}
+                                    {translate("qualityStarred")}
+                                </span>
+                            ),
+                        },
+                        { value: "normal", label: translate("qualityNormal") },
                     ]}
                 />
                 <Select<SortMode>
@@ -239,7 +261,17 @@ const StorageViewComponent = ({
                                         </div>
                                     )}
                                     <div className="StorageView-card-head">
-                                        <div className="StorageView-name">{item.name}</div>
+                                        <div className="StorageView-name">
+                                            {item.qualityStars > 0 && (
+                                                <Tooltip title={translate("qualityStarred")}>
+                                                    <FontAwesomeIcon
+                                                        icon={faStar as IconProp}
+                                                        className="StorageView-star"
+                                                    />{" "}
+                                                </Tooltip>
+                                            )}
+                                            {item.name}
+                                        </div>
                                         <div className="StorageView-tags">
                                             <Tag color="blue">{item.category}</Tag>
                                             {pool === "all" && item.pool !== "Primary" && (
@@ -355,6 +387,9 @@ const StorageView = styled(StorageViewComponent)`
     .StorageView-card-head {
         flex: 1;
         min-width: 0;
+    }
+    .StorageView-star {
+        color: #f5b301;
     }
     .StorageView-name {
         font-weight: 600;
