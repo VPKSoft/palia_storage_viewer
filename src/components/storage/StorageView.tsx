@@ -1,8 +1,8 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faBoxOpen, faRotate, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faBoxOpen, faGrip, faRotate, faStar, faTableCellsLarge } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { open } from "@tauri-apps/plugin-shell";
-import { Alert, Button, Empty, Input, Segmented, Select, Spin, Tag, Tooltip } from "antd";
+import { Alert, Button, Empty, Input, Popover, Segmented, Select, Spin, Tooltip } from "antd";
 import classNames from "classnames";
 import Fuse from "fuse.js";
 import * as React from "react";
@@ -10,9 +10,13 @@ import { styled } from "styled-components";
 import { useAntdToken } from "../../context/AntdThemeContext";
 import type { LocalizeFunction } from "../../localization/Localization";
 import type { StorageSnapshot, ViewItem } from "../../utilities/app/PaliaStorage";
+import type { ViewMode } from "../../utilities/app/Settings";
 import type { CommonProps } from "../Types";
+import { ItemCard } from "./ItemCard";
 
 type PoolFilter = "all" | "Primary" | "Lockbox";
+
+const STAR_COLOR = "#f5b301";
 type QualityFilter = "all" | "starred" | "normal";
 type SortMode = "relevance" | "amount" | "name" | "category";
 
@@ -28,10 +32,15 @@ type StorageViewProps = {
     loading: boolean;
     /** Reads the storage again. */
     onRefresh: () => void;
+    /** The current view mode, stored in the settings file. */
+    viewMode: ViewMode;
+    /** Called when the user changes the view mode. */
+    onViewModeChange: (value: ViewMode) => void;
     translate: LocalizeFunction;
 } & CommonProps;
 
 const numberFormat = new Intl.NumberFormat();
+const compactNumberFormat = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
 const fuseOptions = {
     keys: [
@@ -57,6 +66,8 @@ const StorageViewComponent = ({
     items,
     loading,
     onRefresh,
+    viewMode,
+    onViewModeChange,
     translate,
 }: StorageViewProps) => {
     const [search, setSearch] = React.useState("");
@@ -184,6 +195,22 @@ const StorageViewComponent = ({
                         { value: "category", label: translate("sortCategory") },
                     ]}
                 />
+                <Segmented<ViewMode>
+                    value={viewMode}
+                    onChange={onViewModeChange}
+                    options={[
+                        {
+                            value: "cards",
+                            icon: <FontAwesomeIcon icon={faTableCellsLarge as IconProp} />,
+                            title: translate("viewCards"),
+                        },
+                        {
+                            value: "icons",
+                            icon: <FontAwesomeIcon icon={faGrip as IconProp} />,
+                            title: translate("viewIcons"),
+                        },
+                    ]}
+                />
                 <Tooltip title={translate("refreshTooltip")}>
                     <Button
                         type="primary"
@@ -236,64 +263,65 @@ const StorageViewComponent = ({
                         image={<FontAwesomeIcon icon={faBoxOpen as IconProp} size="4x" />}
                         description={snapshot === null ? translate("pressRefresh") : translate("noItems")}
                     />
+                ) : viewMode === "icons" ? (
+                    <div className="StorageView-icon-grid">
+                        {visibleItems.map(item => (
+                            <Popover
+                                key={item.key}
+                                arrow={false}
+                                mouseEnterDelay={0.25}
+                                mouseLeaveDelay={0}
+                                destroyOnHidden
+                                content={<ItemCard item={item} showPool={pool === "all"} popup translate={translate} />}
+                            >
+                                <div
+                                    className={classNames(
+                                        "StorageView-icon",
+                                        item.wikiUrl && "StorageView-icon-link",
+                                        item.qualityStars > 0 && "StorageView-icon-starred"
+                                    )}
+                                    style={{
+                                        background: token.colorBgContainer,
+                                        borderColor: item.qualityStars > 0 ? STAR_COLOR : token.colorBorderSecondary,
+                                    }}
+                                    onClick={() => openWiki(item)}
+                                >
+                                    {item.image ? (
+                                        <img
+                                            className="StorageView-icon-image"
+                                            src={item.image}
+                                            alt=""
+                                            loading="lazy"
+                                        />
+                                    ) : (
+                                        <FontAwesomeIcon
+                                            icon={faBoxOpen as IconProp}
+                                            className="StorageView-icon-noimage"
+                                        />
+                                    )}
+                                    {item.qualityStars > 0 && (
+                                        <FontAwesomeIcon icon={faStar as IconProp} className="StorageView-icon-star" />
+                                    )}
+                                    <span
+                                        className="StorageView-icon-amount"
+                                        style={{ background: token.colorBgElevated, color: token.colorText }}
+                                    >
+                                        {compactNumberFormat.format(item.amount)}
+                                    </span>
+                                </div>
+                            </Popover>
+                        ))}
+                    </div>
                 ) : (
                     <div className="StorageView-grid">
                         {visibleItems.map(item => (
-                            <div
+                            <ItemCard
                                 key={item.key}
-                                className={classNames("StorageView-card", item.wikiUrl && "StorageView-card-link")}
-                                style={{
-                                    background: token.colorBgContainer,
-                                    borderColor: token.colorBorderSecondary,
-                                }}
-                                title={item.wikiUrl ? translate("openWiki") : undefined}
-                                onClick={() => openWiki(item)}
-                            >
-                                <div className="StorageView-card-top">
-                                    {item.image ? (
-                                        <img className="StorageView-image" src={item.image} alt="" loading="lazy" />
-                                    ) : (
-                                        <div
-                                            className="StorageView-image StorageView-noimage"
-                                            style={{ background: token.colorFillSecondary }}
-                                        >
-                                            <FontAwesomeIcon icon={faBoxOpen as IconProp} />
-                                        </div>
-                                    )}
-                                    <div className="StorageView-card-head">
-                                        <div className="StorageView-name">
-                                            {item.qualityStars > 0 && (
-                                                <Tooltip title={translate("qualityStarred")}>
-                                                    <FontAwesomeIcon
-                                                        icon={faStar as IconProp}
-                                                        className="StorageView-star"
-                                                    />{" "}
-                                                </Tooltip>
-                                            )}
-                                            {item.name}
-                                        </div>
-                                        <div className="StorageView-tags">
-                                            <Tag color="blue">{item.category}</Tag>
-                                            {pool === "all" && item.pool !== "Primary" && (
-                                                <Tag color="gold">{translate("poolLockbox")}</Tag>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <div className="StorageView-amount" style={{ color: token.colorPrimary }}>
-                                        {numberFormat.format(item.amount)}
-                                        {item.stacks > 1 && (
-                                            <div className="StorageView-muted StorageView-stacks">
-                                                {translate("stacks", undefined, { count: item.stacks })}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                                {item.description && (
-                                    <div className="StorageView-description StorageView-muted" title={item.description}>
-                                        {item.description}
-                                    </div>
-                                )}
-                            </div>
+                                item={item}
+                                showPool={pool === "all"}
+                                onClick={item.wikiUrl ? () => openWiki(item) : undefined}
+                                translate={translate}
+                            />
                         ))}
                     </div>
                 )}
@@ -353,73 +381,61 @@ const StorageView = styled(StorageViewComponent)`
         gap: 8px;
         padding-right: 4px;
     }
-    .StorageView-card {
-        display: flex;
-        flex-direction: column;
+    .StorageView-icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 76px);
         gap: 6px;
-        border: 1px solid;
-        border-radius: 8px;
-        padding: 8px;
-        min-width: 0;
+        padding-right: 4px;
     }
-    .StorageView-card-link {
-        cursor: pointer;
-    }
-    .StorageView-card-link:hover {
-        filter: brightness(1.08);
-    }
-    .StorageView-card-top {
-        display: flex;
-        gap: 8px;
-        align-items: flex-start;
-    }
-    .StorageView-image {
-        width: 56px;
-        height: 56px;
-        object-fit: contain;
-        flex: none;
-        border-radius: 6px;
-    }
-    .StorageView-noimage {
+    .StorageView-icon {
+        position: relative;
+        width: 76px;
+        height: 76px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 24px;
+        border: 1px solid;
+        border-radius: 8px;
+    }
+    .StorageView-icon-starred {
+        border-width: 2px;
+    }
+    .StorageView-icon-link {
+        cursor: pointer;
+    }
+    .StorageView-icon:hover {
+        filter: brightness(1.08);
+    }
+    .StorageView-icon-image {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+    }
+    .StorageView-icon-noimage {
+        font-size: 28px;
         opacity: 0.6;
     }
-    .StorageView-card-head {
-        flex: 1;
-        min-width: 0;
+    .StorageView-icon-star {
+        position: absolute;
+        top: 3px;
+        left: 4px;
+        font-size: 14px;
+        color: ${STAR_COLOR};
+        filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.8));
+    }
+    .StorageView-icon-amount {
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        padding: 0 4px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px;
+        opacity: 0.9;
     }
     .StorageView-star {
-        color: #f5b301;
-    }
-    .StorageView-name {
-        font-weight: 600;
-        line-height: 20px;
-        overflow-wrap: anywhere;
-    }
-    .StorageView-tags {
-        margin-top: 4px;
-    }
-    .StorageView-amount {
-        font-size: 20px;
-        font-weight: 700;
-        text-align: right;
-        white-space: nowrap;
-    }
-    .StorageView-stacks {
-        font-size: 11px;
-        font-weight: 400;
-        line-height: 14px;
-    }
-    .StorageView-description {
-        font-size: 12px;
-        line-height: 16px;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        color: ${STAR_COLOR};
     }
     .StorageView-footer {
         display: flex;

@@ -17,6 +17,8 @@ pub struct AppConfig {
     save_window_state: bool,
     /// A value indicating whether to use dark mode with the application.
     dark_mode: bool,
+    /// The storage view mode: `"cards"` or `"icons"`.
+    view_mode: String,
     /// A value indicating whether a load error occurred.
     error: bool,
     /// An error message if one occurred.
@@ -32,6 +34,7 @@ impl ::std::default::Default for AppConfig {
             error: false,
             error_message: "".to_string(),
             dark_mode: false,
+            view_mode: "cards".to_string(),
         }
     }
 }
@@ -52,6 +55,7 @@ impl AppConfig {
             locale: "en".to_string(),
             save_window_state: false,
             dark_mode: false,
+            view_mode: "cards".to_string(),
         }
     }
 }

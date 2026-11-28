@@ -18,7 +18,7 @@ import { AppMenuToolbar } from "./menu/AppMenuToolbar";
 import { appMenuItems, type MenuKeys } from "./menu/MenuItems";
 import { useNotify } from "./utilities/app/Notify";
 import { readPaliaStorage, type StorageSnapshot, toViewItems } from "./utilities/app/PaliaStorage";
-import { useSettings } from "./utilities/app/Settings";
+import { useSettings, type ViewMode } from "./utilities/app/Settings";
 
 type AppProps = CommonProps;
 const osType = type();
@@ -182,6 +182,15 @@ const App = ({ className }: AppProps) => {
         setDrawerVisible(false);
     }, []);
 
+    const onViewModeChange = React.useCallback(
+        (viewMode: ViewMode) => {
+            if (settings !== null) {
+                void updateSettings({ ...settings, view_mode: viewMode });
+            }
+        },
+        [settings, updateSettings]
+    );
+
     if (!settingsLoaded || settings === null) {
         return (
             <>
@@ -218,6 +227,8 @@ const App = ({ className }: AppProps) => {
                     items={viewItems}
                     loading={storageLoading}
                     onRefresh={refreshStorage}
+                    viewMode={settings.view_mode}
+                    onViewModeChange={onViewModeChange}
                     translate={translate}
                 />
             </div>

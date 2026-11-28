@@ -27,6 +27,11 @@ import * as React from "react";
 import type { Locales } from "../../localization/Localization";
 
 /**
+ * The storage view mode: full cards or compact icons.
+ */
+export type ViewMode = "cards" | "icons";
+
+/**
  * The software settings returned by the Tauri app.
  */
 export type Settings = {
@@ -36,6 +41,8 @@ export type Settings = {
     save_window_state: boolean;
     /** A value indicating whether to use dark mode with the application. */
     dark_mode: boolean;
+    /** The storage view mode. */
+    view_mode: ViewMode;
     /** A value indicating whether a load error occurred. */
     error: boolean;
     /** An error message if one occurred. */
@@ -49,6 +56,7 @@ const defaultSettings: Settings = {
     locale: "en",
     save_window_state: false,
     dark_mode: false,
+    view_mode: "cards",
     error: false,
     error_message: "",
 };
@@ -64,8 +72,9 @@ const readLocalSettings = (): Settings | null => {
         if (settingDeserialized === null) {
             return null;
         }
-        const parsed = JSON.parse(settingDeserialized) as Settings | null;
-        return parsed !== null && typeof parsed === "object" ? parsed : null;
+        const parsed = JSON.parse(settingDeserialized) as Partial<Settings> | null;
+        // Fill fields added after the cache entry was written from the defaults.
+        return parsed !== null && typeof parsed === "object" ? { ...defaultSettings, ...parsed } : null;
     } catch {
         try {
             globalThis.localStorage.removeItem("settings");
