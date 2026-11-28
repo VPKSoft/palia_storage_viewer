@@ -1,0 +1,135 @@
+import { invoke } from "@tauri-apps/api/core";
+import wikiItemsJson from "../../data/wikiItems.json";
+
+/** One item type of a storage pool as returned by the `read_palia_storage` command. */
+export type StorageItem = {
+    pool: string;
+    assetName: string;
+    displayName: string;
+    description: string;
+    gameCategory: string;
+    amount: number;
+    stacks: number;
+};
+
+/** Summary information of a storage pool. */
+export type StoragePoolInfo = {
+    name: string;
+    itemCount: number;
+    itemCountUnlimited: number;
+    itemCapacity: number;
+    entries: number;
+    amountTotal: number;
+    fullyLoaded: boolean;
+    consistent: boolean;
+};
+
+/** The result of the `read_palia_storage` command. */
+export type StorageSnapshot = {
+    processFound: boolean;
+    pid: number;
+    processName: string;
+    pools: StoragePoolInfo[];
+    items: StorageItem[];
+    error: string;
+    elapsedMs: number;
+};
+
+/** An item entry of the bundled palia.wiki.gg catalog (see scripts/fetch-wiki-items.mjs). */
+type WikiItem = {
+    name: string;
+    category: string;
+    group: string;
+    description: string;
+    image: string;
+};
+
+/** A storage item combined with the wiki data, as displayed by the card view. */
+export type ViewItem = {
+    /** A unique key: pool + asset name. */
+    key: string;
+    pool: string;
+    assetName: string;
+    name: string;
+    category: string;
+    description: string;
+    amount: number;
+    stacks: number;
+    /** The wiki thumbnail URL, empty if the item was not found on the wiki. */
+    image: string;
+    /** The wiki page URL, empty if the item was not found on the wiki. */
+    wikiUrl: string;
+};
+
+const wikiItems = wikiItemsJson as Record<string, WikiItem>;
+
+/** Normalizes a name for matching: lowercase letters and digits only. */
+const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+const wikiByName = new Map<string, WikiItem>(Object.values(wikiItems).map(item => [normalize(item.name), item]));
+
+/**
+ * Splits CamelCase and snake_case words of the game category enum or asset name.
+ * @param value The value to split, e.g. `FloorTiling`.
+ * @returns The words separated with spaces, e.g. `Floor Tiling`.
+ */
+const splitWords = (value: string) =>
+    value
+        .replace(/_/g, " ")
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/\s+/g, " ")
+        .trim();
+
+/**
+ * Creates a readable name from an asset name when the item definition was not loaded by the game.
+ * @param assetName The asset name, e.g. `DA_ItemType_Decor_Camping_03_decor_picture_frame`.
+ * @returns A readable name, e.g. `Decor Camping 03 decor picture frame`.
+ */
+const nameFromAsset = (assetName: string) => splitWords(assetName.replace(/^DA_(ItemType_)?/, ""));
+
+const gameCategoryNames: Record<string, string> = {
+    NotSpecified: "",
+    Quest: "Quest Item",
+    FloorTiling: "Floor",
+};
+
+/**
+ * Finds the wiki entry of a storage item.
+ * @param item The storage item.
+ * @returns The matching wiki item or `undefined`.
+ */
+const findWikiItem = (item: StorageItem): WikiItem | undefined => {
+    if (item.displayName.length === 0) {
+        return undefined;
+    }
+    return wikiByName.get(normalize(item.displayName));
+};
+
+/**
+ * Combines a storage snapshot with the bundled wiki catalog.
+ * @param snapshot The storage snapshot.
+ * @returns The items for the card view.
+ */
+export const toViewItems = (snapshot: StorageSnapshot): ViewItem[] =>
+    snapshot.items.map(item => {
+        const wiki = findWikiItem(item);
+        const gameCategory = gameCategoryNames[item.gameCategory] ?? splitWords(item.gameCategory);
+        return {
+            key: `${item.pool}/${item.assetName}`,
+            pool: item.pool,
+            assetName: item.assetName,
+            name: item.displayName || wiki?.name || nameFromAsset(item.assetName),
+            category: wiki?.category || gameCategory || "Unknown",
+            description: item.description || wiki?.description || "",
+            amount: item.amount,
+            stacks: item.stacks,
+            image: wiki?.image ?? "",
+            wikiUrl: wiki ? `https://palia.wiki.gg/wiki/${encodeURIComponent(wiki.name.replace(/ /g, "_"))}` : "",
+        };
+    });
+
+/**
+ * Reads the storage of the running Palia client.
+ * @returns A promise to the storage snapshot.
+ */
+export const readPaliaStorage = async () => (await invoke("read_palia_storage")) as StorageSnapshot;

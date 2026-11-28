@@ -1,16 +1,14 @@
-import { invoke } from "@tauri-apps/api/core";
 import { type } from "@tauri-apps/plugin-os";
 import { exit } from "@tauri-apps/plugin-process";
-import { Button, Drawer, Form, Input } from "antd";
+import { Drawer } from "antd";
 import classNames from "classnames";
 import * as React from "react";
-import { useState } from "react";
 import { styled } from "styled-components";
-import reactLogo from "./assets/react.svg";
 import "./App.css";
 import { StyledTitle } from "./components/app/WindowTitle";
 import { AboutPopup } from "./components/popups/AboutPopup";
 import { PreferencesPopup } from "./components/popups/PreferencesPopup";
+import { StorageView } from "./components/storage/StorageView";
 import type { CommonProps } from "./components/Types";
 import { useAntdTheme, useAntdToken } from "./context/AntdThemeContext";
 import { useWindowStateSaver } from "./hooks/UseWindowStateListener";
@@ -19,6 +17,7 @@ import { AppMenu } from "./menu/AppMenu";
 import { AppMenuToolbar } from "./menu/AppMenuToolbar";
 import { appMenuItems, type MenuKeys } from "./menu/MenuItems";
 import { useNotify } from "./utilities/app/Notify";
+import { readPaliaStorage, type StorageSnapshot, toViewItems } from "./utilities/app/PaliaStorage";
 import { useSettings } from "./utilities/app/Settings";
 
 type AppProps = CommonProps;
@@ -31,8 +30,6 @@ const mobile = osType === "ios" || osType === "android";
  * @return {JSX.Element} The rendered application component.
  */
 const App = ({ className }: AppProps) => {
-    const [greetMsg, setGreetMsg] = useState("");
-    const [name, setName] = useState("");
     const [aboutPopupVisible, setAboutPopupVisible] = React.useState(false);
     const [preferencesVisible, setPreferencesVisible] = React.useState(false);
     const [notificationContext, notification] = useNotify();
@@ -77,16 +74,37 @@ const App = ({ className }: AppProps) => {
         }
     }, [setLocale, setTheme, settings]);
 
-    const greet = React.useCallback(async () => {
-        // Learn more about Tauri commands at https://tauri.app/v1/guides/features/command
-        if (name.trim().length > 0) {
-            setGreetMsg(await invoke("greet", { name }));
-        }
-    }, [name]);
+    const [snapshot, setSnapshot] = React.useState<StorageSnapshot | null>(null);
+    const [storageLoading, setStorageLoading] = React.useState(false);
+    const viewItems = React.useMemo(() => (snapshot === null ? [] : toViewItems(snapshot)), [snapshot]);
+
+    // The storage is read only on the user's request (Refresh button, menu or F5).
+    const refreshStorage = React.useCallback(() => {
+        setStorageLoading(true);
+        readPaliaStorage()
+            .then(setSnapshot)
+            .catch((error: unknown) => {
+                notification("error", error instanceof Error ? error : String(error), 10);
+            })
+            .finally(() => {
+                setStorageLoading(false);
+            });
+    }, [notification]);
 
     React.useEffect(() => {
-        void greet();
-    }, [greet]);
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "F5") {
+                e.preventDefault();
+                if (!storageLoading) {
+                    refreshStorage();
+                }
+            }
+        };
+        globalThis.addEventListener("keydown", onKeyDown);
+        return () => {
+            globalThis.removeEventListener("keydown", onKeyDown);
+        };
+    }, [refreshStorage, storageLoading]);
 
     const onClose = React.useCallback(() => {
         return false;
@@ -96,38 +114,43 @@ const App = ({ className }: AppProps) => {
         setAboutPopupVisible(false);
     }, []);
 
-    const onFinish = React.useCallback(async (e: { greetName: string }) => {
-        setName(e.greetName);
-    }, []);
-
     const menuItems = React.useMemo(() => {
         return appMenuItems(translate);
     }, [translate]);
 
-    const onMenuItemClick = React.useCallback((key: unknown) => {
-        const keyValue = key as MenuKeys;
-        switch (keyValue) {
-            case "exitMenu": {
-                void exit(0);
-                break;
+    const onMenuItemClick = React.useCallback(
+        (key: unknown) => {
+            const keyValue = key as MenuKeys;
+            switch (keyValue) {
+                case "refreshMenu": {
+                    if (!storageLoading) {
+                        refreshStorage();
+                    }
+                    break;
+                }
+                case "exitMenu": {
+                    void exit(0);
+                    break;
+                }
+                case "aboutMenu": {
+                    setAboutPopupVisible(true);
+                    break;
+                }
+                case "preferencesMenu": {
+                    setPreferencesVisible(true);
+                    break;
+                }
+                case "menuDrawer": {
+                    setDrawerVisible(f => !f);
+                    break;
+                }
+                default: {
+                    break;
+                }
             }
-            case "aboutMenu": {
-                setAboutPopupVisible(true);
-                break;
-            }
-            case "preferencesMenu": {
-                setPreferencesVisible(true);
-                break;
-            }
-            case "menuDrawer": {
-                setDrawerVisible(f => !f);
-                break;
-            }
-            default: {
-                break;
-            }
-        }
-    }, []);
+        },
+        [refreshStorage, storageLoading]
+    );
 
     const onPreferencesClose = React.useCallback(() => {
         setPreferencesVisible(false);
@@ -173,7 +196,7 @@ const App = ({ className }: AppProps) => {
             {notificationContext}
             {!mobile && (
                 <StyledTitle //
-                    title="TauriTemplate"
+                    title="Palia Storage Viewer"
                     onClose={onClose}
                     darkMode={previewDarkMode ?? settings.dark_mode ?? false}
                     maximizeTitle={translate("maximize")}
@@ -190,51 +213,13 @@ const App = ({ className }: AppProps) => {
             <div //
                 className={classNames(App.name, className)}
             >
-                <h1>Welcome to Tauri!</h1>
-
-                <div className="row">
-                    <a href="https://vitejs.dev" target="_blank" rel="noreferrer">
-                        <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-                    </a>
-                    <a href="https://tauri.app" target="_blank" rel="noreferrer">
-                        <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-                    </a>
-                    <a href="https://reactjs.org" target="_blank" rel="noreferrer">
-                        <img src={reactLogo} className="logo react" alt="React logo" />
-                    </a>
-                </div>
-
-                <div className="row">
-                    <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-                </div>
-
-                <Form className="row" onFinish={onFinish}>
-                    <Form.Item
-                        name="greetName"
-                        rules={[
-                            {
-                                required: true,
-                                message: translate("enterNameHolder"),
-                            },
-                        ]}
-                    >
-                        <Input id="greet-input" />
-                    </Form.Item>
-                    <Form.Item
-                        wrapperCol={{
-                            offset: 8,
-                            span: 16,
-                        }}
-                    >
-                        <Button type="primary" htmlType="submit">
-                            Submit
-                        </Button>
-                    </Form.Item>
-                </Form>
-
-                <div className="row">
-                    <p>{greetMsg}</p>
-                </div>
+                <StorageView //
+                    snapshot={snapshot}
+                    items={viewItems}
+                    loading={storageLoading}
+                    onRefresh={refreshStorage}
+                    translate={translate}
+                />
             </div>
             <AboutPopup //
                 visible={aboutPopupVisible}

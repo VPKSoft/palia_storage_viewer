@@ -1,5 +1,5 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faCircleQuestion, faDoorOpen, faFile, faGear, faInfo } from "@fortawesome/free-solid-svg-icons";
+import { faCircleQuestion, faDoorOpen, faFile, faGear, faInfo, faRotate } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import * as React from "react";
 import type { LocalizeFunction } from "../localization/Localization";
@@ -11,6 +11,14 @@ export const appMenuItems = (localize?: LocalizeFunction): MenuItems => [
         label: localize?.("fileMenu") ?? "File",
         icon: <FontAwesomeIcon icon={faFile as IconProp} />,
         children: [
+            {
+                key: "refreshMenu",
+                label: localize?.("refreshMenu") ?? "Refresh storage (F5)",
+                icon: <FontAwesomeIcon icon={faRotate as IconProp} />,
+            },
+            {
+                type: "divider",
+            },
             {
                 key: "preferencesMenu",
                 label: localize?.("preferences") ?? "Preferences",
@@ -40,4 +48,11 @@ export const appMenuItems = (localize?: LocalizeFunction): MenuItems => [
     },
 ];
 
-export type MenuKeys = "fileMenu" | "helpMenu" | "aboutMenu" | "exitMenu" | "preferencesMenu" | "menuDrawer";
+export type MenuKeys =
+    | "fileMenu"
+    | "helpMenu"
+    | "aboutMenu"
+    | "exitMenu"
+    | "preferencesMenu"
+    | "menuDrawer"
+    | "refreshMenu";

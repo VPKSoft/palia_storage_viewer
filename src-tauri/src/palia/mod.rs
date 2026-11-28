@@ -1,0 +1,452 @@
+//! Reads the player's storage from a running Palia client.
+//!
+//! Everything here is read-only: the game process is opened with read access only and its memory
+//! is never modified.
+
+use std::collections::{HashMap, HashSet};
+use std::sync::Mutex;
+use std::time::Instant;
+
+use serde::Serialize;
+
+#[cfg(windows)]
+mod process;
+#[cfg(windows)]
+mod unreal;
+
+/// One item type in one storage pool with its total amount.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StorageItem {
+    /// The pool the item is stored in (`Primary` or `Lockbox`).
+    pub pool: String,
+    /// The game's item asset name, e.g. `DA_ItemType_Wood_Magicwood`.
+    pub asset_name: String,
+    /// The in-game display name, empty if the item definition is not loaded.
+    pub display_name: String,
+    /// The in-game description.
+    pub description: String,
+    /// The game's own item category enum value name.
+    pub game_category: String,
+    /// The total amount of this item in the pool.
+    pub amount: i64,
+    /// The number of stacks (storage entries) of the item.
+    pub stacks: u32,
+}
+
+/// Summary information of a storage pool.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StoragePoolInfo {
+    pub name: String,
+    pub item_count: i32,
+    pub item_count_unlimited: i32,
+    pub item_capacity: i32,
+    pub entries: u32,
+    /// The sum of the item amounts read from the pool.
+    pub amount_total: i64,
+    /// The game's `bFullyLoadedItems_Client` flag.
+    pub fully_loaded: bool,
+    /// `true` when the read amounts add up to the game's own item counters; `false` means the
+    /// game was updating the storage during the read and a refresh should be retried.
+    pub consistent: bool,
+}
+
+/// The result of a storage read.
+#[derive(Debug, Clone, Serialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct StorageSnapshot {
+    /// `true` if a Palia client process was found.
+    pub process_found: bool,
+    pub pid: u32,
+    pub process_name: String,
+    pub pools: Vec<StoragePoolInfo>,
+    pub items: Vec<StorageItem>,
+    /// A message describing why the storage could not be read, empty on success.
+    pub error: String,
+    pub elapsed_ms: u64,
+}
+
+/// What a full memory scan found; reused by later refreshes of the same process.
+#[cfg(windows)]
+#[derive(Clone)]
+struct Session {
+    pid: u32,
+    module_base: u64,
+    globals: unreal::Globals,
+    /// Reflection type objects by name.
+    types: HashMap<String, u64>,
+    /// The player's StorageComponent.
+    component: u64,
+    /// Loaded item definition assets by asset name.
+    assets: HashMap<String, u64>,
+}
+
+/// Cached scan results of the last process, so a refresh does not need to rescan memory.
+#[derive(Default)]
+pub struct PaliaState {
+    #[cfg(windows)]
+    cache: Mutex<Option<Session>>,
+    #[cfg(not(windows))]
+    cache: Mutex<()>,
+}
+
+/// Returns `true` for the Palia client executable names.
+pub fn is_palia_process(name: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    name.starts_with("paliaclient") && name.ends_with("-win64-shipping.exe")
+}
+
+#[cfg(not(windows))]
+pub fn read_storage(_state: &PaliaState) -> StorageSnapshot {
+    let _ = &_state.cache;
+    StorageSnapshot {
+        error: "Reading the Palia storage is only supported on Windows.".into(),
+        ..Default::default()
+    }
+}
+
+#[cfg(windows)]
+pub fn read_storage(state: &PaliaState) -> StorageSnapshot {
+    let started = Instant::now();
+    let mut snapshot = StorageSnapshot::default();
+
+    let Some(info) = process::find_process(is_palia_process) else {
+        snapshot.error = "The Palia client is not running.".into();
+        return snapshot;
+    };
+    snapshot.process_found = true;
+    snapshot.pid = info.pid;
+    snapshot.process_name = info.exe_name;
+
+    if let Err(error) = read_storage_from(info.pid, state, &mut snapshot) {
+        snapshot.error = error;
+    }
+    snapshot.elapsed_ms = started.elapsed().as_millis() as u64;
+    snapshot
+}
+
+/// Game type names whose reflection data is needed.
+#[cfg(windows)]
+const TYPES: [&str; 4] = [
+    "StorageComponent",
+    "StoragePool",
+    "ValeriaItem",
+    "VAL_ItemTypeDefinitionAsset",
+];
+
+#[cfg(windows)]
+struct Offsets {
+    pools: Vec<(String, u64)>,
+    pool_item_count: u64,
+    pool_item_count_unlimited: u64,
+    pool_item_capacity: u64,
+    pool_fully_loaded: u64,
+    pool_items: u64,
+    item_size: u64,
+    item_amount: u64,
+    item_type: u64,
+    asset_display_name: u64,
+    asset_description: u64,
+    asset_category: u64,
+    category_names: HashMap<i64, String>,
+}
+
+#[cfg(windows)]
+fn resolve_offsets(ue: &unreal::Unreal, types: &HashMap<String, u64>) -> Result<Offsets, String> {
+    let ty = |name: &str| {
+        types
+            .get(name)
+            .copied()
+            .ok_or_else(|| format!("The game type '{name}' was not found"))
+    };
+    let property = |owner: &str, name: &str| -> Result<unreal::Property, String> {
+        ue.find_property(ty(owner)?, name)
+            .ok_or_else(|| format!("The field '{owner}.{name}' was not found"))
+    };
+
+    let category = property("VAL_ItemTypeDefinitionAsset", "Category")?;
+    Ok(Offsets {
+        pools: vec![
+            (
+                "Primary".into(),
+                property("StorageComponent", "PrimaryStorage")?.offset,
+            ),
+            (
+                "Lockbox".into(),
+                property("StorageComponent", "LockboxStorage")?.offset,
+            ),
+        ],
+        pool_item_count: property("StoragePool", "ItemCount")?.offset,
+        pool_item_count_unlimited: property("StoragePool", "ItemCountUnlimited")?.offset,
+        pool_item_capacity: property("StoragePool", "ItemCapacity")?.offset,
+        pool_fully_loaded: property("StoragePool", "bFullyLoadedItems_Client")?.offset,
+        pool_items: property("StoragePool", "Items_Client")?.offset,
+        item_size: ue.struct_size(ty("ValeriaItem")?).unwrap_or(0) as u64,
+        item_amount: property("ValeriaItem", "Amount")?.offset,
+        item_type: property("ValeriaItem", "ItemType")?.offset,
+        asset_display_name: property("VAL_ItemTypeDefinitionAsset", "DisplayName")?.offset,
+        asset_description: property("VAL_ItemTypeDefinitionAsset", "Description")?.offset,
+        asset_category: category.offset,
+        category_names: ue.property_enum_names(&category),
+    })
+}
+
+#[cfg(windows)]
+fn read_storage_from(
+    pid: u32,
+    state: &PaliaState,
+    snapshot: &mut StorageSnapshot,
+) -> Result<(), String> {
+    let process = process::Process::open(pid)?;
+
+    let cached = state
+        .cache
+        .lock()
+        .ok()
+        .and_then(|c| c.clone())
+        .filter(|s| s.pid == pid && s.module_base == process.module_base);
+
+    // Reuse the previous scan while it still describes the live game state.
+    let mut session = None;
+    if let Some(previous) = cached {
+        let ue = unreal::Unreal::new(&process, previous.globals);
+        let still_valid = ue.validate()
+            && previous
+                .types
+                .iter()
+                .all(|(name, &ty)| ue.object_name(ty) == *name)
+            && ue.header(previous.component).is_some_and(|h| {
+                !h.is_default_object() && ue.object_name(h.class) == "StorageComponent"
+            });
+        if still_valid {
+            session = Some(previous);
+        }
+    }
+
+    let session = match session {
+        Some(session) => session,
+        None => {
+            let globals = match state.cache.lock().ok().and_then(|c| c.clone()) {
+                Some(s) if s.pid == pid && s.module_base == process.module_base => s.globals,
+                _ => unreal::locate_globals(&process)?,
+            };
+            let ue = unreal::Unreal::new(&process, globals);
+            let globals = if ue.validate() {
+                globals
+            } else {
+                unreal::locate_globals(&process)?
+            };
+            let ue = unreal::Unreal::new(&process, globals);
+            if !ue.validate() {
+                return Err(
+                    "The game memory is not ready yet. Try again when the game has loaded.".into(),
+                );
+            }
+            let session = scan(&ue, pid, process.module_base)?;
+            if let Ok(mut cache) = state.cache.lock() {
+                *cache = Some(session.clone());
+            }
+            session
+        }
+    };
+
+    let ue = unreal::Unreal::new(&process, session.globals);
+    let offsets = resolve_offsets(&ue, &session.types)?;
+    if offsets.item_size == 0 {
+        return Err("The storage item size could not be resolved".into());
+    }
+    let component = session.component;
+    let assets = &session.assets;
+
+    struct AssetInfo {
+        display_name: String,
+        description: String,
+        category: String,
+    }
+    let mut asset_info: HashMap<String, AssetInfo> = HashMap::new();
+
+    for (pool_name, pool_offset) in &offsets.pools {
+        let pool = component + pool_offset;
+        let item_count = process
+            .read_i32(pool + offsets.pool_item_count)
+            .unwrap_or(0);
+        let item_count_unlimited = process
+            .read_i32(pool + offsets.pool_item_count_unlimited)
+            .unwrap_or(0);
+        let item_capacity = process
+            .read_i32(pool + offsets.pool_item_capacity)
+            .unwrap_or(0);
+        let data = process.read_u64(pool + offsets.pool_items).unwrap_or(0);
+        let count = process
+            .read_i32(pool + offsets.pool_items + 8)
+            .unwrap_or(0)
+            .clamp(0, 200_000) as usize;
+
+        let fully_loaded = process
+            .read_u8(pool + offsets.pool_fully_loaded)
+            .is_some_and(|v| v & 1 == 1);
+        let pool_index = snapshot.pools.len();
+        snapshot.pools.push(StoragePoolInfo {
+            name: pool_name.clone(),
+            item_count,
+            item_count_unlimited,
+            item_capacity,
+            entries: count as u32,
+            amount_total: 0,
+            fully_loaded,
+            consistent: item_count + item_count_unlimited == 0,
+        });
+
+        if data == 0 || count == 0 {
+            continue;
+        }
+        let item_size = offsets.item_size as usize;
+        let bytes = process
+            .read_bytes(data, count * item_size)
+            .ok_or("The storage items could not be read")?;
+
+        // Aggregate the stacks per item type, preserving the first-seen order.
+        let mut order: Vec<String> = Vec::new();
+        let mut totals: HashMap<String, (i64, u32)> = HashMap::new();
+        for i in 0..count {
+            let item = &bytes[i * item_size..(i + 1) * item_size];
+            let at = |offset: u64| offset as usize;
+            let amount = i32::from_le_bytes(
+                item[at(offsets.item_amount)..at(offsets.item_amount) + 4]
+                    .try_into()
+                    .unwrap(),
+            );
+            // FSoftObjectPtr: FWeakObjectPtr (8) | PackageName FName (8) | AssetName FName (8) | SubPath FString
+            let soft = at(offsets.item_type);
+            let weak_index = i32::from_le_bytes(item[soft..soft + 4].try_into().unwrap());
+            let name_index = u32::from_le_bytes(item[soft + 0x10..soft + 0x14].try_into().unwrap());
+            let name_number =
+                u32::from_le_bytes(item[soft + 0x14..soft + 0x18].try_into().unwrap());
+            let asset_name = ue.fname_parts(name_index, name_number);
+            if asset_name.is_empty() || asset_name == "None" {
+                continue;
+            }
+
+            if !asset_info.contains_key(&asset_name) {
+                let asset = assets
+                    .get(&asset_name)
+                    .copied()
+                    .filter(|&o| ue.object_name(o) == asset_name)
+                    .or_else(|| {
+                        ue.object_by_index(weak_index)
+                            .filter(|&o| ue.object_name(o) == asset_name)
+                    });
+                let info = match asset {
+                    Some(asset) => AssetInfo {
+                        display_name: ue
+                            .ftext(asset + offsets.asset_display_name)
+                            .unwrap_or_default(),
+                        description: ue
+                            .ftext(asset + offsets.asset_description)
+                            .unwrap_or_default(),
+                        category: process
+                            .read_u8(asset + offsets.asset_category)
+                            .and_then(|v| offsets.category_names.get(&(v as i64)).cloned())
+                            .unwrap_or_default(),
+                    },
+                    None => AssetInfo {
+                        display_name: String::new(),
+                        description: String::new(),
+                        category: String::new(),
+                    },
+                };
+                asset_info.insert(asset_name.clone(), info);
+            }
+
+            let entry = totals.entry(asset_name.clone()).or_insert_with(|| {
+                order.push(asset_name.clone());
+                (0, 0)
+            });
+            entry.0 += amount as i64;
+            entry.1 += 1;
+        }
+
+        let amount_total: i64 = totals.values().map(|(amount, _)| amount).sum();
+        let info = &mut snapshot.pools[pool_index];
+        info.amount_total = amount_total;
+        info.consistent = amount_total == (item_count as i64 + item_count_unlimited as i64);
+
+        for asset_name in order {
+            let (amount, stacks) = totals[&asset_name];
+            let info = &asset_info[&asset_name];
+            snapshot.items.push(StorageItem {
+                pool: pool_name.clone(),
+                display_name: info.display_name.trim().to_string(),
+                description: info.description.trim().to_string(),
+                game_category: info.category.clone(),
+                asset_name,
+                amount,
+                stacks,
+            });
+        }
+    }
+
+    if !process.is_alive() {
+        return Err("The Palia client exited while reading.".into());
+    }
+    Ok(())
+}
+
+/// Scans the whole object array for the reflection types, the player's storage component and the
+/// loaded item definitions.
+#[cfg(windows)]
+fn scan(ue: &unreal::Unreal, pid: u32, module_base: u64) -> Result<Session, String> {
+    let wanted_types: HashSet<&str> = TYPES.iter().copied().collect();
+    let mut class_names: HashMap<u64, String> = HashMap::new();
+    let mut types: HashMap<String, u64> = HashMap::new();
+    let mut components: Vec<u64> = Vec::new();
+    let mut assets: HashMap<String, u64> = HashMap::new();
+
+    for object in ue.all_objects() {
+        let Some(header) = ue.header(object) else {
+            continue;
+        };
+        if header.class == 0 {
+            continue;
+        }
+        let class_name = class_names
+            .entry(header.class)
+            .or_insert_with(|| ue.object_name(header.class));
+        match class_name.as_str() {
+            "Class" | "ScriptStruct" => {
+                let name = ue.fname_parts(header.name_index, header.name_number);
+                if wanted_types.contains(name.as_str()) && !types.contains_key(&name) {
+                    types.insert(name, object);
+                }
+            }
+            "StorageComponent" if !header.is_default_object() => components.push(object),
+            "VAL_ItemTypeDefinitionAsset" if !header.is_default_object() => {
+                assets.insert(
+                    ue.fname_parts(header.name_index, header.name_number),
+                    object,
+                );
+            }
+            _ => {}
+        }
+    }
+
+    let offsets = resolve_offsets(ue, &types)?;
+    // Several characters may exist (e.g. visitors); the local player's component is the one
+    // that has storage items replicated to the client.
+    let items_count_offset = offsets.pools[0].1 + offsets.pool_items + 8;
+    let component = components
+        .iter()
+        .copied()
+        .max_by_key(|&c| ue.process.read_i32(c + items_count_offset).unwrap_or(0))
+        .ok_or("The player storage was not found. Load into the game world first.")?;
+
+    Ok(Session {
+        pid,
+        module_base,
+        globals: ue.globals,
+        types,
+        component,
+        assets,
+    })
+}

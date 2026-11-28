@@ -1,3 +1,15 @@
+# Palia Storage Viewer
+
+A Windows application that shows the player storage of a running [Palia](https://palia.com) client as searchable cards.
+
+* The storage is read from the game client's memory **read-only** (the process is opened with `PROCESS_VM_READ` only and nothing is written). The read happens only when you press **Refresh** (toolbar, *File* menu or <kbd>F5</kbd>).
+* Each card shows the item name, category, amount, stack count and description; click a card to open the item on the wiki.
+* The search uses [Fuse.js](https://www.fusejs.io) over the item **name**, **category** and **description**, and can be combined with the category filter, the pool filter (storage / lockbox) and sorting.
+* Item images and categories come from [palia.wiki.gg](https://palia.wiki.gg/wiki/Category:Items) (CC BY-SA 4.0). The catalog is bundled in `src/data/wikiItems.json`; regenerate it with `npm run update-wiki-items`.
+* The engine globals are located by scanning and the game's field offsets are resolved from the engine's reflection data at runtime, so most game patches do not need code changes. `cargo run --release --example dump_storage` (in `src-tauri`) prints the storage to the console for diagnostics.
+
+---
+
 # Tauri + React + Vite + Typescript + antd + i18next + Tokio + Styled Components
 
 This template should help get you started developing with [Tauri](https://tauri.app), [React](https://react.dev), [Vite](https://vitejs.dev), [Typescript](https://www.typescriptlang.org), [antd](https://ant.design), [i18next](https://www.i18next.com), [Styled Components](https://styled-components.com) and [Tokio](https://tokio.rs).
