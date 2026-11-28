@@ -1,7 +1,7 @@
 /*
 MIT License
 
-Copyright (c) 2024 Petteri Kautonen
+Copyright (c) 2024-2026 Petteri Kautonen
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -110,12 +110,12 @@ const AboutPopup = ({
         >
             {contextHolder}
             <div className={classNames(AboutPopup.name, className)}>
-                <div className="Popup-versionText">{`${appName}, ${translate("copyright")} © 2024 VPKSoft, v.${appVersion}`}</div>
+                <div className="Popup-versionText">{`${appName}, ${translate("copyright")} © 2024-2026 VPKSoft, v.${appVersion}`}</div>
                 <div className="Popup-licenseText">{translate("license")}</div>
                 <div className="Popup-licenseContent">
                     {`MIT License
 
-Copyright (c) 2024 #COPYRIGHT#
+Copyright (c) 2024-2026 Petteri Kautonen
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
