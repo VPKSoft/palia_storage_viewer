@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. `productName: "TauriTemplate"` in `src-tauri/tauri.conf.json`, the package name `tauri_template`, the `change-name-owner-src/` rename script, the README's template section). The Rust library crate is `tauri_app_lib`.
+A Windows Tauri 2 desktop app (Rust backend + React/TypeScript/antd frontend) that reads the player's storage from a running Palia client's memory **read-only** and shows it as searchable cards. It was created from a Tauri template, so some template leftovers remain (e.g. the package name `tauri_template`, the `change-name-owner-src/` rename script, the README's template section). The Rust library crate is `tauri_app_lib`.
 
 ## Hard constraint: read-only
 
@@ -56,5 +56,7 @@ There are no automated tests. Biome only covers `src/**/*.ts(x)` (4-space indent
 **Frontend.** `src/App.tsx` hosts the custom title bar, menu/toolbar (`src/menu/`) and `src/components/storage/StorageView.tsx` (cards, Fuse.js search over name/category/description, category/pool filters, sorting). `toViewItems` joins backend items with the bundled wiki catalog `src/data/wikiItems.json` by normalized display name; it falls back to the game category enum and a name derived from the asset name. The category filter is a `TreeSelect`: each wiki item carries `subcategories` (paths of wiki categories below its category, read from the Category:Items tree by the update script), and selecting a node matches the category or any sub-category path prefix. Item images are hot-linked from palia.wiki.gg, not bundled.
 
 **Localization.** i18next with `en` and `fi`, each split into `ui.json`, `messages.json`, `settings.json` under `src/localization/`. Add new keys to every locale. The `rust_i18n_transform` tool is template tooling; the backend does not use rust-i18n currently.
+
+**App icon.** The source is `src-tauri/icons/app-icon.svg` (copies in `src/img/app-icon.svg` for the title bar and `public/app-icon.svg` for the favicon). Regenerate the bundle icons with `npx tauri icon src-tauri/icons/app-icon.svg` and delete the generated `android/` and `ios/` folders.
 
 **Data licensing.** `src/data/wikiItems.json` is CC BY-SA 4.0 (Palia Wiki contributors, see `src/data/LICENSE.md`); code is MIT.

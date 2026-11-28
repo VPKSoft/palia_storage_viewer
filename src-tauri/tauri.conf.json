@@ -1,5 +1,5 @@
 {
-  "productName": "TauriTemplate",
+  "productName": "Palia Storage Viewer",
   "version": "../package.json",
   "identifier": "Tauri.React.Vite.Typescript.antd.i18next",  
   "build": {
@@ -11,7 +11,7 @@
   "app": {
     "windows": [
       {
-        "title": "TauriTemplate",
+        "title": "Palia Storage Viewer",
         "width": 800,
         "height": 600,
         "decorations": false

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lid -->
+  <path d="M48 104
+           C48 56 80 32 128 32
+           C176 32 208 56 208 104
+           Z"
+        fill="#d89b2b"
+        stroke="#6b4a15"
+        stroke-width="8"/>
+
+  <!-- Chest body -->
+  <rect x="40" y="104" width="176" height="120" rx="12"
+        fill="#b97820"
+        stroke="#6b4a15"
+        stroke-width="8"/>
+
+  <!-- Metal bands -->
+  <rect x="72" y="104" width="16" height="120" fill="#cfd8dc"/>
+  <rect x="168" y="104" width="16" height="120" fill="#cfd8dc"/>
+
+  <!-- Lid bands -->
+  <path d="M72 104 C72 68 92 48 128 48 C164 48 184 68 184 104"
+        fill="none"
+        stroke="#cfd8dc"
+        stroke-width="16"/>
+
+  <!-- Lock plate -->
+  <rect x="108" y="116" width="40" height="52" rx="6"
+        fill="#f2c94c"
+        stroke="#6b4a15"
+        stroke-width="6"/>
+
+  <!-- Keyhole -->
+  <circle cx="128" cy="136" r="8" fill="#6b4a15"/>
+  <rect x="124" y="136" width="8" height="16" fill="#6b4a15"/>
+
+  <!-- Highlights -->
+  <path d="M64 88
+           C88 56 168 56 192 88"
+        fill="none"
+        stroke="#f5c76a"
+        stroke-width="6"
+        stroke-linecap="round"
+        opacity="0.8"/>
+</svg>
