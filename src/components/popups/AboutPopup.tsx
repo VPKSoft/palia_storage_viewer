@@ -72,12 +72,12 @@ const AboutPopup = ({
 
     // Open the https://tauri.app URL when the corresponding component is clicked.
     const openAppUrl = React.useCallback(() => {
-        void open("https://tauri.app");
+        void open("https://github.com/VPKSoft/palia_storage_viewer/releases");
     }, []);
 
     // Open the github.com URL when the corresponding component is clicked.
     const openGitHubUrl = React.useCallback(() => {
-        void open("https://github.com/VPKSoftOrg/tauri_react_vite_ts_script");
+        void open("https://github.com/VPKSoft/palia_storage_viewer");
     }, []);
 
     // Open the latest release from the github.com.
