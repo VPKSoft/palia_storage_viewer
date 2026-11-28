@@ -65,7 +65,8 @@ jobs:
     # The application reads the memory of the Windows game client, so only Windows is built.
     runs-on: windows-latest
     env:
-      # Only used if updater artifacts are enabled (bundle.createUpdaterArtifacts in tauri.conf.json).
+      # Signs the updater artifacts (bundle.createUpdaterArtifacts in tauri.conf.json). The private key and
+      # its password are secrets of the Release environment; the public key is plugins.updater.pubkey.
       TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
 
@@ -74,6 +75,14 @@ jobs:
         run: |
           git config --global core.autocrlf false
           git config --global core.eol lf
+
+      - name: Check the updater signing key
+        shell: bash
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::error::The TAURI_SIGNING_PRIVATE_KEY secret of the Release environment is not set; the updater artifacts cannot be signed."
+            exit 1
+          fi
 
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -112,5 +121,6 @@ jobs:
           releaseDraft: false
           prerelease: ${{ needs.version.outputs.prerelease }}
           generateReleaseNotes: true
-          # The updater endpoint and public key in tauri.conf.json are still template placeholders.
-          uploadUpdaterJson: false
+          # latest.json for the in-app updater (plugins.updater.endpoints in tauri.conf.json).
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
