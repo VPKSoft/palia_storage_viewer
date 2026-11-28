@@ -1,11 +1,22 @@
+use std::sync::Arc;
+
 use config::{get_app_config, get_config_path, set_app_config, AppConfig};
+use palia::{PaliaState, StorageSnapshot};
 
 mod config;
+pub mod palia;
 
-// Learn more about Tauri commands at https://tauri.app/v1/guides/features/command
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
+/// Reads the player storage from the running Palia client.
+///
+/// The memory scan is blocking, so it runs on the blocking thread pool.
+#[tauri::command(async)]
+async fn read_palia_storage(
+    state: tauri::State<'_, Arc<PaliaState>>,
+) -> Result<StorageSnapshot, String> {
+    let state = Arc::clone(&state);
+    tokio::task::spawn_blocking(move || palia::read_storage(&state))
+        .await
+        .map_err(|e| e.to_string())
 }
 
 #[tokio::main]
@@ -14,12 +25,13 @@ pub async fn run() {
     #[cfg(any(target_os = "android", target_os = "ios"))]
     {
         tauri::Builder::default()
+            .manage(Arc::new(PaliaState::default()))
             .plugin(tauri_plugin_os::init())
             .plugin(tauri_plugin_process::init())
             .plugin(tauri_plugin_shell::init())
             .plugin(tauri_plugin_updater::Builder::default().build())
             .invoke_handler(tauri::generate_handler![
-                greet,
+                read_palia_storage,
                 load_settings,
                 save_settings,
             ])
@@ -30,6 +42,7 @@ pub async fn run() {
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
         tauri::Builder::default()
+            .manage(Arc::new(PaliaState::default()))
             .plugin(tauri_plugin_process::init())
             .plugin(tauri_plugin_shell::init())
             .plugin(tauri_plugin_updater::Builder::default().build())
@@ -42,7 +55,7 @@ pub async fn run() {
                     .build(),
             )
             .invoke_handler(tauri::generate_handler![
-                greet,
+                read_palia_storage,
                 load_settings,
                 save_settings,
             ])
