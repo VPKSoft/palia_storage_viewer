@@ -17,7 +17,7 @@ import { AppMenu } from "./menu/AppMenu";
 import { AppMenuToolbar } from "./menu/AppMenuToolbar";
 import { appMenuItems, type MenuKeys } from "./menu/MenuItems";
 import { useNotify } from "./utilities/app/Notify";
-import { readPaliaStorage, type StorageSnapshot, toViewItems } from "./utilities/app/PaliaStorage";
+import { loadSavedStorage, readPaliaStorage, type StorageSnapshot, toViewItems } from "./utilities/app/PaliaStorage";
 import { useSettings, type ViewMode } from "./utilities/app/Settings";
 
 type AppProps = CommonProps;
@@ -74,15 +74,39 @@ const App = ({ className }: AppProps) => {
         }
     }, [setLocale, setTheme, settings]);
 
+    // The latest successfully read storage, shown even if a later read fails (e.g. the game was closed).
     const [snapshot, setSnapshot] = React.useState<StorageSnapshot | null>(null);
+    // The latest read if it failed; cleared by a successful read.
+    const [readError, setReadError] = React.useState<StorageSnapshot | null>(null);
     const [storageLoading, setStorageLoading] = React.useState(false);
     const viewItems = React.useMemo(() => (snapshot === null ? [] : toViewItems(snapshot)), [snapshot]);
+
+    // Show the storage saved by the latest complete read until the user refreshes.
+    React.useEffect(() => {
+        loadSavedStorage()
+            .then(saved => {
+                if (saved !== null) {
+                    // A refresh that finished before the saved copy loaded wins.
+                    setSnapshot(current => current ?? saved);
+                }
+            })
+            .catch(() => {
+                // No saved storage to show; the user can still refresh.
+            });
+    }, []);
 
     // The storage is read only on the user's request (Refresh button, menu or F5).
     const refreshStorage = React.useCallback(() => {
         setStorageLoading(true);
         readPaliaStorage()
-            .then(setSnapshot)
+            .then(result => {
+                if (result.error.length > 0) {
+                    setReadError(result);
+                } else {
+                    setReadError(null);
+                    setSnapshot(result);
+                }
+            })
             .catch((error: unknown) => {
                 notification("error", error instanceof Error ? error : String(error), 10);
             })
@@ -224,6 +248,7 @@ const App = ({ className }: AppProps) => {
             >
                 <StorageView //
                     snapshot={snapshot}
+                    readError={readError}
                     items={viewItems}
                     loading={storageLoading}
                     onRefresh={refreshStorage}

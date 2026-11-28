@@ -1,6 +1,6 @@
 [package]
 name = "palia_storage_viewer"
-version = "0.4.0"
+version = "0.5.0"
 description = "Shows the player storage of a running Palia client by reading its memory read-only"
 authors = ["VPKSoft"]
 edition = "2021"

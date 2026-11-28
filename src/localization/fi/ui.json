@@ -46,5 +46,8 @@
     "disclaimer": "Epävirallinen fanisovellus, ei Palian tekijöiden tekemä. Vain luku; käyttö omalla vastuulla.",
     "viewCards": "Korttinäkymä",
     "viewIcons": "Kuvakenäkymä",
-    "openWikiClick": "Napsauta avataksesi tavaran palia.wiki.gg-sivustolla"
+    "openWikiClick": "Napsauta avataksesi tavaran palia.wiki.gg-sivustolla",
+    "savedStorageShown": "Näytetään {{time}} tallennettu varasto. Käynnistä Palia ja lue varasto uudelleen nähdäksesi nykyisen varaston.",
+    "savedStorageShownNoTime": "Näytetään tallennettu varasto. Käynnistä Palia ja lue varasto uudelleen nähdäksesi nykyisen varaston.",
+    "readAt": "Luettu {{time}}"
 }

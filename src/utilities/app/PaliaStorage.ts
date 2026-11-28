@@ -35,6 +35,10 @@ export type StorageSnapshot = {
     items: StorageItem[];
     error: string;
     elapsedMs: number;
+    /** When the storage was read, in milliseconds since the Unix epoch; 0 if unknown. */
+    readAt: number;
+    /** `true` when the snapshot is the saved copy of an earlier read, not read from the running game. */
+    cached: boolean;
 };
 
 /** An item entry of the bundled palia.wiki.gg catalog (see scripts/fetch-wiki-items.mjs). */
@@ -144,3 +148,9 @@ export const toViewItems = (snapshot: StorageSnapshot): ViewItem[] =>
  * @returns A promise to the storage snapshot.
  */
 export const readPaliaStorage = async () => (await invoke("read_palia_storage")) as StorageSnapshot;
+
+/**
+ * Loads the storage saved by the latest complete read, available also when the Palia client is not running.
+ * @returns A promise to the saved storage snapshot or `null` if no storage has been saved yet.
+ */
+export const loadSavedStorage = async () => (await invoke("load_saved_storage")) as StorageSnapshot | null;
