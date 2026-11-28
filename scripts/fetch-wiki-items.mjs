@@ -50,6 +50,7 @@ const EXCLUDED_SUBCATEGORIES = new Set([
     "Outdoor Only Decor",
     "Ceiling Decor",
     "Wall Decor",
+    "Miscellaneous Decor",
 ]);
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
