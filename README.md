@@ -8,6 +8,30 @@ A Windows application that shows the player storage of a running [Palia](https:/
 * Item images and categories come from [palia.wiki.gg](https://palia.wiki.gg/wiki/Category:Items) (CC BY-SA 4.0). The catalog is bundled in `src/data/wikiItems.json`; regenerate it with `npm run update-wiki-items`.
 * The engine globals are located by scanning and the game's field offsets are resolved from the engine's reflection data at runtime, so most game patches do not need code changes. `cargo run --release --example dump_storage` (in `src-tauri`) prints the storage to the console for diagnostics.
 
+## Disclaimer
+
+**Palia Storage Viewer is an unofficial fan project. It is not affiliated with, endorsed by or supported by the developers or publisher of Palia.** "Palia" and related names are trademarks of their respective owners and are used here only to describe what the application works with.
+
+* Reading a game client's memory with a third-party program may be against the game's Terms of Service and could lead to action against your account, even when nothing is changed. Read the Terms of Service of Palia and **use this application at your own risk**. The authors accept no responsibility for any consequences of its use.
+* The application only shows the player's own storage. It does not change the game, its memory, its files or its network traffic, and it does not automate anything in the game.
+* Security software may warn about a program that reads another process's memory. Download releases only from this repository's [Releases](../../releases) page.
+
+## Read-only by design
+
+The application is, and will stay, read-only:
+
+* The game process is opened with only `PROCESS_VM_READ | PROCESS_QUERY_INFORMATION` access ([process.rs](src-tauri/src/palia/process.rs)).
+* There is no code for writing memory, injecting code, creating threads in or hooking the game.
+* The [read-only guard](.github/workflows/read-only-guard.yml) runs on every push and pull request and fails when the code uses any Windows API or access right that could modify another process. Run it locally with `npm run check-read-only`.
+
+Contributions that change the game's memory, automate gameplay or read data beyond the player's own storage (for example world objects or other players) will not be accepted.
+
+## Licenses
+
+* The source code is licensed under the [MIT License](LICENSE).
+* The item catalog [`src/data/wikiItems.json`](src/data/wikiItems.json) (item names, categories, groups and descriptions) is derived from the [Palia Wiki](https://palia.wiki.gg) and is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) by the Palia Wiki contributors. See [src/data/LICENSE.md](src/data/LICENSE.md).
+* Item images are not bundled. They are loaded from palia.wiki.gg when displayed and remain the property of their respective owners.
+
 ---
 
 # Tauri + React + Vite + Typescript + antd + i18next + Tokio + Styled Components

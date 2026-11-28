@@ -12,7 +12,8 @@
         "release": "tauri build",
         "lint": "biome lint && biome format && biome check",
         "lint-fix": "biome lint --write && biome format --write && biome check --write",
-        "update-wiki-items": "node scripts/fetch-wiki-items.mjs"
+        "update-wiki-items": "node scripts/fetch-wiki-items.mjs",
+        "check-read-only": "node scripts/check-read-only.mjs"
     },
     "dependencies": {
         "@ant-design/icons": "^6.3.4",
