@@ -16,7 +16,8 @@
         "check-read-only": "node scripts/check-read-only.mjs",
         "check-version": "node scripts/version.mjs check",
         "bump-version": "node scripts/version.mjs bump",
-        "set-version": "node scripts/version.mjs set"
+        "set-version": "node scripts/version.mjs set",
+        "stop-dev": "node scripts/stop-dev.mjs"
     },
     "dependencies": {
         "@ant-design/icons": "^6.3.4",
