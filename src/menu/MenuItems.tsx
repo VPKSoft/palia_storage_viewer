@@ -6,6 +6,7 @@ import {
     faFileExport,
     faGear,
     faInfo,
+    faQuestion,
     faRotate,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -53,6 +54,14 @@ export const appMenuItems = (localize?: LocalizeFunction): MenuItems => [
         icon: <FontAwesomeIcon icon={faCircleQuestion as IconProp} />,
         children: [
             {
+                key: "helpContentsMenu",
+                label: localize?.("helpContentsMenu") ?? "Help (F1)",
+                icon: <FontAwesomeIcon icon={faQuestion as IconProp} />,
+            },
+            {
+                type: "divider",
+            },
+            {
                 key: "aboutMenu",
                 label: localize?.("aboutMenu") ?? "About",
                 icon: <FontAwesomeIcon icon={faInfo as IconProp} />,
@@ -65,6 +74,7 @@ export type MenuKeys =
     | "fileMenu"
     | "helpMenu"
     | "aboutMenu"
+    | "helpContentsMenu"
     | "exitMenu"
     | "preferencesMenu"
     | "menuDrawer"

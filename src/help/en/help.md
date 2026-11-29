@@ -1,0 +1,64 @@
+# Palia Storage Viewer
+
+Palia Storage Viewer shows the items in your Palia storage chests and lockbox as searchable cards, so you can check what you have without walking to your storage in the game.
+
+![The main window with the storage items](main-view.png)
+
+## Reading the storage
+
+1. Start Palia and load into the world with your character.
+2. Press **Refresh** in the toolbar, choose **File → Refresh storage**, or press **F5**.
+
+The storage is read only when you ask for it. Read it again whenever you want to see changes made in the game.
+
+If the game was moving items while the storage was read, a warning asks you to refresh again, because some amounts may be off.
+
+### When the game is closed
+
+After every complete read, the app saves the storage on your computer. When you start the app, or the game is closed, the latest saved storage is shown with the time it was read. Start Palia and refresh to see the current storage.
+
+## Finding items
+
+![The search box and filters above the items](filters.png)
+
+- **Search** finds items by name, category or description. Small typing mistakes are allowed.
+- **Category** limits the items to a category, such as *Fish* or *Furniture*. Choosing a category also shows the items of its sub-categories.
+- **Storage / Lockbox** shows the items of one place only, or of both.
+- **Quality** shows only starred or only normal items. Starred and normal stacks of the same item are shown as separate entries.
+- **Sort** orders the items by relevance, amount, name or category.
+
+The line under the filters tells how many items are shown and their total amount.
+
+## Views
+
+Switch between two views with the buttons next to the filters:
+
+- **Card view** shows the image, name, category, description and amount of every item.
+- **Icon view** shows only the images and amounts, so many more items fit on the screen.
+
+Click an item to open its page on [palia.wiki.gg](https://palia.wiki.gg).
+
+## Exporting
+
+Choose **File → Export to JSON...** or press the export button in the toolbar, and pick a file. The file lists every item with its name, amount and whether it is starred. The storage and the lockbox are combined.
+
+![Exporting the items to a JSON file](export.png)
+
+## Preferences
+
+**File → Preferences** lets you change the language, switch the dark mode on or off, and choose whether the window position and size are remembered.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| *The Palia client is not running* | Start the game and load into the world before refreshing. |
+| The amounts look wrong | Refresh again; the game may have been updating the storage. |
+| An item has no image or category | The item is missing from the bundled wiki data. Its name is derived from the game data. |
+| Nothing is shown after a game update | The game's memory layout may have changed. Check for a new version under **Help → About**. |
+
+## Safety
+
+The app only **reads** the game's memory. It never changes anything in the game and it reads only your own storage. This is an unofficial fan app and not affiliated with the makers of Palia; use it at your own risk.
+
+Item images and categories come from the Palia Wiki contributors under the CC BY-SA 4.0 license.

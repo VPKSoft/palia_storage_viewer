@@ -1,0 +1,64 @@
+# Palia Storage Viewer
+
+Palia Storage Viewer näyttää Palian varastoarkkujesi ja lukkolaatikkosi tavarat haettavina kortteina, joten voit tarkistaa tavarasi kävelemättä pelissä varastolle.
+
+![Pääikkuna ja varaston tavarat](main-view.png)
+
+## Varaston lukeminen
+
+1. Käynnistä Palia ja siirry hahmollasi pelimaailmaan.
+2. Paina työkalurivin **Virkistä**-painiketta, valitse **Tiedosto → Lue varasto** tai paina **F5**.
+
+Varasto luetaan vain pyydettäessä. Lue se uudelleen aina, kun haluat nähdä pelissä tehdyt muutokset.
+
+Jos peli siirteli tavaroita lukemisen aikana, varoitus pyytää lukemaan varaston uudelleen, koska osa määristä voi olla virheellisiä.
+
+### Kun peli on suljettu
+
+Jokaisen onnistuneen lukemisen jälkeen sovellus tallentaa varaston tietokoneellesi. Kun käynnistät sovelluksen tai peli on suljettu, näytetään viimeksi tallennettu varasto ja sen lukemisaika. Käynnistä Palia ja lue varasto uudelleen nähdäksesi nykyisen varaston.
+
+## Tavaroiden etsiminen
+
+![Hakukenttä ja suodattimet tavaroiden yläpuolella](filters.png)
+
+- **Haku** etsii tavaroita nimen, kategorian tai kuvauksen perusteella. Pienet kirjoitusvirheet sallitaan.
+- **Kategoria** rajaa tavarat yhteen kategoriaan, kuten *Fish* tai *Furniture*. Kategorian valinta näyttää myös sen alakategorioiden tavarat.
+- **Varasto / Lukkolaatikko** näyttää vain toisen paikan tavarat tai molempien.
+- **Laatu** näyttää vain tähdelliset tai vain tavalliset tavarat. Saman tavaran tähdelliset ja tavalliset pinot näytetään erikseen.
+- **Järjestys** lajittelee tavarat osuvuuden, määrän, nimen tai kategorian mukaan.
+
+Suodattimien alla oleva rivi kertoo, montako tavaraa näytetään ja niiden yhteismäärän.
+
+## Näkymät
+
+Vaihda näkymää suodattimien vieressä olevilla painikkeilla:
+
+- **Korttinäkymä** näyttää jokaisen tavaran kuvan, nimen, kategorian, kuvauksen ja määrän.
+- **Kuvakenäkymä** näyttää vain kuvat ja määrät, joten ruudulle mahtuu paljon enemmän tavaroita.
+
+Napsauta tavaraa avataksesi sen sivun [palia.wiki.gg](https://palia.wiki.gg)-sivustolla.
+
+## Vienti
+
+Valitse **Tiedosto → Vie JSON-tiedostoon...** tai paina työkalurivin vientipainiketta ja valitse tiedosto. Tiedostossa on jokainen tavara nimineen, määrineen ja tieto siitä, onko se tähdellinen. Varaston ja lukkolaatikon tavarat yhdistetään.
+
+![Tavaroiden vienti JSON-tiedostoon](export.png)
+
+## Asetukset
+
+**Tiedosto → Asetukset** -kohdassa voit vaihtaa kielen, kytkeä tumman tilan päälle tai pois ja valita, muistetaanko ikkunan sijainti ja koko.
+
+## Ongelmatilanteet
+
+| Ongelma | Mitä tehdä |
+| --- | --- |
+| *Palia ei ole käynnissä* | Käynnistä peli ja siirry pelimaailmaan ennen varaston lukemista. |
+| Määrät näyttävät vääriltä | Lue varasto uudelleen; peli on voinut päivittää varastoa lukemisen aikana. |
+| Tavaralla ei ole kuvaa tai kategoriaa | Tavara puuttuu sovelluksen mukana tulevista wikitiedoista. Sen nimi muodostetaan pelin tiedoista. |
+| Mitään ei näy pelin päivityksen jälkeen | Pelin muistirakenne on voinut muuttua. Tarkista uusi versio kohdasta **Apu → Tietoja**. |
+
+## Turvallisuus
+
+Sovellus vain **lukee** pelin muistia. Se ei koskaan muuta mitään pelissä, ja se lukee vain oman varastosi. Tämä on epävirallinen fanisovellus, eikä se ole Palian tekijöiden tekemä; käyttö omalla vastuulla.
+
+Tavaroiden kuvat ja kategoriat ovat Palia Wikin kirjoittajien tekemiä, ja ne on lisensoitu CC BY-SA 4.0 -lisenssillä.
