@@ -54,5 +54,7 @@
     "exportTooltip": "Vie varaston esineet JSON-tiedostoon",
     "exportNothing": "Vietäviä esineitä ei ole. Päivitä varasto ensin.",
     "exportDone": "Esineet vietiin tiedostoon {{path}}.",
-    "exportFailed": "Vienti epäonnistui: {{error}}"
+    "exportFailed": "Vienti epäonnistui: {{error}}",
+    "helpContentsMenu": "Ohje (F1)",
+    "helpTitle": "Ohje"
 }

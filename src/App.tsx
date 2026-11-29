@@ -8,6 +8,7 @@ import { styled } from "styled-components";
 import "./App.css";
 import { StyledTitle } from "./components/app/WindowTitle";
 import { AboutPopup } from "./components/popups/AboutPopup";
+import { HelpPopup } from "./components/popups/HelpPopup";
 import { PreferencesPopup } from "./components/popups/PreferencesPopup";
 import { StorageView } from "./components/storage/StorageView";
 import type { CommonProps } from "./components/Types";
@@ -40,6 +41,7 @@ const mobile = osType === "ios" || osType === "android";
 const App = ({ className }: AppProps) => {
     const [aboutPopupVisible, setAboutPopupVisible] = React.useState(false);
     const [preferencesVisible, setPreferencesVisible] = React.useState(false);
+    const [helpVisible, setHelpVisible] = React.useState(false);
     const [notificationContext, notification] = useNotify();
 
     // Report settings load/save failures to the user.
@@ -151,6 +153,9 @@ const App = ({ className }: AppProps) => {
                 if (!storageLoading) {
                     refreshStorage();
                 }
+            } else if (e.key === "F1") {
+                e.preventDefault();
+                setHelpVisible(true);
             }
         };
         globalThis.addEventListener("keydown", onKeyDown);
@@ -165,6 +170,10 @@ const App = ({ className }: AppProps) => {
 
     const aboutPopupClose = React.useCallback(() => {
         setAboutPopupVisible(false);
+    }, []);
+
+    const helpPopupClose = React.useCallback(() => {
+        setHelpVisible(false);
     }, []);
 
     const menuItems = React.useMemo(() => {
@@ -191,6 +200,10 @@ const App = ({ className }: AppProps) => {
                 }
                 case "aboutMenu": {
                     setAboutPopupVisible(true);
+                    break;
+                }
+                case "helpContentsMenu": {
+                    setHelpVisible(true);
                     break;
                 }
                 case "preferencesMenu": {
@@ -294,6 +307,10 @@ const App = ({ className }: AppProps) => {
                 visible={aboutPopupVisible}
                 onClose={aboutPopupClose}
                 textColor="white"
+            />
+            <HelpPopup //
+                visible={helpVisible}
+                onClose={helpPopupClose}
             />
             {updateSettings && (
                 <PreferencesPopup //

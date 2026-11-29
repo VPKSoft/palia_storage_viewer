@@ -1,5 +1,13 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faBars, faDoorOpen, faFileExport, faGear, faInfo, faRotate } from "@fortawesome/free-solid-svg-icons";
+import {
+    faBars,
+    faDoorOpen,
+    faFileExport,
+    faGear,
+    faInfo,
+    faQuestion,
+    faRotate,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import * as React from "react";
 import type { LocalizeFunction } from "../localization/Localization";
@@ -49,6 +57,12 @@ export const appToolbarItems = (
             clickActionObject: "exitMenu",
         },
         "|",
+        {
+            icon: <FontAwesomeIcon icon={faQuestion as IconProp} />,
+            title: localize?.("helpContentsMenu") ?? "Help (F1)",
+            tooltipTitle: localize?.("helpContentsMenu") ?? "Help (F1)",
+            clickActionObject: "helpContentsMenu",
+        },
         {
             icon: <FontAwesomeIcon icon={faInfo as IconProp} />,
             title: localize?.("aboutMenu") ?? "About",

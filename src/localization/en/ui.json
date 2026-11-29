@@ -54,5 +54,7 @@
     "exportTooltip": "Export the storage items to a JSON file",
     "exportNothing": "There are no items to export. Refresh the storage first.",
     "exportDone": "The items were exported to {{path}}.",
-    "exportFailed": "The export failed: {{error}}"
+    "exportFailed": "The export failed: {{error}}",
+    "helpContentsMenu": "Help (F1)",
+    "helpTitle": "Help"
 }
