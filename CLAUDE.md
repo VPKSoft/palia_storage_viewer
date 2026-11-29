@@ -23,6 +23,7 @@ Semantic versioning; `package.json` is the source of truth and `src-tauri/tauri.
 ```powershell
 npm install                 # frontend deps
 npm run tauri dev           # run the app (Vite on :1420 + Tauri)
+npm run stop-dev            # stop a leftover Vite dev server of this project
 npm run lint                # biome lint + format + check (CI uses `npx biome ci`)
 npm run lint-fix            # apply Biome fixes
 npm run check-read-only     # the read-only guard
@@ -33,6 +34,8 @@ npm run check-version       # package.json / package-lock.json / Cargo.toml / Ca
 npm run bump-version -- minor   # or major / patch; npm run set-version -- 1.2.3 sets it explicitly
 ./run-ci-checks.ps1 -SkipInstall -NoBundle   # run all CI checks locally
 ```
+
+Stop `tauri dev` by closing the app window or with Ctrl+C. Killing the Tauri CLI's node process leaves Vite (and the app) running, and the next start fails with "Found another Vite dev process for this project"; `npm run stop-dev` stops that Vite. The VS Code "Tauri Development Debug" launch stops its background `ui:dev` Vite task through the `postDebugTask` `ui:dev:stop`.
 
 Backend diagnostics without the UI (in `src-tauri`, needs Palia running):
 
