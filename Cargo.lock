@@ -2498,7 +2498,7 @@ dependencies = [
 
 [[package]]
 name = "palia_storage_viewer"
-version = "0.7.3"
+version = "0.8.0"
 dependencies = [
  "serde",
  "serde_derive",

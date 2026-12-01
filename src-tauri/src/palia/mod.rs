@@ -10,7 +10,7 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 
 #[cfg(windows)]
-mod process;
+pub(crate) mod process;
 #[cfg(windows)]
 mod unreal;
 
