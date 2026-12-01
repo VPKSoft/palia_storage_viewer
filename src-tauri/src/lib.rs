@@ -6,6 +6,7 @@ use palia::{PaliaState, StorageSnapshot};
 mod config;
 mod export;
 pub mod palia;
+pub mod relaunch;
 mod storage_cache;
 
 /// Reads the player storage from the running Palia client.
@@ -57,6 +58,13 @@ async fn export_storage(path: String, items: Vec<export::ExportItem>) -> Result<
         .map_err(|e| e.to_string())?
 }
 
+/// Starts a watcher that relaunches the application once the update is installed.
+/// The frontend calls this right before installing the update, which exits the application on Windows.
+#[tauri::command]
+fn schedule_relaunch_after_update() -> Result<(), String> {
+    relaunch::schedule_after_update()
+}
+
 #[tokio::main]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub async fn run() {
@@ -73,6 +81,7 @@ pub async fn run() {
                 read_palia_storage,
                 load_saved_storage,
                 export_storage,
+                schedule_relaunch_after_update,
                 load_settings,
                 save_settings,
             ])
@@ -100,6 +109,7 @@ pub async fn run() {
                 read_palia_storage,
                 load_saved_storage,
                 export_storage,
+                schedule_relaunch_after_update,
                 load_settings,
                 save_settings,
             ])

@@ -51,32 +51,35 @@ fn wide_to_string(wide: &[u16]) -> String {
 
 /// Finds the first running process whose executable name satisfies `predicate`.
 pub fn find_process(predicate: impl Fn(&str) -> bool) -> Option<ProcessInfo> {
+    running_processes()
+        .into_iter()
+        .find(|process| predicate(&process.exe_name))
+}
+
+/// Lists the running processes.
+pub fn running_processes() -> Vec<ProcessInfo> {
+    let mut result = Vec::new();
     unsafe {
         let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
         if snapshot == INVALID_HANDLE_VALUE {
-            return None;
+            return result;
         }
         let mut entry: PROCESSENTRY32W = zeroed();
         entry.dwSize = size_of::<PROCESSENTRY32W>() as u32;
-        let mut result = None;
         if Process32FirstW(snapshot, &mut entry) != 0 {
             loop {
-                let name = wide_to_string(&entry.szExeFile);
-                if predicate(&name) {
-                    result = Some(ProcessInfo {
-                        pid: entry.th32ProcessID,
-                        exe_name: name,
-                    });
-                    break;
-                }
+                result.push(ProcessInfo {
+                    pid: entry.th32ProcessID,
+                    exe_name: wide_to_string(&entry.szExeFile),
+                });
                 if Process32NextW(snapshot, &mut entry) == 0 {
                     break;
                 }
             }
         }
         CloseHandle(snapshot);
-        result
     }
+    result
 }
 
 impl Process {
