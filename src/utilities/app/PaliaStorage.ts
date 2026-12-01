@@ -155,32 +155,39 @@ export const readPaliaStorage = async () => (await invoke("read_palia_storage"))
  */
 export const loadSavedStorage = async () => (await invoke("load_saved_storage")) as StorageSnapshot | null;
 
-/** One item of the exported JSON file. */
+/**
+ * One item of the exported JSON file. The file follows the amount import format of game-item-tracker: the amounts are
+ * number fields, and the field names match its *Inventory* counter and *Starred* variant.
+ */
 export type ExportItem = {
     name: string;
-    count: number;
-    starred: boolean;
+    /** The amount of normal (not starred) stacks. */
+    inventory: number;
+    /** The amount of starred stacks. */
+    starredInventory: number;
 };
 
 /**
- * Creates the export entries of the view items. The storage and lockbox amounts of the same item and star quality are
- * combined into one entry.
+ * Creates the export entries of the view items: one entry per item name with the normal and starred amounts. The
+ * storage and lockbox amounts are combined.
  * @param items The view items.
- * @returns The export entries sorted by name, normal before starred.
+ * @returns The export entries sorted by name.
  */
 export const toExportItems = (items: ViewItem[]): ExportItem[] => {
-    const byKey = new Map<string, ExportItem>();
+    const byName = new Map<string, ExportItem>();
     for (const item of items) {
-        const starred = item.qualityStars > 0;
-        const key = `${item.name}/${starred}`;
-        const existing = byKey.get(key);
-        if (existing) {
-            existing.count += item.amount;
+        let entry = byName.get(item.name);
+        if (!entry) {
+            entry = { name: item.name, inventory: 0, starredInventory: 0 };
+            byName.set(item.name, entry);
+        }
+        if (item.qualityStars > 0) {
+            entry.starredInventory += item.amount;
         } else {
-            byKey.set(key, { name: item.name, count: item.amount, starred });
+            entry.inventory += item.amount;
         }
     }
-    return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name) || Number(a.starred) - Number(b.starred));
+    return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 };
 
 /**
