@@ -29,3 +29,41 @@
 h1 {
   text-align: center;
 }
+
+/* Antd-styled scrollbars: rounded primary-colored thumb, no track. The colors are set from the antd theme tokens
+   in AntdThemeContext (updateBackround). WebView2 is Chromium, so the ::-webkit-scrollbar rules apply. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--scrollbar-thumb, #91caff);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #1677ff);
+}
+
+/* Antd tables set scrollbar-color, which disables ::-webkit-scrollbar in Chromium; reset it so tables match. */
+body .ant-table-wrapper .ant-table {
+  scrollbar-color: auto;
+}
+
+/* Firefox has no ::-webkit-scrollbar: a thin scrollbar in the same color. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, #91caff) transparent;
+  }
+
+  body .ant-table-wrapper .ant-table {
+    scrollbar-color: var(--scrollbar-thumb, #91caff) transparent;
+  }
+}

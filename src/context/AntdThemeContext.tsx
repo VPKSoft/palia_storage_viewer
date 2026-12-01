@@ -82,6 +82,13 @@ const AntdThemeProvider = ({ children }: Props) => {
                     root.style.color = token.colorPrimary;
                 }
             }
+
+            // The scrollbar colors used by styles.css. In dark mode colorPrimaryBorder can equal the
+            // colorPrimaryBg background of #root, so use stronger primary shades there.
+            const dark = antdTheme === "dark";
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty("--scrollbar-thumb", dark ? token.colorPrimaryActive : token.colorPrimaryBorder);
+            rootStyle.setProperty("--scrollbar-thumb-hover", dark ? token.colorPrimaryHover : token.colorPrimary);
         },
         [antdTheme]
     );
