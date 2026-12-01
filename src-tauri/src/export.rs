@@ -2,12 +2,16 @@
 
 use serde::{Deserialize, Serialize};
 
-/// One exported item: the display name, the total amount and whether the stacks are starred.
+/// One exported item: the display name and the amounts of normal and starred stacks.
+///
+/// The file follows the amount import format of game-item-tracker (`docs/AMOUNT_IMPORT.md`): the amounts are number
+/// fields named after its *Inventory* counter and *Starred* variant, so the import suggests the right counters.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExportItem {
     pub name: String,
-    pub count: u64,
-    pub starred: bool,
+    pub inventory: u64,
+    #[serde(rename(serialize = "starred_inventory", deserialize = "starredInventory"))]
+    pub starred_inventory: u64,
 }
 
 /// Writes the items as a pretty-printed JSON array to `path`.

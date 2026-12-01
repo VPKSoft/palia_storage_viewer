@@ -40,7 +40,7 @@ Napsauta tavaraa avataksesi sen sivun [palia.wiki.gg](https://palia.wiki.gg)-siv
 
 ## Vienti
 
-Valitse **Tiedosto → Vie JSON-tiedostoon...** tai paina työkalurivin vientipainiketta ja valitse tiedosto. Tiedostossa on jokainen tavara nimineen, määrineen ja tieto siitä, onko se tähdellinen. Varaston ja lukkolaatikon tavarat yhdistetään.
+Valitse **Tiedosto → Vie JSON-tiedostoon...** tai paina työkalurivin vientipainiketta ja valitse tiedosto. Tiedostossa on jokainen tavara kerran nimineen, tavallisine määrineen (`inventory`) ja tähdellisine määrineen (`starred_inventory`). Varaston ja lukkolaatikon tavarat yhdistetään. Tiedoston voi tuoda [Game Item Trackeriin](https://github.com/VPKSoft/game-item-tracker) toiminnolla **Import amounts**; määrät kohdistuvat tavallisen ja tähdellisen version *Inventory*-laskuriin.
 
 ![Tavaroiden vienti JSON-tiedostoon](export.png)
 

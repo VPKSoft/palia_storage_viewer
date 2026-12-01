@@ -40,7 +40,7 @@ Click an item to open its page on [palia.wiki.gg](https://palia.wiki.gg).
 
 ## Exporting
 
-Choose **File → Export to JSON...** or press the export button in the toolbar, and pick a file. The file lists every item with its name, amount and whether it is starred. The storage and the lockbox are combined.
+Choose **File → Export to JSON...** or press the export button in the toolbar, and pick a file. The file lists every item once with its name, the normal amount (`inventory`) and the starred amount (`starred_inventory`). The storage and the lockbox are combined. The file can be imported into [Game Item Tracker](https://github.com/VPKSoft/game-item-tracker) with **Import amounts**; the amounts are mapped to the *Inventory* counter of the normal and starred variants.
 
 ![Exporting the items to a JSON file](export.png)
 
