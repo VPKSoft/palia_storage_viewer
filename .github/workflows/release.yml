@@ -87,6 +87,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      # tauri-action writes only its releaseBody input into the notes of latest.json, not the notes GitHub
+      # generates with generateReleaseNotes. Generate them here so the release and latest.json get the same text.
+      - name: Generate the release notes
+        id: notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          notes="$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq .body | tr -d '\r')"
+          if [ -z "$notes" ]; then
+            echo "::error::GitHub returned empty release notes."
+            exit 1
+          fi
+          # A random delimiter, because the notes contain pull request titles.
+          delimiter="notes_$(openssl rand -hex 16)"
+          {
+            echo "body<<$delimiter"
+            printf '%s\n' "$notes"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Rust setup
         uses: dtolnay/rust-toolchain@stable
 
@@ -120,7 +142,9 @@ jobs:
           releaseCommitish: ${{ github.sha }}
           releaseDraft: false
           prerelease: ${{ needs.version.outputs.prerelease }}
-          generateReleaseNotes: true
+          # Also written into latest.json as the notes of the update.
+          releaseBody: ${{ steps.notes.outputs.body }}
+          generateReleaseNotes: false
           # latest.json for the in-app updater (plugins.updater.endpoints in tauri.conf.json).
           uploadUpdaterJson: true
           updaterJsonPreferNsis: true
