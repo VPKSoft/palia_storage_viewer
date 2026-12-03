@@ -179,7 +179,12 @@ const StorageViewComponent = ({
                 break;
             }
             case "name": {
-                result.sort((a, b) => a.name.localeCompare(b.name) || b.qualityStars - a.qualityStars);
+                result.sort(
+                    (a, b) =>
+                        a.name.localeCompare(b.name) ||
+                        b.qualityStars - a.qualityStars ||
+                        (b.ingredientValue ?? 0) - (a.ingredientValue ?? 0)
+                );
                 break;
             }
             case "category": {

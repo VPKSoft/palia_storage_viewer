@@ -19,6 +19,8 @@ pub struct AppConfig {
     dark_mode: bool,
     /// The storage view mode: `"cards"` or `"icons"`.
     view_mode: String,
+    /// A value indicating whether stacks with different prices (ingredient values) are shown separately.
+    group_by_price: bool,
     /// A value indicating whether a load error occurred.
     error: bool,
     /// An error message if one occurred.
@@ -35,6 +37,7 @@ impl ::std::default::Default for AppConfig {
             error_message: "".to_string(),
             dark_mode: false,
             view_mode: "cards".to_string(),
+            group_by_price: false,
         }
     }
 }
@@ -56,6 +59,7 @@ impl AppConfig {
             save_window_state: false,
             dark_mode: false,
             view_mode: "cards".to_string(),
+            group_by_price: false,
         }
     }
 }

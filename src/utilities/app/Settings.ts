@@ -43,6 +43,8 @@ export type Settings = {
     dark_mode: boolean;
     /** The storage view mode. */
     view_mode: ViewMode;
+    /** A value indicating whether stacks with different prices (ingredient values) are shown separately. */
+    group_by_price: boolean;
     /** A value indicating whether a load error occurred. */
     error: boolean;
     /** An error message if one occurred. */
@@ -57,6 +59,7 @@ const defaultSettings: Settings = {
     save_window_state: false,
     dark_mode: false,
     view_mode: "cards",
+    group_by_price: false,
     error: false,
     error_message: "",
 };

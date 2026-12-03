@@ -89,7 +89,11 @@ const App = ({ className }: AppProps) => {
     // The latest read if it failed; cleared by a successful read.
     const [readError, setReadError] = React.useState<StorageSnapshot | null>(null);
     const [storageLoading, setStorageLoading] = React.useState(false);
-    const viewItems = React.useMemo(() => (snapshot === null ? [] : toViewItems(snapshot)), [snapshot]);
+    const groupByPrice = settings?.group_by_price ?? false;
+    const viewItems = React.useMemo(
+        () => (snapshot === null ? [] : toViewItems(snapshot, groupByPrice)),
+        [groupByPrice, snapshot]
+    );
 
     // Show the storage saved by the latest complete read until the user refreshes.
     React.useEffect(() => {
@@ -194,6 +198,12 @@ const App = ({ className }: AppProps) => {
                     void exportItems();
                     break;
                 }
+                case "groupByPriceToggle": {
+                    if (settings !== null) {
+                        void updateSettings({ ...settings, group_by_price: !settings.group_by_price });
+                    }
+                    break;
+                }
                 case "exitMenu": {
                     void exit(0);
                     break;
@@ -219,7 +229,7 @@ const App = ({ className }: AppProps) => {
                 }
             }
         },
-        [exportItems, refreshStorage, storageLoading]
+        [exportItems, refreshStorage, settings, storageLoading, updateSettings]
     );
 
     const onPreferencesClose = React.useCallback(() => {
@@ -287,6 +297,7 @@ const App = ({ className }: AppProps) => {
                 mobile={mobile}
                 menuItems={menuItems}
                 onItemClick={onMenuItemClick}
+                groupByPrice={groupByPrice}
                 darkMode={previewDarkMode ?? settings.dark_mode ?? false}
             />
             <div //

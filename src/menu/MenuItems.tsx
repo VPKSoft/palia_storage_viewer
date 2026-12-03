@@ -79,4 +79,5 @@ export type MenuKeys =
     | "preferencesMenu"
     | "menuDrawer"
     | "refreshMenu"
-    | "exportMenu";
+    | "exportMenu"
+    | "groupByPriceToggle";
