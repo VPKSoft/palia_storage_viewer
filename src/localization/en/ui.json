@@ -60,5 +60,9 @@
     "exportDone": "The items were exported to {{path}}.",
     "exportFailed": "The export failed: {{error}}",
     "helpContentsMenu": "Help (F1)",
-    "helpTitle": "Help"
+    "helpTitle": "Help",
+    "groupByPrice": "Group by price",
+    "groupByPriceTooltip": "Group by price: show stacks with different ingredient values separately",
+    "ingredientValue": "Ingredients {{value}}",
+    "ingredientValueTooltip": "The sell value of the ingredients"
 }

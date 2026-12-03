@@ -40,6 +40,8 @@ type AppMenuToolbarProps = {
     menuItems: MenuItems;
     darkMode: boolean;
     mobile: boolean;
+    /** The state of the group by price toggle button. */
+    groupByPrice: boolean;
     onItemClick: (key: MenuKeys) => void;
 } & CommonProps;
 
@@ -53,6 +55,7 @@ const AppMenuToolbarComponent = ({
     menuItems,
     darkMode,
     mobile,
+    groupByPrice,
     onItemClick,
 }: AppMenuToolbarProps) => {
     const { translate } = useTranslate();
@@ -76,7 +79,7 @@ const AppMenuToolbarComponent = ({
                 />
             )}
             <AppToolbar //
-                toolBarItems={appToolbarItems(mobile, translate)}
+                toolBarItems={appToolbarItems(mobile, groupByPrice, translate)}
                 onItemClick={onToolbarItemInternal}
                 darkMode={darkMode}
             />

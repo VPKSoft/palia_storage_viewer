@@ -60,5 +60,9 @@
     "exportDone": "Esineet vietiin tiedostoon {{path}}.",
     "exportFailed": "Vienti epäonnistui: {{error}}",
     "helpContentsMenu": "Ohje (F1)",
-    "helpTitle": "Ohje"
+    "helpTitle": "Ohje",
+    "groupByPrice": "Ryhmittele hinnan mukaan",
+    "groupByPriceTooltip": "Ryhmittele hinnan mukaan: näytä ainesten arvoltaan erilaiset pinot erikseen",
+    "ingredientValue": "Ainekset {{value}}",
+    "ingredientValueTooltip": "Ainesten myyntiarvo"
 }

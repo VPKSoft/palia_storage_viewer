@@ -1,6 +1,7 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
 import {
     faBars,
+    faCoins,
     faDoorOpen,
     faFileExport,
     faGear,
@@ -16,6 +17,7 @@ import type { MenuKeys } from "./MenuItems";
 
 export const appToolbarItems = (
     mobile: boolean,
+    groupByPrice: boolean,
     localize?: LocalizeFunction
 ): (ToolBarItem<MenuKeys> | ToolBarSeparator)[] => {
     const result: (ToolBarItem<MenuKeys> | ToolBarSeparator)[] = [];
@@ -42,6 +44,14 @@ export const appToolbarItems = (
             title: localize?.("exportMenu") ?? "Export to JSON...",
             tooltipTitle: localize?.("exportTooltip") ?? "Export the storage items to a JSON file",
             clickActionObject: "exportMenu",
+        },
+        "|",
+        {
+            icon: <FontAwesomeIcon icon={faCoins as IconProp} />,
+            title: localize?.("groupByPrice") ?? "Group by price",
+            tooltipTitle: localize?.("groupByPriceTooltip") ?? "Group by price",
+            clickActionObject: "groupByPriceToggle",
+            toggled: groupByPrice,
         },
         "|",
         {

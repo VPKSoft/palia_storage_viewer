@@ -38,6 +38,15 @@ Vaihda näkymää suodattimien vieressä olevilla painikkeilla:
 
 Napsauta tavaraa avataksesi sen sivun [palia.wiki.gg](https://palia.wiki.gg)-sivustolla.
 
+### Ryhmittely hinnan mukaan
+
+Peli pitää valmistetut tavarat, kuten ruoat, eri pinoissa, jos niiden ainesten myyntiarvo on ollut erilainen. Työkalurivin **kolikkopainike** valitsee, miten nämä pinot näytetään:
+
+- **Pois** (oletus): pinot yhdistetään yhdeksi tavaraksi.
+- **Päällä**: jokainen ainesten arvo näytetään omana tavaranaan, ja arvo näkyy kortissa. Kuvakenäkymässä arvon näkee viemällä osoittimen tavaran päälle.
+
+Arvo on ainesten arvo; tavarasta saatava hinta voi poiketa siitä. Valinta muistetaan, eikä se vaikuta vientiin.
+
 ## Vienti
 
 Valitse **Tiedosto → Vie JSON-tiedostoon...** tai paina työkalurivin vientipainiketta ja valitse tiedosto. Tiedostossa on jokainen tavara kerran nimineen, tavallisine määrineen (`inventory`) ja tähdellisine määrineen (`starred_inventory`). Varaston ja lukkolaatikon tavarat yhdistetään. Tiedoston voi tuoda [Game Item Trackeriin](https://github.com/VPKSoft/game-item-tracker) toiminnolla **Import amounts**; määrät kohdistuvat tavallisen ja tähdellisen version *Inventory*-laskuriin.

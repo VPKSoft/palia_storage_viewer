@@ -1,12 +1,14 @@
 import { invoke } from "@tauri-apps/api/core";
 import wikiItemsJson from "../../data/wikiItems.json";
 
-/** One item type and star quality of a storage pool as returned by the `read_palia_storage` command. */
+/** One item type, star quality and ingredient value of a storage pool as returned by the `read_palia_storage` command. */
 export type StorageItem = {
     pool: string;
     assetName: string;
     /** The star quality of the stacks; 0 = no star. */
     qualityStars: number;
+    /** The sell value of the ingredients the stacks were made from; 0 if none. */
+    ingredientValue: number;
     displayName: string;
     description: string;
     gameCategory: string;
@@ -54,12 +56,14 @@ type WikiItem = {
 
 /** A storage item combined with the wiki data, as displayed by the card view. */
 export type ViewItem = {
-    /** A unique key: pool + asset name + star quality. */
+    /** A unique key: pool + asset name + star quality, and the ingredient value when grouped by price. */
     key: string;
     pool: string;
     assetName: string;
     /** The star quality; 0 = no star. */
     qualityStars: number;
+    /** The sell value of the ingredients; `null` when the items are not grouped by price. */
+    ingredientValue: number | null;
     name: string;
     category: string;
     /** The wiki sub-category paths below `category`; empty if the item was not found on the wiki. */
@@ -118,19 +122,41 @@ const findWikiItem = (item: StorageItem): WikiItem | undefined => {
 };
 
 /**
+ * Combines the entries that differ only by their ingredient value.
+ * @param items The storage items.
+ * @returns The combined items in the first-seen order.
+ */
+const mergeIngredientValues = (items: StorageItem[]): StorageItem[] => {
+    const merged = new Map<string, StorageItem>();
+    for (const item of items) {
+        const key = `${item.pool}/${item.assetName}/${item.qualityStars}`;
+        const existing = merged.get(key);
+        if (existing) {
+            existing.amount += item.amount;
+            existing.stacks += item.stacks;
+        } else {
+            merged.set(key, { ...item });
+        }
+    }
+    return [...merged.values()];
+};
+
+/**
  * Combines a storage snapshot with the bundled wiki catalog.
  * @param snapshot The storage snapshot.
+ * @param groupByPrice A value indicating whether stacks with different ingredient values are kept as separate items.
  * @returns The items for the card view.
  */
-export const toViewItems = (snapshot: StorageSnapshot): ViewItem[] =>
-    snapshot.items.map(item => {
+export const toViewItems = (snapshot: StorageSnapshot, groupByPrice: boolean): ViewItem[] =>
+    (groupByPrice ? snapshot.items : mergeIngredientValues(snapshot.items)).map(item => {
         const wiki = findWikiItem(item);
         const gameCategory = gameCategoryNames[item.gameCategory] ?? splitWords(item.gameCategory);
         return {
-            key: `${item.pool}/${item.assetName}/${item.qualityStars}`,
+            key: `${item.pool}/${item.assetName}/${item.qualityStars}${groupByPrice ? `/${item.ingredientValue}` : ""}`,
             pool: item.pool,
             assetName: item.assetName,
             qualityStars: item.qualityStars,
+            ingredientValue: groupByPrice ? item.ingredientValue : null,
             name: item.displayName || wiki?.name || nameFromAsset(item.assetName),
             category: wiki?.category || gameCategory || "Unknown",
             // The wiki sub-categories are only valid below the wiki category.

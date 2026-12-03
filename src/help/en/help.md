@@ -38,6 +38,15 @@ Switch between two views with the buttons next to the filters:
 
 Click an item to open its page on [palia.wiki.gg](https://palia.wiki.gg).
 
+### Grouping by price
+
+The game keeps crafted items, such as cooked dishes, in separate stacks when the ingredients they were made from had a different sell value. The **coins** button in the toolbar chooses how these stacks are shown:
+
+- **Off** (default): the stacks are combined into one entry.
+- **On**: every ingredient value has its own entry, and the value is shown on the card. In the icon view, point at the item to see it.
+
+The value is that of the ingredients; the price you get for the item can differ. The choice is remembered, and it does not affect exporting.
+
 ## Exporting
 
 Choose **File → Export to JSON...** or press the export button in the toolbar, and pick a file. The file lists every item once with its name, the normal amount (`inventory`) and the starred amount (`starred_inventory`). The storage and the lockbox are combined. The file can be imported into [Game Item Tracker](https://github.com/VPKSoft/game-item-tracker) with **Import amounts**; the amounts are mapped to the *Inventory* counter of the normal and starred variants.

@@ -36,6 +36,8 @@ type TooltipObjectButtonProps<T> = {
     objectData: T;
     children?: React.ReactNode;
     tooltipTitle: string;
+    /** The state of a toggle button; `undefined` for a normal button. */
+    toggled?: boolean;
     onClick: (objectData: T) => void;
 } & CommonProps;
 
@@ -50,6 +52,7 @@ const TooltipObjectButtonPropsComponent = <T,>({
     objectData,
     children,
     tooltipTitle,
+    toggled,
     onClick,
 }: TooltipObjectButtonProps<T>) => {
     const onClickCallback = React.useCallback(() => {
@@ -62,6 +65,9 @@ const TooltipObjectButtonPropsComponent = <T,>({
                 className={classNames(TooltipObjectButton.name, className)}
                 onClick={onClickCallback}
                 icon={icon}
+                type={toggled ? "primary" : "default"}
+                aria-label={tooltipTitle}
+                aria-pressed={toggled}
             >
                 {children}
             </Button>

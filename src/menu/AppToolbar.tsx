@@ -34,6 +34,8 @@ export type ToolBarItem<T> = {
     title: string;
     tooltipTitle: string;
     clickActionObject: T;
+    /** The state of a toggle button; `undefined` for a normal button. */
+    toggled?: boolean;
 };
 
 export type ToolBarSeparator = "|";
@@ -83,6 +85,7 @@ const AppToolbarComponent = <T,>({
                         icon={item.icon}
                         tooltipTitle={item.tooltipTitle}
                         objectData={item.clickActionObject}
+                        toggled={item.toggled}
                         onClick={onClick}
                     />
                 )

@@ -14,7 +14,8 @@ pub(crate) mod process;
 #[cfg(windows)]
 mod unreal;
 
-/// One item type of one star quality in one storage pool with its total amount.
+/// One item type of one star quality and ingredient value in one storage pool with its total
+/// amount.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase", default)]
 pub struct StorageItem {
@@ -24,6 +25,9 @@ pub struct StorageItem {
     pub asset_name: String,
     /// The star quality of the stacks (`ItemMetaData.QualityStars`); 0 = no star.
     pub quality_stars: u8,
+    /// The sell value of the ingredients the stacks were made from
+    /// (`ItemMetaData.SellValueOfInputs`). The game keeps stacks with different values apart.
+    pub ingredient_value: i32,
     /// The in-game display name, empty if the item definition is not loaded.
     pub display_name: String,
     /// The in-game description.
@@ -179,6 +183,8 @@ struct Offsets {
     item_type: u64,
     /// `ValeriaItem.MetaData` + `ItemMetaData.QualityStars`.
     item_quality_stars: u64,
+    /// `ValeriaItem.MetaData` + `ItemMetaData.SellValueOfInputs`.
+    item_ingredient_value: u64,
     asset_display_name: u64,
     asset_description: u64,
     asset_category: u64,
@@ -220,6 +226,8 @@ fn resolve_offsets(ue: &unreal::Unreal, types: &HashMap<String, u64>) -> Result<
         item_type: property("ValeriaItem", "ItemType")?.offset,
         item_quality_stars: property("ValeriaItem", "MetaData")?.offset
             + property("ItemMetaData", "QualityStars")?.offset,
+        item_ingredient_value: property("ValeriaItem", "MetaData")?.offset
+            + property("ItemMetaData", "SellValueOfInputs")?.offset,
         asset_display_name: property("VAL_ItemTypeDefinitionAsset", "DisplayName")?.offset,
         asset_description: property("VAL_ItemTypeDefinitionAsset", "Description")?.offset,
         asset_category: category.offset,
@@ -341,9 +349,10 @@ fn read_storage_from(
             .read_bytes(data, count * item_size)
             .ok_or("The storage items could not be read")?;
 
-        // Aggregate the stacks per item type and star quality, preserving the first-seen order.
-        let mut order: Vec<(String, u8)> = Vec::new();
-        let mut totals: HashMap<(String, u8), (i64, u32)> = HashMap::new();
+        // Aggregate the stacks per item type, star quality and ingredient value, preserving the
+        // first-seen order.
+        let mut order: Vec<(String, u8, i32)> = Vec::new();
+        let mut totals: HashMap<(String, u8, i32), (i64, u32)> = HashMap::new();
         for i in 0..count {
             let item = &bytes[i * item_size..(i + 1) * item_size];
             let at = |offset: u64| offset as usize;
@@ -395,7 +404,9 @@ fn read_storage_from(
             }
 
             let quality_stars = item[at(offsets.item_quality_stars)];
-            let key = (asset_name, quality_stars);
+            let value = at(offsets.item_ingredient_value);
+            let ingredient_value = i32::from_le_bytes(item[value..value + 4].try_into().unwrap());
+            let key = (asset_name, quality_stars, ingredient_value);
             let entry = totals.entry(key.clone()).or_insert_with(|| {
                 order.push(key);
                 (0, 0)
@@ -411,7 +422,7 @@ fn read_storage_from(
 
         for key in order {
             let (amount, stacks) = totals[&key];
-            let (asset_name, quality_stars) = key;
+            let (asset_name, quality_stars, ingredient_value) = key;
             let info = &asset_info[&asset_name];
             snapshot.items.push(StorageItem {
                 pool: pool_name.clone(),
@@ -420,6 +431,7 @@ fn read_storage_from(
                 game_category: info.category.clone(),
                 asset_name,
                 quality_stars,
+                ingredient_value,
                 amount,
                 stacks,
             });

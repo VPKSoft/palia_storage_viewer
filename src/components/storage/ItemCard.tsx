@@ -77,6 +77,13 @@ const ItemCardComponent = ({
                     <div className="ItemCard-tags">
                         <Tag color="blue">{item.category}</Tag>
                         {showPool && item.pool !== "Primary" && <Tag color="gold">{translate("poolLockbox")}</Tag>}
+                        {item.ingredientValue !== null && item.ingredientValue > 0 && (
+                            <Tag color="green" title={translate("ingredientValueTooltip")}>
+                                {translate("ingredientValue", undefined, {
+                                    value: numberFormat.format(item.ingredientValue),
+                                })}
+                            </Tag>
+                        )}
                     </div>
                 </div>
                 <div className="ItemCard-amount" style={{ color: token.colorPrimary }}>
