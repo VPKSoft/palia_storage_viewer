@@ -82,7 +82,18 @@ const wikiItems = wikiItemsJson as Record<string, WikiItem>;
 /** Normalizes a name for matching: lowercase letters and digits only. */
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-const wikiByName = new Map<string, WikiItem>(Object.values(wikiItems).map(item => [normalize(item.name), item]));
+/**
+ * Wiki items by normalized name. When names collide after normalizing (e.g. `Egg` and `Egg...?`),
+ * the shortest name wins, as it is the closest to the plain name.
+ */
+const wikiByName = new Map<string, WikiItem>();
+for (const item of Object.values(wikiItems)) {
+    const key = normalize(item.name);
+    const existing = wikiByName.get(key);
+    if (existing === undefined || item.name.length < existing.name.length) {
+        wikiByName.set(key, item);
+    }
+}
 
 /**
  * Splits CamelCase and snake_case words of the game category enum or asset name.
@@ -118,7 +129,7 @@ const findWikiItem = (item: StorageItem): WikiItem | undefined => {
     if (item.displayName.length === 0) {
         return undefined;
     }
-    return wikiByName.get(normalize(item.displayName));
+    return wikiItems[item.displayName] ?? wikiByName.get(normalize(item.displayName));
 };
 
 /**
