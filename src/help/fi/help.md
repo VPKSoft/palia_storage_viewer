@@ -69,7 +69,7 @@ Valitse **Tiedosto → Vie JSON-tiedostoon...** tai paina työkalurivin vientipa
 
 ## Asetukset
 
-**Tiedosto → Asetukset** -kohdassa voit vaihtaa kielen, kytkeä tumman tilan päälle tai pois ja valita, muistetaanko ikkunan sijainti ja koko.
+**Tiedosto → Asetukset** -kohdassa voit vaihtaa kielen, kytkeä tumman tilan päälle tai pois ja valita, muistetaanko ikkunan sijainti ja koko (oletuksena päällä).
 
 ## Ongelmatilanteet
 
