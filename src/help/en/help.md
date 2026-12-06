@@ -33,6 +33,8 @@ The line under the filters tells how many items are shown and their total amount
 
 Collect items into categories of your own, such as *Gifts for Hassian* or *To sell*. The items stay in their game categories too, and an item can be in many custom categories.
 
+![Selected items with their custom category tags and the category filter listing a custom category](custom-categories.png)
+
 1. Press **Select** next to the filters. Clicking an item now selects it instead of opening the wiki; press **Select** again, **Done** or **Esc** to stop.
 2. Click the items you want, or press **Select all shown** to take every item the search and filters show.
 3. Press **Add to category** and choose a category, or **New category...** to create one with a name.

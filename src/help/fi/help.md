@@ -33,6 +33,8 @@ Suodattimien alla oleva rivi kertoo, montako tavaraa näytetään ja niiden yhte
 
 Kokoa tavaroita omiin kategorioihin, kuten *Lahjat Hassianille* tai *Myytävät*. Tavarat pysyvät myös pelin kategorioissaan, ja tavara voi kuulua moneen omaan kategoriaan.
 
+![Valitut tavarat omien kategorioidensa tunnisteineen ja kategoriasuodatin, jossa on oma kategoria](custom-categories.png)
+
 1. Paina suodattimien vieressä **Valitse**. Tavaran napsautus valitsee sen nyt wikin avaamisen sijaan; lopeta painamalla uudelleen **Valitse**, **Valmis** tai **Esc**.
 2. Napsauta haluamiasi tavaroita tai paina **Valitse kaikki näytetyt**, jolloin valitaan kaikki haun ja suodattimien näyttämät tavarat.
 3. Paina **Lisää kategoriaan** ja valitse kategoria, tai **Uusi kategoria...** luodaksesi nimetyn kategorian.
