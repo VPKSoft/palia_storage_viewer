@@ -1,5 +1,5 @@
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faBoxOpen, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faBoxOpen, faCircleCheck, faStar, faUserTag } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Tag, Tooltip } from "antd";
 import classNames from "classnames";
@@ -25,6 +25,10 @@ type ItemCardProps = {
      * A popup card has no border or background of its own and shows the full description.
      */
     popup?: boolean;
+    /** The names of the custom categories the item belongs to. */
+    customCategories?: string[];
+    /** `true` or `false` when items are being selected (the card shows whether it is selected), otherwise `undefined`. */
+    selected?: boolean;
     /** Called when the card is clicked. */
     onClick?: () => void;
     translate: LocalizeFunction;
@@ -40,6 +44,8 @@ const ItemCardComponent = ({
     item,
     showPool,
     popup = false,
+    customCategories,
+    selected,
     onClick,
     translate,
 }: ItemCardProps) => {
@@ -47,19 +53,45 @@ const ItemCardComponent = ({
 
     return (
         <div
-            className={classNames(ItemCard.name, className, popup && "ItemCard-popup", onClick && "ItemCard-link")}
-            style={popup ? undefined : { background: token.colorBgContainer, borderColor: token.colorBorderSecondary }}
-            title={!popup && item.wikiUrl ? translate("openWiki") : undefined}
+            className={classNames(
+                ItemCard.name,
+                className,
+                popup && "ItemCard-popup",
+                onClick && "ItemCard-link",
+                selected && "ItemCard-selected"
+            )}
+            style={
+                popup
+                    ? undefined
+                    : {
+                          background: selected ? token.colorPrimaryBg : token.colorBgContainer,
+                          borderColor: selected ? token.colorPrimary : token.colorBorderSecondary,
+                          boxShadow: selected ? `0 0 0 1px ${token.colorPrimary}` : undefined,
+                      }
+            }
+            title={!popup && selected === undefined && item.wikiUrl ? translate("openWiki") : undefined}
             onClick={onClick}
         >
             <div className="ItemCard-top">
-                {item.image ? (
-                    <img className="ItemCard-image" src={item.image} alt="" loading="lazy" />
-                ) : (
-                    <div className="ItemCard-image ItemCard-noimage" style={{ background: token.colorFillSecondary }}>
-                        <FontAwesomeIcon icon={faBoxOpen as IconProp} />
-                    </div>
-                )}
+                <div className="ItemCard-image-wrap">
+                    {item.image ? (
+                        <img className="ItemCard-image" src={item.image} alt="" loading="lazy" />
+                    ) : (
+                        <div
+                            className="ItemCard-image ItemCard-noimage"
+                            style={{ background: token.colorFillSecondary }}
+                        >
+                            <FontAwesomeIcon icon={faBoxOpen as IconProp} />
+                        </div>
+                    )}
+                    {selected && (
+                        <FontAwesomeIcon
+                            icon={faCircleCheck as IconProp}
+                            className="ItemCard-check"
+                            style={{ color: token.colorPrimary, background: token.colorBgContainer }}
+                        />
+                    )}
+                </div>
                 <div className="ItemCard-head">
                     <div className="ItemCard-name">
                         {item.qualityStars > 0 &&
@@ -76,6 +108,16 @@ const ItemCardComponent = ({
                     </div>
                     <div className="ItemCard-tags">
                         <Tag color="blue">{item.category}</Tag>
+                        {customCategories?.map(name => (
+                            <Tag
+                                key={name}
+                                color="purple"
+                                icon={<FontAwesomeIcon icon={faUserTag as IconProp} className="ItemCard-tag-icon" />}
+                                title={translate("customCategory")}
+                            >
+                                {name}
+                            </Tag>
+                        ))}
                         {showPool && item.pool !== "Primary" && <Tag color="gold">{translate("poolLockbox")}</Tag>}
                         {item.ingredientValue !== null && item.ingredientValue > 0 && (
                             <Tag color="green" title={translate("ingredientValueTooltip")}>
@@ -100,7 +142,9 @@ const ItemCardComponent = ({
                     {item.description}
                 </div>
             )}
-            {popup && item.wikiUrl && <div className="ItemCard-hint ItemCard-muted">{translate("openWikiClick")}</div>}
+            {popup && selected === undefined && item.wikiUrl && (
+                <div className="ItemCard-hint ItemCard-muted">{translate("openWikiClick")}</div>
+            )}
         </div>
     );
 };
@@ -132,6 +176,20 @@ const ItemCard = styled(ItemCardComponent)`
         gap: 8px;
         align-items: flex-start;
     }
+    .ItemCard-image-wrap {
+        position: relative;
+        flex: none;
+    }
+    .ItemCard-check {
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        font-size: 18px;
+        border-radius: 50%;
+    }
+    .ItemCard-tag-icon {
+        margin-inline-end: 4px;
+    }
     .ItemCard-image {
         width: 56px;
         height: 56px;
@@ -159,6 +217,9 @@ const ItemCard = styled(ItemCardComponent)`
         overflow-wrap: anywhere;
     }
     .ItemCard-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 0;
         margin-top: 4px;
     }
     .ItemCard-amount {

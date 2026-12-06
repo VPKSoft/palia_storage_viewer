@@ -22,12 +22,24 @@ Jokaisen onnistuneen lukemisen jälkeen sovellus tallentaa varaston tietokoneell
 ![Hakukenttä ja suodattimet tavaroiden yläpuolella](filters.png)
 
 - **Haku** etsii tavaroita nimen, kategorian tai kuvauksen perusteella. Pienet kirjoitusvirheet sallitaan.
-- **Kategoria** rajaa tavarat yhteen kategoriaan, kuten *Fish* tai *Furniture*. Kategorian valinta näyttää myös sen alakategorioiden tavarat.
+- **Kategoria** rajaa tavarat yhteen kategoriaan, kuten *Fish* tai *Furniture*. Kategorian valinta näyttää myös sen alakategorioiden tavarat. Omat kategoriasi näkyvät ensimmäisinä merkki-ikonilla; pelin kategorioilla on peliohjainikoni.
 - **Varasto / Lukkolaatikko** näyttää vain toisen paikan tavarat tai molempien.
 - **Laatu** näyttää vain tähdelliset tai vain tavalliset tavarat. Saman tavaran tähdelliset ja tavalliset pinot näytetään erikseen.
 - **Järjestys** lajittelee tavarat osuvuuden, määrän, nimen tai kategorian mukaan.
 
 Suodattimien alla oleva rivi kertoo, montako tavaraa näytetään ja niiden yhteismäärän.
+
+## Omat kategoriat
+
+Kokoa tavaroita omiin kategorioihin, kuten *Lahjat Hassianille* tai *Myytävät*. Tavarat pysyvät myös pelin kategorioissaan, ja tavara voi kuulua moneen omaan kategoriaan.
+
+1. Paina suodattimien vieressä **Valitse**. Tavaran napsautus valitsee sen nyt wikin avaamisen sijaan; lopeta painamalla uudelleen **Valitse**, **Valmis** tai **Esc**.
+2. Napsauta haluamiasi tavaroita tai paina **Valitse kaikki näytetyt**, jolloin valitaan kaikki haun ja suodattimien näyttämät tavarat.
+3. Paina **Lisää kategoriaan** ja valitse kategoria, tai **Uusi kategoria...** luodaksesi nimetyn kategorian.
+
+**Poista kategoriasta** poistaa valitut tavarat omasta kategoriasta. Oma kategoria sisältää itse tavaran, joten sen varaston ja lukkolaatikon pinot sekä tähdelliset ja tavalliset pinot kuuluvat kaikki siihen.
+
+Kortit näyttävät tavaran omat kategoriat violetteina tunnisteina. Kategorian voi nimetä uudelleen tai poistaa painamalla **Hallitse kategorioita** valintapalkissa tai kategoriasuodattimen alaosassa. Kategorian poisto ei poista tavaroita. Kategoriat tallennetaan asetusten mukana.
 
 ## Näkymät
 

@@ -27,7 +27,7 @@ import {
     toExportItems,
     toViewItems,
 } from "./utilities/app/PaliaStorage";
-import { useSettings, type ViewMode } from "./utilities/app/Settings";
+import { type CustomCategory, useSettings, type ViewMode } from "./utilities/app/Settings";
 
 type AppProps = CommonProps;
 const osType = type();
@@ -271,6 +271,15 @@ const App = ({ className }: AppProps) => {
         [settings, updateSettings]
     );
 
+    const onCustomCategoriesChange = React.useCallback(
+        (customCategories: CustomCategory[]) => {
+            if (settings !== null) {
+                void updateSettings({ ...settings, custom_categories: customCategories });
+            }
+        },
+        [settings, updateSettings]
+    );
+
     if (!settingsLoaded || settings === null) {
         return (
             <>
@@ -311,6 +320,8 @@ const App = ({ className }: AppProps) => {
                     onRefresh={refreshStorage}
                     viewMode={settings.view_mode}
                     onViewModeChange={onViewModeChange}
+                    customCategories={settings.custom_categories}
+                    onCustomCategoriesChange={onCustomCategoriesChange}
                     translate={translate}
                 />
             </div>
