@@ -32,6 +32,18 @@ import type { Locales } from "../../localization/Localization";
 export type ViewMode = "cards" | "icons";
 
 /**
+ * A category the user created from selected items. The items stay in their game categories too.
+ */
+export type CustomCategory = {
+    /** A unique identifier that stays the same when the category is renamed. */
+    id: string;
+    /** The category name shown to the user. */
+    name: string;
+    /** The asset names of the items in the category, so every pool and quality of an item belongs to it. */
+    items: string[];
+};
+
+/**
  * The software settings returned by the Tauri app.
  */
 export type Settings = {
@@ -45,6 +57,8 @@ export type Settings = {
     view_mode: ViewMode;
     /** A value indicating whether stacks with different prices (ingredient values) are shown separately. */
     group_by_price: boolean;
+    /** The categories the user created. */
+    custom_categories: CustomCategory[];
     /** A value indicating whether a load error occurred. */
     error: boolean;
     /** An error message if one occurred. */
@@ -60,6 +74,7 @@ const defaultSettings: Settings = {
     dark_mode: false,
     view_mode: "cards",
     group_by_price: false,
+    custom_categories: [],
     error: false,
     error_message: "",
 };

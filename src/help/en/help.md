@@ -22,12 +22,24 @@ After every complete read, the app saves the storage on your computer. When you 
 ![The search box and filters above the items](filters.png)
 
 - **Search** finds items by name, category or description. Small typing mistakes are allowed.
-- **Category** limits the items to a category, such as *Fish* or *Furniture*. Choosing a category also shows the items of its sub-categories.
+- **Category** limits the items to a category, such as *Fish* or *Furniture*. Choosing a category also shows the items of its sub-categories. Your own categories are listed first with a tag icon; the game categories have a gamepad icon.
 - **Storage / Lockbox** shows the items of one place only, or of both.
 - **Quality** shows only starred or only normal items. Starred and normal stacks of the same item are shown as separate entries.
 - **Sort** orders the items by relevance, amount, name or category.
 
 The line under the filters tells how many items are shown and their total amount.
+
+## Custom categories
+
+Collect items into categories of your own, such as *Gifts for Hassian* or *To sell*. The items stay in their game categories too, and an item can be in many custom categories.
+
+1. Press **Select** next to the filters. Clicking an item now selects it instead of opening the wiki; press **Select** again, **Done** or **Esc** to stop.
+2. Click the items you want, or press **Select all shown** to take every item the search and filters show.
+3. Press **Add to category** and choose a category, or **New category...** to create one with a name.
+
+**Remove from category** takes the selected items out of a custom category. A custom category contains the item itself, so its storage and lockbox stacks and its starred and normal stacks all belong to it.
+
+The cards show the custom categories of an item as purple tags. To rename or delete a category, press **Manage categories** in the selection bar or at the bottom of the category filter. Deleting a category does not remove any items. The categories are saved with the preferences.
 
 ## Views
 

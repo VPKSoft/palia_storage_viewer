@@ -4,6 +4,18 @@ use serde_derive::{Deserialize, Serialize};
 use tauri::Manager;
 use tokio::fs;
 
+/// A category the user created from selected items.
+#[derive(Debug, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CustomCategory {
+    /// A unique identifier that stays the same when the category is renamed.
+    id: String,
+    /// The category name shown to the user.
+    name: String,
+    /// The asset names of the items in the category.
+    items: Vec<String>,
+}
+
 /// The software settings.
 ///
 /// Missing fields are filled from [`AppConfig::default`], so config files written by an
@@ -21,6 +33,8 @@ pub struct AppConfig {
     view_mode: String,
     /// A value indicating whether stacks with different prices (ingredient values) are shown separately.
     group_by_price: bool,
+    /// The categories the user created; the items stay in their game categories too.
+    custom_categories: Vec<CustomCategory>,
     /// A value indicating whether a load error occurred.
     error: bool,
     /// An error message if one occurred.
@@ -38,6 +52,7 @@ impl ::std::default::Default for AppConfig {
             dark_mode: false,
             view_mode: "cards".to_string(),
             group_by_price: false,
+            custom_categories: Vec::new(),
         }
     }
 }
@@ -60,6 +75,7 @@ impl AppConfig {
             dark_mode: false,
             view_mode: "cards".to_string(),
             group_by_price: false,
+            custom_categories: Vec::new(),
         }
     }
 }
