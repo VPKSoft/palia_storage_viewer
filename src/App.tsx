@@ -55,7 +55,7 @@ const App = ({ className }: AppProps) => {
     const [settings, settingsLoaded, updateSettings, reloadSettings] = useSettings(undefined, onSettingsError);
     const [drawerVisible, setDrawerVisible] = React.useState(false);
     const { token } = useAntdToken();
-    const { setStateSaverEnabled, restoreState } = useWindowStateSaver(10_000);
+    const { setStateSaverEnabled, restoreState, saveWindowState } = useWindowStateSaver(10_000);
     const { setTheme, updateBackround } = useAntdTheme();
     const [previewDarkMode, setPreviewDarkMode] = React.useState<boolean | null>(null);
 
@@ -168,9 +168,12 @@ const App = ({ className }: AppProps) => {
         };
     }, [refreshStorage, storageLoading]);
 
-    const onClose = React.useCallback(() => {
+    // The title bar closes the window with destroy(), which skips the close-requested event the window-state
+    // plugin uses to record the final state (e.g. maximized), and on exit the destroyed window is gone. Save it first.
+    const onClose = React.useCallback(async () => {
+        await saveWindowState();
         return false;
-    }, []);
+    }, [saveWindowState]);
 
     const aboutPopupClose = React.useCallback(() => {
         setAboutPopupVisible(false);
