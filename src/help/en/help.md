@@ -69,7 +69,7 @@ Choose **File → Export to JSON...** or press the export button in the toolbar,
 
 ## Preferences
 
-**File → Preferences** lets you change the language, switch the dark mode on or off, and choose whether the window position and size are remembered.
+**File → Preferences** lets you change the language, switch the dark mode on or off, and choose whether the window position and size are remembered (on by default).
 
 ## Troubleshooting
 
