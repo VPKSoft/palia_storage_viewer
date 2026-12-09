@@ -50,7 +50,7 @@ Switch between two views with the buttons next to the filters:
 - **Card view** shows the image, name, category, description and amount of every item.
 - **Icon view** shows only the images and amounts, so many more items fit on the screen.
 
-Click an item to open its page on [palia.wiki.gg](https://palia.wiki.gg).
+Click an item to open its page on [paliawiki.org](https://paliawiki.org).
 
 ### Grouping by price
 

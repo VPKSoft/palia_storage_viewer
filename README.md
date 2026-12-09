@@ -40,4 +40,4 @@ The application follows [semantic versioning](https://semver.org) (`MAJOR.MINOR.
 
 * The source code is licensed under the [MIT License](LICENSE).
 * The item catalog [`src/data/wikiItems.json`](src/data/wikiItems.json) (item names, categories, groups and descriptions) is derived from the [Palia Wiki](https://palia.wiki.gg) and is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) by the Palia Wiki contributors. See [src/data/LICENSE.md](src/data/LICENSE.md).
-* Item images are not bundled. They are loaded from palia.wiki.gg when displayed and remain the property of their respective owners.
+* Item images are not bundled. They are loaded from the Palia Wiki (paliawiki.org) when displayed and remain the property of their respective owners.
