@@ -501,3 +501,44 @@ fn scan(ue: &unreal::Unreal, pid: u32, module_base: u64) -> Result<Session, Stri
         assets,
     })
 }
+
+/// One item definition asset loaded in the game client (diagnostics).
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ItemDefinition {
+    pub asset_name: String,
+    pub display_name: String,
+    pub game_category: String,
+}
+
+/// Lists every `VAL_ItemTypeDefinitionAsset` currently loaded in the running client.
+#[cfg(windows)]
+pub fn read_item_definitions() -> Result<Vec<ItemDefinition>, String> {
+    let info = process::find_process(is_palia_process).ok_or("The Palia client is not running.")?;
+    let process = process::Process::open(info.pid)?;
+    let globals = unreal::locate_globals(&process)?;
+    let ue = unreal::Unreal::new(&process, globals);
+    if !ue.validate() {
+        return Err("The game memory is not ready yet.".into());
+    }
+    let session = scan(&ue, info.pid, process.module_base)?;
+    let offsets = resolve_offsets(&ue, &session.types)?;
+    let mut list: Vec<ItemDefinition> = session
+        .assets
+        .iter()
+        .map(|(name, &asset)| ItemDefinition {
+            asset_name: name.clone(),
+            display_name: ue
+                .ftext(asset + offsets.asset_display_name)
+                .unwrap_or_default()
+                .trim()
+                .to_string(),
+            game_category: process
+                .read_u8(asset + offsets.asset_category)
+                .and_then(|v| offsets.category_names.get(&(v as i64)).cloned())
+                .unwrap_or_default(),
+        })
+        .collect();
+    list.sort_by(|a, b| a.asset_name.cmp(&b.asset_name));
+    Ok(list)
+}
