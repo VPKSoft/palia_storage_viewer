@@ -121,10 +121,11 @@ const gameCategoryNames: Record<string, string> = {
 };
 
 /**
- * Wiki page titles of items that share their display name with other items, by asset name. The treasure chest sizes
- * are separate wiki pages by rarity: Small = Uncommon, Medium = Rare, Large = Epic.
+ * Wiki page titles of items that share their display name with other items or have no display name, by asset name.
+ * The treasure chest sizes are separate wiki pages by rarity: Small = Uncommon, Medium = Rare, Large = Epic.
  */
 const wikiNamesByAsset: Record<string, string> = {
+    DA_ItemType_Wallpaper_Pride: "Prismatic Pride Wallpaper",
     DA_ItemType_LootCrate_Small_Neutral: "Treasure Chest (Uncommon)",
     DA_ItemType_LootCrate_Medium_Neutral: "Treasure Chest (Rare)",
     DA_ItemType_LootCrate_Large_Neutral: "Treasure Chest (Epic)",
@@ -142,6 +143,7 @@ const wikiNamesByDisplayName: Record<string, string> = {
     "Aristocrat's Mini Art": "Aristocrat's Mini Artwork",
     "Bellflowers Bathtub": "Bellflower Bathtub",
     "Festive Snowman Plush": "Snowman Plush",
+    "Highland Sernuk Plush": "Highlands Sernuk Plush",
     "Jadium Storage": "Jadium Storage Chest",
     "Royal Arrows": "Royal Arrow",
     "Team Crab": "Team Crab Tint",
