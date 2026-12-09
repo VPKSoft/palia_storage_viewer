@@ -42,7 +42,10 @@ Backend diagnostics without the UI (in `src-tauri`, needs Palia running):
 ```powershell
 cargo run --release --example dump_storage
 cargo run --release --example dump_storage -- --json out.json
+cargo run --release --example dump_item_definitions -- --compare ../docs/item_definitions_baseline.json
 ```
+
+`dump_item_definitions` lists every `VAL_ItemTypeDefinitionAsset` loaded in the client (asset name, display name, game category); with `--compare` it prints the definitions added to / removed from an earlier dump. After a new game client, compare against `docs/item_definitions_baseline.json` to find new items, then refresh the baseline with `--json ../docs/item_definitions_baseline.json`.
 
 There are no automated tests. Biome only covers `src/**/*.ts(x)` (4-space indent, 120 columns, LF); Rust uses standard `cargo fmt`/`cargo clippy`. CI uses Node 26.
 
