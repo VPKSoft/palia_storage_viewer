@@ -17,7 +17,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const API = "https://palia.wiki.gg/api.php";
+const API = "https://paliawiki.org/api.php";
 const USER_AGENT = "palia-storage-viewer/1.0 (https://github.com/VPKSoft/palia_storage_viewer)";
 const outFile = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "wikiItems.json");
 

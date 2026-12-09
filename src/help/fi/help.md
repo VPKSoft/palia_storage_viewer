@@ -50,7 +50,7 @@ Vaihda näkymää suodattimien vieressä olevilla painikkeilla:
 - **Korttinäkymä** näyttää jokaisen tavaran kuvan, nimen, kategorian, kuvauksen ja määrän.
 - **Kuvakenäkymä** näyttää vain kuvat ja määrät, joten ruudulle mahtuu paljon enemmän tavaroita.
 
-Napsauta tavaraa avataksesi sen sivun [palia.wiki.gg](https://palia.wiki.gg)-sivustolla.
+Napsauta tavaraa avataksesi sen sivun [paliawiki.org](https://paliawiki.org)-sivustolla.
 
 ### Ryhmittely hinnan mukaan
 

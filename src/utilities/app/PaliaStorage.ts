@@ -43,7 +43,7 @@ export type StorageSnapshot = {
     cached: boolean;
 };
 
-/** An item entry of the bundled palia.wiki.gg catalog (see scripts/fetch-wiki-items.mjs). */
+/** An item entry of the bundled Palia Wiki (paliawiki.org) catalog (see scripts/fetch-wiki-items.mjs). */
 type WikiItem = {
     name: string;
     category: string;
@@ -121,15 +121,54 @@ const gameCategoryNames: Record<string, string> = {
 };
 
 /**
+ * Wiki page titles of items that share their display name with other items, by asset name. The treasure chest sizes
+ * are separate wiki pages by rarity: Small = Uncommon, Medium = Rare, Large = Epic.
+ */
+const wikiNamesByAsset: Record<string, string> = {
+    DA_ItemType_LootCrate_Small_Neutral: "Treasure Chest (Uncommon)",
+    DA_ItemType_LootCrate_Medium_Neutral: "Treasure Chest (Rare)",
+    DA_ItemType_LootCrate_Large_Neutral: "Treasure Chest (Epic)",
+    DA_ItemType_LootCrate_Small_Pirate: "Pirate Treasure Chest (Uncommon)",
+    DA_ItemType_LootCrate_Medium_Pirate: "Pirate Treasure Chest (Rare)",
+    DA_ItemType_LootCrate_Large_Pirate: "Pirate Treasure Chest (Epic)",
+    DA_ItemType_LootCrate_Small_Human: "Ancient Treasure Chest (Uncommon)",
+    DA_ItemType_LootCrate_Medium_Human: "Ancient Treasure Chest (Rare)",
+    DA_ItemType_LootCrate_Large_Human: "Ancient Treasure Chest (Epic)",
+};
+
+/** Wiki page titles of items whose in-game display name differs from the wiki, by display name. */
+const wikiNamesByDisplayName: Record<string, string> = {
+    "Aristocrat's Big Art": "Aristocrat's Big Artwork",
+    "Aristocrat's Mini Art": "Aristocrat's Mini Artwork",
+    "Bellflowers Bathtub": "Bellflower Bathtub",
+    "Festive Snowman Plush": "Snowman Plush",
+    "Jadium Storage": "Jadium Storage Chest",
+    "Royal Arrows": "Royal Arrow",
+    "Team Crab": "Team Crab Tint",
+    "Team Frog": "Team Frog Tint",
+    "Umbraan Curved Fence": "Curved Umbraan Fence",
+    "Umbraan Decorative Fence": "Decorative Umbraan Fence",
+    "Umbraan Double Fence": "Double Umbraan Fence",
+    "Umbraan Petite Platform": "Petite Umbraan Platform",
+    "Umbraan Single Fence": "Single Umbraan Fence",
+    "Umbral Beadboard Wallpaper": "Umbral Beadboard",
+};
+
+/**
  * Finds the wiki entry of a storage item.
  * @param item The storage item.
  * @returns The matching wiki item or `undefined`.
  */
 const findWikiItem = (item: StorageItem): WikiItem | undefined => {
+    const byAsset = wikiNamesByAsset[item.assetName];
+    if (byAsset !== undefined && wikiItems[byAsset]) {
+        return wikiItems[byAsset];
+    }
     if (item.displayName.length === 0) {
         return undefined;
     }
-    return wikiItems[item.displayName] ?? wikiByName.get(normalize(item.displayName));
+    const name = wikiNamesByDisplayName[item.displayName] ?? item.displayName;
+    return wikiItems[name] ?? wikiByName.get(normalize(name));
 };
 
 /**
@@ -168,7 +207,12 @@ export const toViewItems = (snapshot: StorageSnapshot, groupByPrice: boolean): V
             assetName: item.assetName,
             qualityStars: item.qualityStars,
             ingredientValue: groupByPrice ? item.ingredientValue : null,
-            name: item.displayName || wiki?.name || nameFromAsset(item.assetName),
+            // Items that share their display name (the treasure chest sizes) are told apart by the wiki name.
+            name:
+                (item.assetName in wikiNamesByAsset ? wiki?.name : undefined) ||
+                item.displayName ||
+                wiki?.name ||
+                nameFromAsset(item.assetName),
             category: wiki?.category || gameCategory || "Unknown",
             // The wiki sub-categories are only valid below the wiki category.
             subcategories: wiki?.category ? (wiki.subcategories ?? []) : [],
@@ -176,7 +220,7 @@ export const toViewItems = (snapshot: StorageSnapshot, groupByPrice: boolean): V
             amount: item.amount,
             stacks: item.stacks,
             image: wiki?.image ?? "",
-            wikiUrl: wiki ? `https://palia.wiki.gg/wiki/${encodeURIComponent(wiki.name.replace(/ /g, "_"))}` : "",
+            wikiUrl: wiki ? `https://paliawiki.org/-/${encodeURIComponent(wiki.name.replace(/ /g, "_"))}` : "",
         };
     });
 
