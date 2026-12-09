@@ -72,3 +72,15 @@ There are no automated tests. Biome only covers `src/**/*.ts(x)` (4-space indent
 **App icon.** The source is `src-tauri/icons/app-icon.svg` (copies in `src/img/app-icon.svg` for the title bar and `public/app-icon.svg` for the favicon). Regenerate the bundle icons with `npx tauri icon src-tauri/icons/app-icon.svg` and delete the generated `android/` and `ios/` folders.
 
 **Data licensing.** `src/data/wikiItems.json` is CC BY-SA 4.0 (Palia Wiki contributors, see `src/data/LICENSE.md`); code is MIT.
+
+**Palia Wiki move (December 2026).** The Palia Wiki moved from palia.wiki.gg to **paliawiki.org** (same CC BY-SA 4.0 license). The old host redirects, but use the new one: API `https://paliawiki.org/api.php`, pages `https://paliawiki.org/-/<Page_Title>`, images served from `https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/…`. This repo was switched in PR #25 (update script, item links, help, UI texts, `LICENSE.md`).
+
+The move also affects the export and the game-item-tracker templates built from the wiki:
+- **Export names.** Items named differently in the game are matched through `wikiNamesByAsset` / `wikiNamesByDisplayName` in `PaliaStorage.ts`. Only the asset-name matches change the exported name: the treasure chests are exported per rarity (`Treasure Chest (Uncommon|Rare|Epic)`, also *Pirate* / *Ancient*; Small = Uncommon, Medium = Rare, Large = Epic, inferred from the sizes), and the nameless `DA_ItemType_Wallpaper_Pride` as `Prismatic Pride Wallpaper`. Display-name matches keep the in-game name in the export, so game-item-tracker (0.23.0+, VPKSoft/game-item-tracker#59) matches them through item **aliases** in its templates. When you add a `wikiNamesByDisplayName` entry, the template of that item needs the in-game name as an alias too (`scripts/PaliaGameNames.ts` in game-item-tracker).
+- **Templates** (`game-item-tracker-data`, `P/Palia/`; build and publish steps in game-item-tracker's `AGENTS.md`). Republished from paliawiki.org: Plushies 1.2.0, Tints 1.1.0, Wallpapers 1.1.0 (aliases added, game-item-tracker-data#24) and 11 more with only the source changed (game-item-tracker-data#25). **Not republished**, because the new wiki is missing content; they still cite palia.wiki.gg:
+  - Bugs 1.0.0: Enfield Moth and Flame Queen lose their descriptions.
+  - Fish 1.2.1: Kestra Eel and Major Manta are missing.
+  - Stickers 1.1.0: Chapaa roll! Sticker loses its image.
+  - Zeki's Wondrous Machine 1.1.0: the Lucky Box page's Decor list is empty (86 → 40 items).
+
+  Rebuild these once the wiki fills the gaps. Before publishing a rebuilt template, compare it with the published version by item id: no item may be removed and no non-empty field (description, image, attributes) may become empty. Re-encoded images (same 128×128 picture, new image id) are fine.
