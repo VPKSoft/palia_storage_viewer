@@ -14,6 +14,8 @@ export type StorageItem = {
     gameCategory: string;
     amount: number;
     stacks: number;
+    /** `true` when the item does not take space from the storage capacity (e.g. tints and wallpapers). */
+    unlimitedStorage: boolean;
 };
 
 /** Summary information of a storage pool. */
@@ -71,6 +73,8 @@ export type ViewItem = {
     description: string;
     amount: number;
     stacks: number;
+    /** `true` when the item does not take space from the storage capacity. */
+    unlimitedStorage: boolean;
     /** The wiki thumbnail URL, empty if the item was not found on the wiki. */
     image: string;
     /** The wiki page URL, empty if the item was not found on the wiki. */
@@ -221,6 +225,8 @@ export const toViewItems = (snapshot: StorageSnapshot, groupByPrice: boolean): V
             description: item.description || wiki?.description || "",
             amount: item.amount,
             stacks: item.stacks,
+            // Saved snapshots from before this field existed lack it.
+            unlimitedStorage: item.unlimitedStorage ?? false,
             image: wiki?.image ?? "",
             wikiUrl: wiki ? `https://paliawiki.org/-/${encodeURIComponent(wiki.name.replace(/ /g, "_"))}` : "",
         };

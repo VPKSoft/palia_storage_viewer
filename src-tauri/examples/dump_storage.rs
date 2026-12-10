@@ -60,7 +60,20 @@ fn main() {
                     .filter(|i| i.pool == pool)
                     .map(|i| i.amount)
                     .sum();
-                println!("  {pool} total amount: {sum}");
+                let unlimited: i64 = snapshot
+                    .items
+                    .iter()
+                    .filter(|i| i.pool == pool && i.unlimited_storage)
+                    .map(|i| i.amount)
+                    .sum();
+                let counter = snapshot
+                    .pools
+                    .iter()
+                    .find(|p| p.name == pool)
+                    .map_or(0, |p| p.item_count_unlimited);
+                println!(
+                    "  {pool} total amount: {sum}, not taking space: {unlimited} (game counter {counter})"
+                );
             }
         }
     }

@@ -38,6 +38,9 @@ pub struct StorageItem {
     pub amount: i64,
     /// The number of stacks (storage entries) of the item.
     pub stacks: u32,
+    /// `true` when the item does not take space from the storage capacity (see
+    /// [`UnlimitedStorageRule`]); the game counts these in `ItemCountUnlimited`.
+    pub unlimited_storage: bool,
 }
 
 /// Summary information of a storage pool.
@@ -188,7 +191,100 @@ struct Offsets {
     asset_display_name: u64,
     asset_description: u64,
     asset_category: u64,
+    unlimited_storage: UnlimitedStorageRule,
     category_names: HashMap<i64, String>,
+}
+
+/// The game's `VAL_ItemTypeDefinitionAsset::IsUnlimitedInStorage`, which decides whether an item
+/// takes space from the storage capacity. Rebuilt from the client's native code (the function is
+/// not reflected data, so a game patch may change it): an item is unlimited when any of these
+/// holds:
+/// - `bUnlimitedStorageSpace` is set,
+/// - `Category` is Customization, Wallpaper, FloorTiling, ExteriorWallpaper, Quest or Tint,
+/// - `BagGroup` is Quest,
+/// - `bCanBeDestroyed` is not set,
+/// - `bIsSpecialReward` is set,
+/// - `AnimalFeedConfigAsset` is set (animal treats).
+///
+/// The fields are resolved by name; a field missing after a patch never matches. `dump_storage`
+/// compares the result with the game's own `ItemCountUnlimited` counters.
+#[cfg(windows)]
+struct UnlimitedStorageRule {
+    /// (byte offset, mask) of `bUnlimitedStorageSpace`.
+    unlimited_flag: Option<(u64, u8)>,
+    category: Option<u64>,
+    /// The `EItemCategory` values of the unlimited categories.
+    categories: HashSet<u8>,
+    bag_group: Option<u64>,
+    /// The `BagGroup` value of `Quest`.
+    quest_bag_group: Option<u8>,
+    /// (byte offset, mask) of `bCanBeDestroyed`.
+    can_be_destroyed: Option<(u64, u8)>,
+    /// (byte offset, mask) of `bIsSpecialReward`.
+    special_reward: Option<(u64, u8)>,
+    /// The offset of the package name FName of the `AnimalFeedConfigAsset` soft object path.
+    animal_feed_package: Option<u64>,
+}
+
+#[cfg(windows)]
+impl UnlimitedStorageRule {
+    const CATEGORIES: [&str; 6] = [
+        "Customization",
+        "Wallpaper",
+        "FloorTiling",
+        "ExteriorWallpaper",
+        "Quest",
+        "Tint",
+    ];
+
+    fn resolve(ue: &unreal::Unreal, asset_type: u64) -> Self {
+        let property = |name: &str| ue.find_property(asset_type, name);
+        let flag = |name: &str| property(name).and_then(|p| ue.bool_property_location(&p));
+        let enum_values = |name: &str, wanted: &[&str]| {
+            property(name).map(|p| {
+                let values: HashSet<u8> = ue
+                    .property_enum_names(&p)
+                    .into_iter()
+                    .filter(|(_, n)| wanted.contains(&n.as_str()))
+                    .filter_map(|(v, _)| u8::try_from(v).ok())
+                    .collect();
+                (p.offset, values)
+            })
+        };
+        let category = enum_values("Category", &Self::CATEGORIES);
+        let bag_group = enum_values("BagGroup", &["Quest"]);
+        Self {
+            unlimited_flag: flag("bUnlimitedStorageSpace"),
+            category: category.as_ref().map(|c| c.0),
+            categories: category.map(|c| c.1).unwrap_or_default(),
+            bag_group: bag_group.as_ref().map(|b| b.0),
+            quest_bag_group: bag_group.and_then(|b| b.1.into_iter().next()),
+            can_be_destroyed: flag("bCanBeDestroyed"),
+            special_reward: flag("bIsSpecialReward"),
+            // FSoftObjectPtr: FWeakObjectPtr (8) | PackageName FName (8) | AssetName FName (8) | ...
+            animal_feed_package: property("AnimalFeedConfigAsset")
+                .filter(|p| p.type_name == "SoftObjectProperty")
+                .map(|p| p.offset + 8),
+        }
+    }
+
+    /// Returns `true` when the item definition at `asset` does not take space from the storage.
+    fn applies(&self, process: &process::Process, asset: u64) -> bool {
+        let flag = |location: Option<(u64, u8)>| {
+            location
+                .and_then(|(offset, mask)| process.read_u8(asset + offset).map(|v| v & mask != 0))
+        };
+        let byte = |offset: Option<u64>| offset.and_then(|o| process.read_u8(asset + o));
+        flag(self.unlimited_flag) == Some(true)
+            || byte(self.category).is_some_and(|c| self.categories.contains(&c))
+            || byte(self.bag_group).is_some_and(|b| Some(b) == self.quest_bag_group)
+            || flag(self.can_be_destroyed) == Some(false)
+            || flag(self.special_reward) == Some(true)
+            || self
+                .animal_feed_package
+                .and_then(|o| process.read_u64(asset + o))
+                .is_some_and(|name| name != 0)
+    }
 }
 
 #[cfg(windows)]
@@ -231,6 +327,7 @@ fn resolve_offsets(ue: &unreal::Unreal, types: &HashMap<String, u64>) -> Result<
         asset_display_name: property("VAL_ItemTypeDefinitionAsset", "DisplayName")?.offset,
         asset_description: property("VAL_ItemTypeDefinitionAsset", "Description")?.offset,
         asset_category: category.offset,
+        unlimited_storage: UnlimitedStorageRule::resolve(ue, ty("VAL_ItemTypeDefinitionAsset")?),
         category_names: ue.property_enum_names(&category),
     })
 }
@@ -306,6 +403,7 @@ fn read_storage_from(
         display_name: String,
         description: String,
         category: String,
+        unlimited_storage: bool,
     }
     let mut asset_info: HashMap<String, AssetInfo> = HashMap::new();
 
@@ -393,11 +491,13 @@ fn read_storage_from(
                             .read_u8(asset + offsets.asset_category)
                             .and_then(|v| offsets.category_names.get(&(v as i64)).cloned())
                             .unwrap_or_default(),
+                        unlimited_storage: offsets.unlimited_storage.applies(&process, asset),
                     },
                     None => AssetInfo {
                         display_name: String::new(),
                         description: String::new(),
                         category: String::new(),
+                        unlimited_storage: false,
                     },
                 };
                 asset_info.insert(asset_name.clone(), info);
@@ -429,6 +529,7 @@ fn read_storage_from(
                 display_name: info.display_name.trim().to_string(),
                 description: info.description.trim().to_string(),
                 game_category: info.category.clone(),
+                unlimited_storage: info.unlimited_storage,
                 asset_name,
                 quality_stars,
                 ingredient_value,
