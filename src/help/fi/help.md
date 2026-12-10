@@ -25,9 +25,10 @@ Jokaisen onnistuneen lukemisen jälkeen sovellus tallentaa varaston tietokoneell
 - **Kategoria** rajaa tavarat yhteen kategoriaan, kuten *Fish* tai *Furniture*. Kategorian valinta näyttää myös sen alakategorioiden tavarat. Omat kategoriasi näkyvät ensimmäisinä merkki-ikonilla; pelin kategorioilla on peliohjainikoni.
 - **Varasto / Lukkolaatikko** näyttää vain toisen paikan tavarat tai molempien.
 - **Laatu** näyttää vain tähdelliset tai vain tavalliset tavarat. Saman tavaran tähdelliset ja tavalliset pinot näytetään erikseen.
+- **Tilaa viemättömät** näyttää tai piilottaa tavarat, jotka eivät vie tilaa varastosta, kuten sisustus, sävyt, tapetit, lattiat ja eläinten herkut. Painike on korostettu, kun ne näytetään.
 - **Järjestys** lajittelee tavarat osuvuuden, määrän, nimen tai kategorian mukaan.
 
-Suodattimien alla oleva rivi kertoo, montako tavaraa näytetään ja niiden yhteismäärän.
+Suodattimien alla oleva rivi kertoo, kuinka täynnä varasto ja lukkolaatikko ovat (tilaa viemättömien tavaroiden määrä suluissa), montako tavaraa näytetään ja niiden yhteismäärän.
 
 ## Omat kategoriat
 

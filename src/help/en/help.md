@@ -25,9 +25,10 @@ After every complete read, the app saves the storage on your computer. When you 
 - **Category** limits the items to a category, such as *Fish* or *Furniture*. Choosing a category also shows the items of its sub-categories. Your own categories are listed first with a tag icon; the game categories have a gamepad icon.
 - **Storage / Lockbox** shows the items of one place only, or of both.
 - **Quality** shows only starred or only normal items. Starred and normal stacks of the same item are shown as separate entries.
+- **No-space items** shows or hides the items that do not take space from the storage, such as decor, tints, wallpapers, floors and animal treats. The button is highlighted while they are shown.
 - **Sort** orders the items by relevance, amount, name or category.
 
-The line under the filters tells how many items are shown and their total amount.
+The line under the filters tells how full the storage and the lockbox are, with the amount of items that do not take space in parentheses, and how many items are shown and their total amount.
 
 ## Custom categories
 

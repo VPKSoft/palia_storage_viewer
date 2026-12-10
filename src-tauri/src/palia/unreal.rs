@@ -37,6 +37,10 @@ const FPROPERTY_OFFSET: u64 = 0x44;
 const FENUMPROPERTY_ENUM: u64 = 0x78;
 /// FByteProperty::Enum
 const FBYTEPROPERTY_ENUM: u64 = 0x70;
+/// FBoolProperty::ByteOffset and ByteMask (after FieldSize at 0x70, the end of FProperty); a bitfield `bool` lives in
+/// the byte at `Offset + ByteOffset` and is set when `byte & ByteMask != 0`.
+const FBOOLPROPERTY_BYTE_OFFSET: u64 = 0x71;
+const FBOOLPROPERTY_BYTE_MASK: u64 = 0x72;
 
 // UEnum layout in this build: parallel arrays of entry names (FName) and values (int64).
 const UENUM_NAMES: u64 = 0x40;
@@ -411,6 +415,21 @@ impl<'a> Unreal<'a> {
             depth += 1;
         }
         None
+    }
+
+    /// Returns the (byte offset, mask) of a `BoolProperty` within its owner, so its value is
+    /// `byte & mask != 0` for the byte at the returned offset.
+    pub fn bool_property_location(&self, property: &Property) -> Option<(u64, u8)> {
+        if property.type_name != "BoolProperty" {
+            return None;
+        }
+        let byte_offset = self
+            .process
+            .read_u8(property.address + FBOOLPROPERTY_BYTE_OFFSET)?;
+        let mask = self
+            .process
+            .read_u8(property.address + FBOOLPROPERTY_BYTE_MASK)?;
+        (mask != 0).then_some((property.offset + byte_offset as u64, mask))
     }
 
     /// Returns the value names of the enum used by an enum/byte property, indexed by value.
