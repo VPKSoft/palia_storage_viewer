@@ -1,5 +1,5 @@
 /**
- * Generates src/data/wikiItems.json from https://palia.wiki.gg.
+ * Generates src/data/wikiItems.json from https://paliawiki.org.
  *
  * Every wiki item page uses the `ItemInfobox` template (that template is also what puts a page into
  * the sub-categories of Category:Items), so the pages embedding the template are the item list.
@@ -32,6 +32,7 @@ const INFOBOXES = {
     StickerInfobox: "Sticker",
     LandscapeInfobox: "Landscaping",
     RanchingInfobox: "Ranching",
+    CurrencyInfobox: "Currency",
 };
 
 /** How many category levels below the item category are followed. */
