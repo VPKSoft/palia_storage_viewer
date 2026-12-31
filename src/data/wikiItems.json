@@ -1585,6 +1585,38 @@
   "description": "Smells like week old sushi, but Einar insists Maws will be drawn to you if you drink it. You're not sure if he'd say this if he could smell or taste this concoction.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Angler%27s_Fortune.png/128px-Angler%27s_Fortune.png?v=5cd449"
  },
+ "Angler's Pack I": {
+  "name": "Angler's Pack I",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of fish, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Angler%27s_Pack_I.png/128px-Angler%27s_Pack_I.png?v=fbda59"
+ },
+ "Angler's Pack II": {
+  "name": "Angler's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of fish, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Angler%27s_Pack_II.png/128px-Angler%27s_Pack_II.png?v=10941d"
+ },
+ "Angler's Pack III": {
+  "name": "Angler's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of fish, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Angler%27s_Pack_III.png/128px-Angler%27s_Pack_III.png?v=f2000a"
+ },
+ "Angler's Pack IV": {
+  "name": "Angler's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of fish, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Angler%27s_Pack_IV.png/128px-Angler%27s_Pack_IV.png?v=4b1069"
+ },
  "Another Mysterious Package": {
   "name": "Another Mysterious Package",
   "category": "Quest Item",
@@ -3479,7 +3511,7 @@
   "group": "Consumables",
   "subcategories": [],
   "description": "Learn how to craft the large and small Bellflower Drapes.",
-  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bellflower_Drapes_Pack.png/128px-Bellflower_Drapes_Pack.png?v=c71053"
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bellflower_Drapes_Pack.png/128px-Bellflower_Drapes_Pack.png?v=6c3858"
  },
  "Bellflower Dresser": {
   "name": "Bellflower Dresser",
@@ -3543,7 +3575,7 @@
    ]
   ],
   "description": "These are the kind of drapes you put up if you know the difference between curtains and drapes. You DO know the difference, don't you?",
-  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bellflower_Large_Drapes.png/128px-Bellflower_Large_Drapes.png?v=2ce9da"
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bellflower_Large_Drapes.png/128px-Bellflower_Large_Drapes.png?v=469c77"
  },
  "Bellflower Mirror": {
   "name": "Bellflower Mirror",
@@ -3719,7 +3751,7 @@
    ]
   ],
   "description": "These drapes double as a great spot to hide behind during hide and seek games! As long as your fellow players are really, really bad at hide and seek.",
-  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bellflower_Small_Drapes.png/128px-Bellflower_Small_Drapes.png?v=c71053"
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bellflower_Small_Drapes.png/128px-Bellflower_Small_Drapes.png?v=6c3858"
  },
  "Bellflower Small Rug": {
   "name": "Bellflower Small Rug",
@@ -4431,6 +4463,38 @@
   "description": "A large bone fragment found while fishing. Jina might know what it is.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Bone_Fragment.png?v=dbe51a"
  },
+ "Bonus XP I": {
+  "name": "Bonus XP I",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Completing this expedition will award bonus Spellcraft XP and Astral Rune XP.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bonus_XP_I.png/128px-Bonus_XP_I.png?v=6488d4"
+ },
+ "Bonus XP II": {
+  "name": "Bonus XP II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Completing this expedition will award bonus Spellcraft XP and Astral Rune XP.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bonus_XP_II.png/128px-Bonus_XP_II.png?v=1d2abe"
+ },
+ "Bonus XP III": {
+  "name": "Bonus XP III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Completing this expedition will award bonus Spellcraft XP and Astral Rune XP.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bonus_XP_III.png/128px-Bonus_XP_III.png?v=73af93"
+ },
+ "Bonus XP IV": {
+  "name": "Bonus XP IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Completing this expedition will award bonus Spellcraft XP and Astral Rune XP.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bonus_XP_IV.png/128px-Bonus_XP_IV.png?v=0a5b49"
+ },
  "Boo the Pumpkin Pod": {
   "name": "Boo the Pumpkin Pod",
   "category": "Decor",
@@ -4911,6 +4975,38 @@
   "subcategories": [],
   "description": "Skill Medals can be earned after Skill Level 10 from leveling up and completing Weekly Challenges. Caps at 2000 Medals.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Currency_Bug_Catching.png?v=125fe3"
+ },
+ "Bug Scout's Pack I": {
+  "name": "Bug Scout's Pack I",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of insects, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bug_Scout%27s_Pack_I.png/128px-Bug_Scout%27s_Pack_I.png?v=54189e"
+ },
+ "Bug Scout's Pack II": {
+  "name": "Bug Scout's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of insects, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bug_Scout%27s_Pack_II.png/128px-Bug_Scout%27s_Pack_II.png?v=ca2fca"
+ },
+ "Bug Scout's Pack III": {
+  "name": "Bug Scout's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of insects, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bug_Scout%27s_Pack_III.png/128px-Bug_Scout%27s_Pack_III.png?v=35b6df"
+ },
+ "Bug Scout's Pack IV": {
+  "name": "Bug Scout's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of insects, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Bug_Scout%27s_Pack_IV.png/128px-Bug_Scout%27s_Pack_IV.png?v=f87565"
  },
  "Builder's Bridge 1": {
   "name": "Builder's Bridge 1",
@@ -6788,6 +6884,18 @@
   "description": "A brand-new sticker for you!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Carefully_Cultivated_Sticker.png/128px-Carefully_Cultivated_Sticker.png?v=6674c7"
  },
+ "Carol the Snowpod": {
+  "name": "Carol the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "Carol believes that you should never say anything uou could sing instead.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Carol_the_Snowpod.png/128px-Carol_the_Snowpod.png?v=92f330"
+ },
  "Carrot": {
   "name": "Carrot",
   "category": "Vegetable",
@@ -6949,7 +7057,12 @@
   "name": "Champion's Ball",
   "category": "Decor",
   "group": "",
-  "subcategories": [],
+  "subcategories": [
+   [
+    "Decor Set",
+    "Champion Decor"
+   ]
+  ],
   "description": "Balls have been a source of entertainment for a long, long time. But this one...This one is the best one. Unless you like other ones more, in which case they're the best ones.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Champion%27s_Ball.png/128px-Champion%27s_Ball.png?v=f33286"
  },
@@ -6969,7 +7082,12 @@
   "name": "Champion's Trophy",
   "category": "Decor",
   "group": "",
-  "subcategories": [],
+  "subcategories": [
+   [
+    "Decor Set",
+    "Champion Decor"
+   ]
+  ],
   "description": "So that you can always remember that you're #1.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Champion%27s_Trophy.png/128px-Champion%27s_Trophy.png?v=da7c72"
  },
@@ -7004,6 +7122,14 @@
   ],
   "description": "A banner depicting a chapaa. You might not want to let Hassian see you hanging this one up...",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Chapaa_Banner.png/128px-Chapaa_Banner.png?v=afc505"
+ },
+ "Chapaa Chase Ticket": {
+  "name": "Chapaa Chase Ticket",
+  "category": "Currency",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Chapaa_Chase_Ticket.png/128px-Chapaa_Chase_Ticket.png?v=71ee13"
  },
  "Chapaa Hut Bahari Board": {
   "name": "Chapaa Hut Bahari Board",
@@ -7393,6 +7519,57 @@
   "description": "A life-sized board covered in an alternating checkered pattern. All you need are some life-sized pieces and dice to have a life-sized fun time!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Checkered_Game_Board.png/128px-Checkered_Game_Board.png?v=0a2ab3"
  },
+ "Cheery Chapaa Ice Statue": {
+  "name": "Cheery Chapaa Ice Statue",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Creature Decor"
+   ],
+   [
+    "Decor Set",
+    "Winter Decor"
+   ],
+   [
+    "Fine Art"
+   ]
+  ],
+  "description": "This guy might look a bit cold, but it still has plenty of holiday spirit!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Cheery_Chapaa_Ice_Statue.png/128px-Cheery_Chapaa_Ice_Statue.png?v=58371c"
+ },
+ "Chef's Pack I": {
+  "name": "Chef's Pack I",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of cooked dishes, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Chef%27s_Pack_I.png?v=391294"
+ },
+ "Chef's Pack II": {
+  "name": "Chef's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of cooked dishes, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Chef%27s_Pack_II.png?v=4c385d"
+ },
+ "Chef's Pack III": {
+  "name": "Chef's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of cooked dishes, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Chef%27s_Pack_III.png?v=bd70e8"
+ },
+ "Chef's Pack IV": {
+  "name": "Chef's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of cooked dishes, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Chef%27s_Pack_IV.png?v=af1489"
+ },
  "Chest of Holding": {
   "name": "Chest of Holding",
   "category": "Storage",
@@ -7670,7 +7847,7 @@
   "category": "Equipment",
   "group": "",
   "subcategories": [],
-  "description": "So many friends in this bucket! When placed by the shore, creates a big Star Quality fishing pool around it for a limited time",
+  "description": "So many friends in this bucket! When placed by the shore, creates a big Star Quality fishing pool around it for a limited time.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Chum_Bucket.png/128px-Chum_Bucket.png?v=5c8f36"
  },
  "Citrine": {
@@ -7785,6 +7962,14 @@
   "subcategories": [],
   "description": "It might be a little mossy, but that moss will keep the house nice and insulated!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Cobbled_Stone_Wall.png/128px-Cobbled_Stone_Wall.png?v=7ca4d7"
+ },
+ "Collector's Pack": {
+  "name": "Collector's Pack",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "A rather special pack containing a random plushie, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Collector%27s_Pack.png/128px-Collector%27s_Pack.png?v=6dd982"
  },
  "Colorful Tints Recipe Pack": {
   "name": "Colorful Tints Recipe Pack",
@@ -8730,6 +8915,18 @@
   "description": "If you're looking for something that says \"tree,\" but the options are looking a little too unrefined for your taste, you might find the Cypress to be a touch more sophisticated.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Cypress_Tree.png/128px-Cypress_Tree.png?v=8894e3"
  },
+ "Cyprus the Snowpod": {
+  "name": "Cyprus the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "You might not expect it, but Cyprus actually greatly enjoys long walks on the beach.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Cyprus_the_Snowpod.png/128px-Cyprus_the_Snowpod.png?v=4d02d2"
+ },
  "Cyrus the Shinypod": {
   "name": "Cyrus the Shinypod",
   "category": "Decor",
@@ -8857,6 +9054,14 @@
   "subcategories": [],
   "description": "A bit drafty, but it adds a certain spooky ambience that a solid wall never could.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Dark_Wood_Siding.png/128px-Dark_Wood_Siding.png?v=7f6ab6"
+ },
+ "Darkened Stone Wall": {
+  "name": "Darkened Stone Wall",
+  "category": "Wallpaper",
+  "group": "",
+  "subcategories": [],
+  "description": "It's a bit dungeon-y, but sometimes that's just the vibe you need.",
+  "image": ""
  },
  "Dart Eel": {
   "name": "Dart Eel",
@@ -9107,6 +9312,14 @@
   "description": "Looking for a wallpaper that is uniquely \"U\"? Look no further! Perfect for a cozy desert getaway, or to bring those sandy vibes into any room of the house.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Desert_Deco_Wallpaper.png/128px-Desert_Deco_Wallpaper.png?v=590ea9"
  },
+ "Designer's Pack": {
+  "name": "Designer's Pack",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "A rather special pack containing some unique Expedition rewards, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Designer%27s_Pack.png/128px-Designer%27s_Pack.png?v=d8864d"
+ },
  "Dessert Cook Book": {
   "name": "Dessert Cook Book",
   "category": "Quest Item",
@@ -9129,7 +9342,7 @@
   "group": "",
   "subcategories": [],
   "description": "",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Diamondust_Dawnspur.png?v=63ea46"
  },
  "Diamondust Dawnspur Plush": {
   "name": "Diamondust Dawnspur Plush",
@@ -9141,7 +9354,15 @@
    ]
   ],
   "description": "It always stays pleasantly cool, making it the perfect pillow!",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Diamondust_Dawnspur_Plush.png/128px-Diamondust_Dawnspur_Plush.png?v=f332be"
+ },
+ "Diamondust Dawnspur Voucher": {
+  "name": "Diamondust Dawnspur Voucher",
+  "category": "Quest Item",
+  "group": "",
+  "subcategories": [],
+  "description": "A voucher that can be exchanged for a Diamondust Dawnspur at the Ranching store. Unlocks the ability to purchase more Diamondust Dawnspur.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Diamondust_Dawnspur_Voucher.png/128px-Diamondust_Dawnspur_Voucher.png?v=903e60"
  },
  "Diary of an Umbraan Child": {
   "name": "Diary of an Umbraan Child",
@@ -9254,6 +9475,18 @@
   ],
   "description": "Why build one fence when you can build two?",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Double_Umbraan_Fence.png/128px-Double_Umbraan_Fence.png?v=2e9087"
+ },
+ "Douglas the Snowpod": {
+  "name": "Douglas the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "A seasoned arborist, Douglas knows everything there is to know about trees.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Douglas_the_Snowpod.png/128px-Douglas_the_Snowpod.png?v=5e9314"
  },
  "Dowsing Rod": {
   "name": "Dowsing Rod",
@@ -9890,7 +10123,15 @@
   "group": "",
   "subcategories": [],
   "description": "A pillar of echo capable of suspending objects within it. Watch your fingers!",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Echo_Chamber.png/128px-Echo_Chamber.png?v=546d34"
+ },
+ "Echolings": {
+  "name": "Echolings",
+  "category": "creature",
+  "group": "Echoling",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Echolings.png/128px-Echolings.png?v=edb378"
  },
  "Eclectic Flooring": {
   "name": "Eclectic Flooring",
@@ -10758,6 +10999,14 @@
   "description": "How has the tiny hat stayed on this long? An artifact from Eloine Enfield.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Eloine%27s_Pet_2.png/128px-Eloine%27s_Pet_2.png?v=872871"
  },
+ "Elouisa's Fun Bucks": {
+  "name": "Elouisa's Fun Bucks",
+  "category": "Currency",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Elouisa%27s_Fun_Bucks.png/128px-Elouisa%27s_Fun_Bucks.png?v=cc058b"
+ },
  "Elouisa's Moondial": {
   "name": "Elouisa's Moondial",
   "category": "Decor",
@@ -11421,6 +11670,14 @@
   "description": "Open this pack to receive one random Epic treat!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Epic_Treat_Pack.png?v=f7f1b9"
  },
+ "Essence of Echo Tint": {
+  "name": "Essence of Echo Tint",
+  "category": "Tint",
+  "group": "",
+  "subcategories": [],
+  "description": "Make your furniture look as if it was pulled from the realm of Echo itself! Recipe can be acquired from completing Echo Expeditions.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Essence_of_Echo_Tint.png/128px-Essence_of_Echo_Tint.png?v=253044"
+ },
  "Essence Wallpaper": {
   "name": "Essence Wallpaper",
   "category": "Wallpaper",
@@ -11701,6 +11958,14 @@
   "subcategories": [],
   "description": "A spice made from dried ground Barafan berries. Sporty types insist consuming a little of this each day will increase your performance on the field.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Everyspice.png?v=325a74"
+ },
+ "Expedition Boost (XP)": {
+  "name": "Expedition Boost (XP)",
+  "category": "Boost",
+  "group": "",
+  "subcategories": [],
+  "description": "Increases the amount of XP earned at the end of an Expedition.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Expedition_Boost_%28XP%29.png/128px-Expedition_Boost_%28XP%29.png?v=cb3729"
  },
  "Experimental Fireworks": {
   "name": "Experimental Fireworks",
@@ -12051,7 +12316,31 @@
   "group": "",
   "subcategories": [],
   "description": "Contains a random variety of crops, all bundled up so you can trade with a friend.",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Farmer%27s_Pack_I.png/128px-Farmer%27s_Pack_I.png?v=706def"
+ },
+ "Farmer's Pack II": {
+  "name": "Farmer's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of crops, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Farmer%27s_Pack_II.png/128px-Farmer%27s_Pack_II.png?v=05693a"
+ },
+ "Farmer's Pack III": {
+  "name": "Farmer's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of crops, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Farmer%27s_Pack_III.png/128px-Farmer%27s_Pack_III.png?v=4bd5fb"
+ },
+ "Farmer's Pack IV": {
+  "name": "Farmer's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of crops, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Farmer%27s_Pack_IV.png/128px-Farmer%27s_Pack_IV.png?v=eab36a"
  },
  "Fast-Grow Cookie": {
   "name": "Fast-Grow Cookie",
@@ -12149,6 +12438,61 @@
   "subcategories": [],
   "description": "",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Ferris.png?v=42a029"
+ },
+ "Festive Chapaa Ice Statue": {
+  "name": "Festive Chapaa Ice Statue",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Creature Decor"
+   ],
+   [
+    "Decor Set",
+    "Winter Decor"
+   ],
+   [
+    "Fine Art"
+   ]
+  ],
+  "description": "It's much safer to just put the hat on an ice sculpture than risking it with a live chapaa. Take it from one who knows.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Chapaa_Ice_Statue.png/128px-Festive_Chapaa_Ice_Statue.png?v=d5efd4"
+ },
+ "Festive Snowman Big Plush": {
+  "name": "Festive Snowman Big Plush",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Plush"
+   ]
+  ],
+  "description": "Like the snowman plush, but big. Now in new, festive colors!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Big_Plush.png/128px-Festive_Snowman_Big_Plush.png?v=31962e"
+ },
+ "Festive Snowman Bigger Plush": {
+  "name": "Festive Snowman Bigger Plush",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Plush"
+   ]
+  ],
+  "description": "Like the snowman plush, but bigger. Now in new, festive colors!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Bigger_Plush.png/128px-Festive_Snowman_Bigger_Plush.png?v=7d140d"
+ },
+ "Festive Snowman Plush": {
+  "name": "Festive Snowman Plush",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Plush"
+   ]
+  ],
+  "description": "Want frosty fun that never melts? Look no further than this adorable plush that will melt your heart no matter what the time of year. Now in new, festive colors!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Festive_Snowman_Plush.png/128px-Festive_Snowman_Plush.png?v=b826fb"
  },
  "Fiddlefrond Flower": {
   "name": "Fiddlefrond Flower",
@@ -13112,7 +13456,31 @@
   "group": "",
   "subcategories": [],
   "description": "Contains a random variety of foragables, all bundled up so you can trade with a friend.",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Forager%27s_Pack_I.png/128px-Forager%27s_Pack_I.png?v=787d58"
+ },
+ "Forager's Pack II": {
+  "name": "Forager's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of foragables, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Forager%27s_Pack_II.png/128px-Forager%27s_Pack_II.png?v=f8c46a"
+ },
+ "Forager's Pack III": {
+  "name": "Forager's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of foragables, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Forager%27s_Pack_III.png/128px-Forager%27s_Pack_III.png?v=fa7209"
+ },
+ "Forager's Pack IV": {
+  "name": "Forager's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of foragables, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Forager%27s_Pack_IV.png/128px-Forager%27s_Pack_IV.png?v=925495"
  },
  "Forager's Planter": {
   "name": "Forager's Planter",
@@ -13338,6 +13706,336 @@
   "description": "No fish can resist Frogbert's magnetic personality; this lure is sure to bring you luck out on the water!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Froggy_Bobber.png/128px-Froggy_Bobber.png?v=b974c4"
  },
+ "Frosted Castle Balcony": {
+  "name": "Frosted Castle Balcony",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "It's a great place for a speech!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Balcony.png/128px-Frosted_Castle_Balcony.png?v=a4e5ea"
+ },
+ "Frosted Castle Battlement": {
+  "name": "Frosted Castle Battlement",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "It's like a parapet, but MORE.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Battlement.png/128px-Frosted_Castle_Battlement.png?v=a6aa2f"
+ },
+ "Frosted Castle Bay Window": {
+  "name": "Frosted Castle Bay Window",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "The glass seems permanently frosted over with cold.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Bay_Window.png/128px-Frosted_Castle_Bay_Window.png?v=82d169"
+ },
+ "Frosted Castle Chamber": {
+  "name": "Frosted Castle Chamber",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "With its stark, solid stone and delicate glasswork, this castle seems forever frozen in time.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Chamber.png/128px-Frosted_Castle_Chamber.png?v=590564"
+ },
+ "Frosted Castle Column": {
+  "name": "Frosted Castle Column",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "A stack of stone bricks, frozen together after one too many winters spent outside.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Column.png/128px-Frosted_Castle_Column.png?v=43803e"
+ },
+ "Frosted Castle Finishings Pack": {
+  "name": "Frosted Castle Finishings Pack",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [],
+  "description": "A collection containing the default wallpapers, floorings, and roof materials for the Frosted Castle.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Frosted_Castle_Finishings_Pack.png?v=b64a41"
+ },
+ "Frosted Castle Flag": {
+  "name": "Frosted Castle Flag",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "Even in the toughest blizzards, this flag will remain secure.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Flag.png/128px-Frosted_Castle_Flag.png?v=f3157d"
+ },
+ "Frosted Castle Gable Trim": {
+  "name": "Frosted Castle Gable Trim",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ],
+   [
+    "Roofing"
+   ]
+  ],
+  "description": "Just in case your roof wasn't already sparkly enough.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Gable_Trim.png/128px-Frosted_Castle_Gable_Trim.png?v=7b3259"
+ },
+ "Frosted Castle Left Stair": {
+  "name": "Frosted Castle Left Stair",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "Space-efficient, but still dramatic.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Left_Stair.png/128px-Frosted_Castle_Left_Stair.png?v=aaeda2"
+ },
+ "Frosted Castle Pack A": {
+  "name": "Frosted Castle Pack A",
+  "category": "Consumable",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a collection of starting recipes for the Frosted Castle Home. Includes the Base Room, Roof Connector, Windows, and Stairs.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Chamber.png/128px-Frosted_Castle_Chamber.png?v=590564"
+ },
+ "Frosted Castle Pack B": {
+  "name": "Frosted Castle Pack B",
+  "category": "Consumable",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a collection of recipes for the Frosted Castle Home. Includes the Front Awning, Left and Right Stairs, and Column.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Gable_Trim.png/128px-Frosted_Castle_Gable_Trim.png?v=7b3259"
+ },
+ "Frosted Castle Pack C": {
+  "name": "Frosted Castle Pack C",
+  "category": "Consumable",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a collection of starting recipes for the Frosted Castle Home. Includes the Front Stairs, Battlement, and Wall Trim.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Stoop.png/128px-Frosted_Castle_Stoop.png?v=34d297"
+ },
+ "Frosted Castle Pack D": {
+  "name": "Frosted Castle Pack D",
+  "category": "Consumable",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a collection of starting recipes for the Frosted Castle Home. Includes the Bridge and Parapet pieces.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Patio.png/128px-Frosted_Castle_Patio.png?v=c85bba"
+ },
+ "Frosted Castle Pack E": {
+  "name": "Frosted Castle Pack E",
+  "category": "Consumable",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a collection of starting recipes for the Frosted Castle Home. Includes the Roof Tower, Flagpole, Roof Turret, and Large Wall Trim.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Turret.png/128px-Frosted_Castle_Turret.png?v=030382"
+ },
+ "Frosted Castle Parapet": {
+  "name": "Frosted Castle Parapet",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "So you can great[sic] all of your guests from on[sic] high.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Parapet.png/128px-Frosted_Castle_Parapet.png?v=e62dd2"
+ },
+ "Frosted Castle Patio": {
+  "name": "Frosted Castle Patio",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "The best place to feel the cold air against your face? Just outside your warm, cozy castle!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Patio.png/128px-Frosted_Castle_Patio.png?v=c85bba"
+ },
+ "Frosted Castle Right Stair": {
+  "name": "Frosted Castle Right Stair",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "Space-efficient, but still dramatic.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Right_Stair.png/128px-Frosted_Castle_Right_Stair.png?v=27a59b"
+ },
+ "Frosted Castle Roof Gable": {
+  "name": "Frosted Castle Roof Gable",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ],
+   [
+    "Roofing"
+   ]
+  ],
+  "description": "More roof for your roof!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Roof_Gable.png/128px-Frosted_Castle_Roof_Gable.png?v=3da333"
+ },
+ "Frosted Castle Stairs": {
+  "name": "Frosted Castle Stairs",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "Were you expecting an elevator?",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Stairs.png/128px-Frosted_Castle_Stairs.png?v=70681e"
+ },
+ "Frosted Castle Stone Post": {
+  "name": "Frosted Castle Stone Post",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "It'll keep all of your railings very firmly secured.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Stone_Post.png/128px-Frosted_Castle_Stone_Post.png?v=519d41"
+ },
+ "Frosted Castle Stoop": {
+  "name": "Frosted Castle Stoop",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "You're going to need a lot of salt to keep it from getting too icy.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Stoop.png/128px-Frosted_Castle_Stoop.png?v=34d297"
+ },
+ "Frosted Castle Tower": {
+  "name": "Frosted Castle Tower",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "I'd rather...SING!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Tower.png/128px-Frosted_Castle_Tower.png?v=c11777"
+ },
+ "Frosted Castle Turret": {
+  "name": "Frosted Castle Turret",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "The perfect vantage point for gazing down upon your vast kingdom.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Turret.png/128px-Frosted_Castle_Turret.png?v=030382"
+ },
+ "Frosted Castle Turret Top": {
+  "name": "Frosted Castle Turret Top",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ],
+   [
+    "Roofing"
+   ]
+  ],
+  "description": "There's no such thing as a castle with too many turrets!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Turret_Top.png/128px-Frosted_Castle_Turret_Top.png?v=aa42b7"
+ },
+ "Frosted Castle Wainscoting": {
+  "name": "Frosted Castle Wainscoting",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "It doesn't offer much structural support, but it does look cool!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Wainscoting.png/128px-Frosted_Castle_Wainscoting.png?v=90996e"
+ },
+ "Frosted Castle Wall Trim": {
+  "name": "Frosted Castle Wall Trim",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "Adds an elegant pop of pizazz to any wall!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Wall_Trim.png/128px-Frosted_Castle_Wall_Trim.png?v=cfd53e"
+ },
+ "Frosted Castle Window": {
+  "name": "Frosted Castle Window",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Home Line Decor"
+   ]
+  ],
+  "description": "It's remarkably insulating.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frosted_Castle_Window.png/128px-Frosted_Castle_Window.png?v=89b964"
+ },
  "Frosting": {
   "name": "Frosting",
   "category": "Ingredient",
@@ -13345,6 +14043,29 @@
   "subcategories": [],
   "description": "A sweet buttercream frosting.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Frosting.png?v=08fba9"
+ },
+ "Frozen Hinterland Landscape": {
+  "name": "Frozen Hinterland Landscape",
+  "category": "Landscaping",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frozen_Hinterland_Landscape.png/128px-Frozen_Hinterland_Landscape.png?v=a0ee60"
+ },
+ "Frozen Ore": {
+  "name": "Frozen Ore",
+  "category": "Material",
+  "group": "Minerals",
+  "subcategories": [
+   [
+    "Minerals"
+   ],
+   [
+    "Ore"
+   ]
+  ],
+  "description": "Even the hottest flame can't melt this impossibly frozen hunk of ice. This mysterious substance can very occasionally be obtained through mining, or, much more reliably, from farming Diamondust Dawnspur.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Frozen_Ore.png/128px-Frozen_Ore.png?v=741345"
  },
  "Fruit Drizzle": {
   "name": "Fruit Drizzle",
@@ -13463,7 +14184,7 @@
   "group": "",
   "subcategories": [],
   "description": "Skill Medals can be earned after Skill Level 10 from leveling up and completing Weekly Challenges. Caps at 2000 Medals.",
-  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Furniture_Making.png/128px-Furniture_Making.png?v=b222a3"
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Currency_Furniture_Making.png?v=d740e3"
  },
  "Galdur Part": {
   "name": "Galdur Part",
@@ -14441,6 +15162,14 @@
   "subcategories": [],
   "description": "A golden bust depicting a rich looking Grimalkin.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Golden_Bust.png?v=e4404b"
+ },
+ "Golden Egg": {
+  "name": "Golden Egg",
+  "category": "Quest Item",
+  "group": "",
+  "subcategories": [],
+  "description": "Either a really valuable egg, or a really old one.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Golden_Egg.png/128px-Golden_Egg.png?v=9155c6"
  },
  "Golden Fern": {
   "name": "Golden Fern",
@@ -16039,6 +16768,18 @@
   "description": "The heavy smelter turns minerals into bricks and bars at a faster speed than the stone smelter.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Heavy_Smelter.png/128px-Heavy_Smelter.png?v=5648c7"
  },
+ "Helpful Echoling Plush": {
+  "name": "Helpful Echoling Plush",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Plush"
+   ]
+  ],
+  "description": "It smells faintly of lavender.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Helpful_Echoling_Plush.png/128px-Helpful_Echoling_Plush.png?v=9fcab7"
+ },
  "Hemitomes Flower": {
   "name": "Hemitomes Flower",
   "category": "Gatherable",
@@ -16279,6 +17020,18 @@
   ],
   "description": "Hollow Jaakcat Plush? Hardly. There's gotta be some stuffing in there, at least.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hollow_Jaakcat_Plush.png/128px-Hollow_Jaakcat_Plush.png?v=5027ca"
+ },
+ "Holly the Snowpod": {
+  "name": "Holly the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "It's a matter of debate whether Holly is the best dressed Snowpod, but her outfit is definitely the most expensive.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Holly_the_Snowpod.png/128px-Holly_the_Snowpod.png?v=89809c"
  },
  "Home Line Room Upgrade": {
   "name": "Home Line Room Upgrade",
@@ -17989,6 +18742,38 @@
   "description": "Bring home the energy of the hunt with this antlered mannequin. Real sernuks move, though.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hunter%27s_Mannequin.png/128px-Hunter%27s_Mannequin.png?v=5e28ed"
  },
+ "Hunter's Pack I": {
+  "name": "Hunter's Pack I",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of pelts and hunting trophies, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hunter%27s_Pack_I.png/128px-Hunter%27s_Pack_I.png?v=cc3ecd"
+ },
+ "Hunter's Pack II": {
+  "name": "Hunter's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of pelts and hunting trophies, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hunter%27s_Pack_II.png/128px-Hunter%27s_Pack_II.png?v=5d9303"
+ },
+ "Hunter's Pack III": {
+  "name": "Hunter's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of pelts and hunting trophies, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hunter%27s_Pack_III.png/128px-Hunter%27s_Pack_III.png?v=76f8b9"
+ },
+ "Hunter's Pack IV": {
+  "name": "Hunter's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of pelts and hunting trophies, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hunter%27s_Pack_IV.png/128px-Hunter%27s_Pack_IV.png?v=4b90c4"
+ },
  "Hunter's Plaque": {
   "name": "Hunter's Plaque",
   "category": "Decor",
@@ -18099,6 +18884,14 @@
   "description": "A moray eel that combines its striking pattern and hypnotic movements to lure in prey. Found in caves using glow worms.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Hypnotic_Moray.png/128px-Hypnotic_Moray.png?v=49888e"
  },
+ "I'm Down! Sticker": {
+  "name": "I'm Down! Sticker",
+  "category": "Sticker",
+  "group": "",
+  "subcategories": [],
+  "description": "For when the expedition goes sideways. Send it and wait for a friend to pick you back up.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/I%27m_Down%21_Sticker.png/128px-I%27m_Down%21_Sticker.png?v=5823b5"
+ },
  "I'm Rather Cross Wallpaper": {
   "name": "I'm Rather Cross Wallpaper",
   "category": "Wallpaper",
@@ -18126,6 +18919,14 @@
   "subcategories": [],
   "description": "One of many parts belonging to Delaila's broken ice cream machine.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Ice_Cream_Machine_Part1.png/128px-Ice_Cream_Machine_Part1.png?v=e5a41e"
+ },
+ "Ice-encrusted Wallpaper": {
+  "name": "Ice-encrusted Wallpaper",
+  "category": "Wallpaper",
+  "group": "",
+  "subcategories": [],
+  "description": "Make sure you keep an eye on your thermostat!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Ice-encrusted_Wallpaper.png/128px-Ice-encrusted_Wallpaper.png?v=001785"
  },
  "Icy Aquamarine Stucco Wall": {
   "name": "Icy Aquamarine Stucco Wall",
@@ -19481,6 +20282,14 @@
   "description": "A unique type of catfish found only in the Kilima Valley. Found in ponds using worms.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Kilima_Catfish.png/128px-Kilima_Catfish.png?v=c9a890"
  },
+ "Kilima Coin": {
+  "name": "Kilima Coin",
+  "category": "Currency",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Kilima_Coin.png/128px-Kilima_Coin.png?v=c2d852"
+ },
  "Kilima Couch": {
   "name": "Kilima Couch",
   "category": "Decor",
@@ -20322,6 +21131,18 @@
   "description": "A beaming Kitsuu soaking up head pats. Perfect for thank-yous, cozy wins, and wholesome vibes in chat. Add it to your sticker wheel and let it fly.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Kitsuu_Sticker.png/128px-Kitsuu_Sticker.png?v=b670d2"
  },
+ "Klaus the Snowpod": {
+  "name": "Klaus the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "Klaus is a simple Snowpod of few words, but he has a lot to say for those who care to listen.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Klaus_the_Snowpod.png/128px-Klaus_the_Snowpod.png?v=b7bf37"
+ },
  "Knapweed": {
   "name": "Knapweed",
   "category": "Junk",
@@ -20675,6 +21496,18 @@
   ],
   "description": "Leif is a rebel even among the other Rockerpods. After splitting from the Spudz due to artistic differences, he's started a solo career. Only time will tell if he makes it, or breaks it.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Leif_the_Rockerpod.png/128px-Leif_the_Rockerpod.png?v=ad39fb"
+ },
+ "Leonard the Snowpod": {
+  "name": "Leonard the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "Leonard comes off as quite cold, but he's very sweet once you get to know him.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Leonard_the_Snowpod.png/128px-Leonard_the_Snowpod.png?v=abbb43"
  },
  "Lesbian Pride Tint": {
   "name": "Lesbian Pride Tint",
@@ -22232,6 +23065,14 @@
   "description": "A brand-new sticker for you!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Looking_Stylish%21_Sticker.png/128px-Looking_Stylish%21_Sticker.png?v=2bbebc"
  },
+ "Lord Bahari Tint": {
+  "name": "Lord Bahari Tint",
+  "category": "Tint",
+  "group": "",
+  "subcategories": [],
+  "description": "Adorn your home in Lord Eshelon Bahari’s signature colors. Recipe can be acquired by completing Echo Expeditions.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Lord_Bahari_Tint.png/128px-Lord_Bahari_Tint.png?v=1eb068"
+ },
  "Lord Enkii": {
   "name": "Lord Enkii",
   "category": "Quest Item",
@@ -22406,7 +23247,31 @@
   "group": "",
   "subcategories": [],
   "description": "Contains a random variety of lumber, seeds, and resin, all bundled up so you can trade with a friend.",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Lumberjack%27s_Pack_I.png?v=0605e4"
+ },
+ "Lumberjack's Pack II": {
+  "name": "Lumberjack's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of lumber, seeds, and resin, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Lumberjack%27s_Pack_II.png?v=ad3eb7"
+ },
+ "Lumberjack's Pack III": {
+  "name": "Lumberjack's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of lumber, seeds, and resin, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Lumberjack%27s_Pack_III.png?v=833e66"
+ },
+ "Lumberjack's Pack IV": {
+  "name": "Lumberjack's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of lumber, seeds, and resin, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Lumberjack%27s_Pack_IV.png?v=c096d4"
  },
  "Lumpy Shiny Pebble": {
   "name": "Lumpy Shiny Pebble",
@@ -22487,6 +23352,18 @@
   ],
   "description": "A lute from Badruu.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Lute.png?v=ece437"
+ },
+ "Luz the Snowpod": {
+  "name": "Luz the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "Luz isn't one to get lost in a crowd, due to both her glowing personality and the glowing lights she carries everywhere.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Luz_the_Snowpod.png/128px-Luz_the_Snowpod.png?v=bb03a2"
  },
  "Macaron": {
   "name": "Macaron",
@@ -22867,6 +23744,14 @@
   ],
   "description": "If a single lantern isn't enough for you, how about three? This stacked hanging lantern provides triple the light and triple the warmth.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Maji_Market_Tall_Lantern.png/128px-Maji_Market_Tall_Lantern.png?v=4c8ff2"
+ },
+ "Maji Market Ticket": {
+  "name": "Maji Market Ticket",
+  "category": "Currency",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Maji_Market_Ticket.png/128px-Maji_Market_Ticket.png?v=8ffb5c"
  },
  "Maji Market Veggie Lantern": {
   "name": "Maji Market Veggie Lantern",
@@ -24953,7 +25838,31 @@
   "group": "",
   "subcategories": [],
   "description": "Contains a random variety of ore, all bundled up so you can trade with a friend.",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Miner%27s_Pack_I.png/128px-Miner%27s_Pack_I.png?v=f4644e"
+ },
+ "Miner's Pack II": {
+  "name": "Miner's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of ore, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Miner%27s_Pack_II.png/128px-Miner%27s_Pack_II.png?v=4ffd3d"
+ },
+ "Miner's Pack III": {
+  "name": "Miner's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of ore, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Miner%27s_Pack_III.png/128px-Miner%27s_Pack_III.png?v=8e375a"
+ },
+ "Miner's Pack IV": {
+  "name": "Miner's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of ore, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Miner%27s_Pack_IV.png/128px-Miner%27s_Pack_IV.png?v=658a56"
  },
  "Miner's Plaque": {
   "name": "Miner's Plaque",
@@ -25041,6 +25950,18 @@
   "subcategories": [],
   "description": "",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Misty_Moorlands_Landscape.png/128px-Misty_Moorlands_Landscape.png?v=b05aa1"
+ },
+ "Mitt the Snowpod": {
+  "name": "Mitt the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "Ever wonder where the Snowpods obtain all of their nice knitwear? Look no further than Mitt; he makes everything by hand.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Mitt_the_Snowpod.png/128px-Mitt_the_Snowpod.png?v=d59929"
  },
  "Mixed Hydrangea Flower": {
   "name": "Mixed Hydrangea Flower",
@@ -25591,6 +26512,18 @@
   ],
   "description": "Not as jiggly as the real thing, but considerably less toxic.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Mounted_Floatfish.png/128px-Mounted_Floatfish.png?v=5fe72a"
+ },
+ "Mounted Kingsguard Armor": {
+  "name": "Mounted Kingsguard Armor",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Fine Art"
+   ]
+  ],
+  "description": "No guarantees it isn't haunted, but it seems perfectly normal. At least in the daytime.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Mounted_Kingsguard_Armor.png/128px-Mounted_Kingsguard_Armor.png?v=c40503"
  },
  "Mounted Manta": {
   "name": "Mounted Manta",
@@ -26491,6 +27424,18 @@
   "description": "A brand-new sticker for you!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Nice_Catch%21_Sticker.png/128px-Nice_Catch%21_Sticker.png?v=14cd50"
  },
+ "Nicholas the Snowpod": {
+  "name": "Nicholas the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "Nicholas loves fireplaces more than anything in the world. It's a shame he has to stay so far away from them.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Nicholas_the_Snowpod.png/128px-Nicholas_the_Snowpod.png?v=cc7f53"
+ },
  "Nightshadow Batterfly": {
   "name": "Nightshadow Batterfly",
   "category": "Bug",
@@ -27305,6 +28250,14 @@
   ],
   "description": "This puffy little flower looks just like a paintbrush! But if you tried to use it on canvas, it'd probably just wilt. Plant on your housing plot and water to grow.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Pale_Paintbrush_Flower.png/128px-Pale_Paintbrush_Flower.png?v=01cd07"
+ },
+ "Pale Stone Wall": {
+  "name": "Pale Stone Wall",
+  "category": "Wallpaper",
+  "group": "",
+  "subcategories": [],
+  "description": "Nothing keeps the cold out quite like a foot of solid rock!",
+  "image": ""
  },
  "Palia Coins": {
   "name": "Palia Coins",
@@ -31242,6 +32195,38 @@
   "description": "I'm not crying. It's just this bag of onions.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Rancher%27s_Onion_Bag.png/128px-Rancher%27s_Onion_Bag.png?v=60996b"
  },
+ "Rancher's Pack I": {
+  "name": "Rancher's Pack I",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of treat packs, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Rancher%27s_Pack_I.png/128px-Rancher%27s_Pack_I.png?v=f3864d"
+ },
+ "Rancher's Pack II": {
+  "name": "Rancher's Pack II",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of treat packs, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Rancher%27s_Pack_II.png/128px-Rancher%27s_Pack_II.png?v=37e418"
+ },
+ "Rancher's Pack III": {
+  "name": "Rancher's Pack III",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of treat packs, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Rancher%27s_Pack_III.png/128px-Rancher%27s_Pack_III.png?v=724b9d"
+ },
+ "Rancher's Pack IV": {
+  "name": "Rancher's Pack IV",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "Contains a random variety of treat packs, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Rancher%27s_Pack_IV.png/128px-Rancher%27s_Pack_IV.png?v=72830d"
+ },
  "Rancher's Produce Bag": {
   "name": "Rancher's Produce Bag",
   "category": "Decor",
@@ -31459,7 +32444,7 @@
   "group": "",
   "subcategories": [],
   "description": "Skill Medals can be earned after Skill Level 10 from leveling up and completing Weekly Challenges. Caps at 2000 Medals.",
-  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Ranching.png/128px-Ranching.png?v=ede44d"
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Currency_Ranching.png?v=1b274b"
  },
  "Rare Treat Pack": {
   "name": "Rare Treat Pack",
@@ -32958,6 +33943,18 @@
   "description": "A beautiful love story full of moments to make the heart race, the perfect addition to your bookshelves.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Romance_Novel.png/128px-Romance_Novel.png?v=a41cc4"
  },
+ "Ronnie the Snowpod": {
+  "name": "Ronnie the Snowpod",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Potato Pods"
+   ]
+  ],
+  "description": "She always seems to have a cold, but it doesn't stop her from living life to the fullest.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Ronnie_the_Snowpod.png/128px-Ronnie_the_Snowpod.png?v=60cbe0"
+ },
  "Rootseeker Medallion": {
   "name": "Rootseeker Medallion",
   "category": "Quest Item",
@@ -33114,6 +34111,54 @@
   "description": "Your contributions to Kilima's celebrations made this Midsummer one to remember! Keep those good times in mind with this flowery nameplate.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Blossoms_Nameplate.png?v=84b134"
  },
+ "Royal Brawler's Ring I": {
+  "name": "Royal Brawler's Ring I",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases all damage dealt by 12%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_I.png?v=f4e9c8"
+ },
+ "Royal Brawler's Ring II": {
+  "name": "Royal Brawler's Ring II",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases all damage dealt by 12% Increases XP gained by 2%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_II.png?v=5e0cc3"
+ },
+ "Royal Brawler's Ring III": {
+  "name": "Royal Brawler's Ring III",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases all damage dealt by 12% Increases XP gained by 2% Increases Willpower by 10%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Brawler%27s_Ring_III.png?v=154a67"
+ },
+ "Royal Enchanter's Ring I": {
+  "name": "Royal Enchanter's Ring I",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases elemental damage dealt by 15%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_I.png?v=8804e0"
+ },
+ "Royal Enchanter's Ring II": {
+  "name": "Royal Enchanter's Ring II",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases elemental damage dealt by 15% Increases the duration of your status effects by 10%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_II.png?v=c62735"
+ },
+ "Royal Enchanter's Ring III": {
+  "name": "Royal Enchanter's Ring III",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases elemental damage dealt by 15% Increases the duration of your status effects by 10% Increases damage dealt from your status effects by 20%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Enchanter%27s_Ring_III.png?v=409ef0"
+ },
  "Royal Frogbert": {
   "name": "Royal Frogbert",
   "category": "Decor",
@@ -33126,6 +34171,30 @@
   "description": "Your royal frogginess.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Royal_Frogbert.png/128px-Royal_Frogbert.png?v=7c4bb8"
  },
+ "Royal Gambler's Ring I": {
+  "name": "Royal Gambler's Ring I",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases critical strike chance by 8%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_I.png?v=77cbc7"
+ },
+ "Royal Gambler's Ring II": {
+  "name": "Royal Gambler's Ring II",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases critical strike chance by 8% Increases healing received from Cleansing by 15%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_II.png?v=6658e5"
+ },
+ "Royal Gambler's Ring III": {
+  "name": "Royal Gambler's Ring III",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases critical strike chance by 8% Increases healing received from Cleansing by 15% Increases all damage dealt by 10%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Gambler%27s_Ring_III.png?v=111a6a"
+ },
  "Royal Heather": {
   "name": "Royal Heather",
   "category": "Gatherable",
@@ -33137,6 +34206,30 @@
   ],
   "description": "Unlike its common cousin, the Royal Heather blooms year-round. When made into tea it has a delicate, almost nostalgic flavor profile.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Royal_Heather.png/128px-Royal_Heather.png?v=4e0539"
+ },
+ "Royal Knight's Ring I": {
+  "name": "Royal Knight's Ring I",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases Willpower by 10%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_I.png?v=709251"
+ },
+ "Royal Knight's Ring II": {
+  "name": "Royal Knight's Ring II",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases Willpower by 10% Increases cooldown recovery rate by 10%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_II.png?v=abb2c6"
+ },
+ "Royal Knight's Ring III": {
+  "name": "Royal Knight's Ring III",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases Willpower by 10% Increases cooldown recovery rate by 10% Take 5% less damage",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Knight%27s_Ring_III.png?v=4186d8"
  },
  "Royal Mystery Bag": {
   "name": "Royal Mystery Bag",
@@ -33199,6 +34292,30 @@
   ],
   "description": "A collection of insects found in the Royal Highlands, mounted in a shadowbox for display.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Royal_Shadowbox.png/128px-Royal_Shadowbox.png?v=499de5"
+ },
+ "Royal Technician's Ring I": {
+  "name": "Royal Technician's Ring I",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases critical strike damage by 30%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_I.png?v=d8f167"
+ },
+ "Royal Technician's Ring II": {
+  "name": "Royal Technician's Ring II",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases critical strike damage by 30% Reduced effect of being Slowed by 30%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_II.png?v=ee0818"
+ },
+ "Royal Technician's Ring III": {
+  "name": "Royal Technician's Ring III",
+  "category": "Gear",
+  "group": "Royal Ring",
+  "subcategories": [],
+  "description": "Increases critical strike damage by 30% Reduced effect of being Slowed by 30% Increases critical strike chance by 8%",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Royal_Technician%27s_Ring_III.png?v=2a681e"
  },
  "Royal Tints Recipe Pack": {
   "name": "Royal Tints Recipe Pack",
@@ -34874,6 +35991,34 @@
   "description": "Be very, very quiet... This smoke bomb that prevents you from alerting bugs.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Sneaky_Smoke_Bomb.png/128px-Sneaky_Smoke_Bomb.png?v=1e627b"
  },
+ "Snow-Dusted Shingles": {
+  "name": "Snow-Dusted Shingles",
+  "category": "Roof",
+  "group": "",
+  "subcategories": [],
+  "description": "No matter the weather, the light sprinkling of snow on these shingles never seems to melt.",
+  "image": ""
+ },
+ "Snowflake Banner": {
+  "name": "Snowflake Banner",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Banner"
+   ]
+  ],
+  "description": "A banner depicting a falling snowflake.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowflake_Banner.png/128px-Snowflake_Banner.png?v=aa6642"
+ },
+ "Snowflake Tiled Floor": {
+  "name": "Snowflake Tiled Floor",
+  "category": "Floor",
+  "group": "",
+  "subcategories": [],
+  "description": "It's both glacial AND palatial.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowflake_Tiled_Floor.png/128px-Snowflake_Tiled_Floor.png?v=a14174"
+ },
  "Snowman Big Plush": {
   "name": "Snowman Big Plush",
   "category": "Decor",
@@ -34954,13 +36099,307 @@
   "description": "Want frosty fun that never melts? Look no further than this adorable plush that will melt your heart no matter what time of year.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowman_Plush.png/128px-Snowman_Plush.png?v=2ff362"
  },
+ "Snowy Chalet Armoire": {
+  "name": "Snowy Chalet Armoire",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Wardrobe"
+   ]
+  ],
+  "description": "Its got plenty of space for your fluffiest coats - just don't wander too far into it, or you might accidentally get involved in a life-changing adventure.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Armoire.png/128px-Snowy_Chalet_Armoire.png?v=a87c1e"
+ },
+ "Snowy Chalet Bed": {
+  "name": "Snowy Chalet Bed",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Bed"
+   ],
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ]
+  ],
+  "description": "This bed always stays nice and warm, no matter how chilly the night gets.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Bed.png/128px-Snowy_Chalet_Bed.png?v=85c26b"
+ },
+ "Snowy Chalet Cabinet": {
+  "name": "Snowy Chalet Cabinet",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Storage Decor"
+   ]
+  ],
+  "description": "It'll keep your dishes and glassware nice and chilled.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Cabinet.png/128px-Snowy_Chalet_Cabinet.png?v=45acb4"
+ },
+ "Snowy Chalet Chair": {
+  "name": "Snowy Chalet Chair",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Chair"
+   ],
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ]
+  ],
+  "description": "Made with cooling gels!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Chair.png/128px-Snowy_Chalet_Chair.png?v=0ea0ad"
+ },
+ "Snowy Chalet Chandelier": {
+  "name": "Snowy Chalet Chandelier",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Light"
+   ]
+  ],
+  "description": "Light sparkles through this chandelier just like if it were made of real icicles, but it won't drip on the floor.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Chandelier.png/128px-Snowy_Chalet_Chandelier.png?v=0cfbdf"
+ },
+ "Snowy Chalet Coffee Table": {
+  "name": "Snowy Chalet Coffee Table",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Table"
+   ]
+  ],
+  "description": "There's plenty of room for copious amounts of cocoa.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Coffee_Table.png/128px-Snowy_Chalet_Coffee_Table.png?v=194320"
+ },
+ "Snowy Chalet Dinner Table": {
+  "name": "Snowy Chalet Dinner Table",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Table"
+   ]
+  ],
+  "description": "This table may be covered in snowflakes, but it's still a great place for a hot meal.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Dinner_Table.png/128px-Snowy_Chalet_Dinner_Table.png?v=f36fc0"
+ },
+ "Snowy Chalet Drink Tray": {
+  "name": "Snowy Chalet Drink Tray",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Dish Decor"
+   ],
+   [
+    "Drinkware"
+   ]
+  ],
+  "description": "The best thing for serving warm drinks on a cold day.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Drink_Tray.png/128px-Snowy_Chalet_Drink_Tray.png?v=06ba18"
+ },
+ "Snowy Chalet Floor Lamp": {
+  "name": "Snowy Chalet Floor Lamp",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Light"
+   ]
+  ],
+  "description": "No matter how hard the wind blows, that lantern is staying on there.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Floor_Lamp.png/128px-Snowy_Chalet_Floor_Lamp.png?v=4cba29"
+ },
+ "Snowy Chalet Flower Vase": {
+  "name": "Snowy Chalet Flower Vase",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Plant Decor"
+   ]
+  ],
+  "description": "Despite its fragile appearance, this little snowdrop can survive even the toughest winter weather.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Flower_Vase.png/128px-Snowy_Chalet_Flower_Vase.png?v=f89f21"
+ },
+ "Snowy Chalet Loveseat": {
+  "name": "Snowy Chalet Loveseat",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Couch"
+   ],
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ]
+  ],
+  "description": "There's no better place to wait out a snowstorm with a large blanket and a good book than this comfortable couch!",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Loveseat.png/128px-Snowy_Chalet_Loveseat.png?v=60f03a"
+ },
+ "Snowy Chalet Nightstand": {
+  "name": "Snowy Chalet Nightstand",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Table"
+   ]
+  ],
+  "description": "Because there's nothing like drinking an ice-cold glass of water in the middle of the night.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Nightstand.png/128px-Snowy_Chalet_Nightstand.png?v=cd900d"
+ },
+ "Snowy Chalet Rug": {
+  "name": "Snowy Chalet Rug",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Rug"
+   ]
+  ],
+  "description": "A carpet of snow that won't ruin your floorboards.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Rug.png/128px-Snowy_Chalet_Rug.png?v=3434e3"
+ },
+ "Snowy Chalet Screen": {
+  "name": "Snowy Chalet Screen",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Room Divider"
+   ]
+  ],
+  "description": "It's more of a freestanding indoor window than a privacy screen, but hey.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Screen.png/128px-Snowy_Chalet_Screen.png?v=698e23"
+ },
  "Snowy Chalet Starter Pack": {
   "name": "Snowy Chalet Starter Pack",
   "category": "Item",
   "group": "Starter Packs",
   "subcategories": [],
   "description": "Get started on your perfect frozen fantasy home! Contains the recipes for the Snowy Chalet Dinner Table, Floor Lamp, and Nightstand.",
-  "image": ""
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Starter_Pack.png/128px-Snowy_Chalet_Starter_Pack.png?v=7bb6e9"
+ },
+ "Snowy Chalet Stool": {
+  "name": "Snowy Chalet Stool",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Chair"
+   ],
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Seating"
+   ]
+  ],
+  "description": "Even your most basic furniture should have a little sparkle to it. As a treat.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Stool.png/128px-Snowy_Chalet_Stool.png?v=5a4514"
+ },
+ "Snowy Chalet Table Lamp": {
+  "name": "Snowy Chalet Table Lamp",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Light"
+   ]
+  ],
+  "description": "Nothing makes life seem brighter than a fancy lamp.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Table_Lamp.png/128px-Snowy_Chalet_Table_Lamp.png?v=042299"
+ },
+ "Snowy Chalet Terrarium": {
+  "name": "Snowy Chalet Terrarium",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Plant Decor"
+   ]
+  ],
+  "description": "A nice pop of green to keep your winter from beeing too monochromatic.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Terrarium.png/128px-Snowy_Chalet_Terrarium.png?v=7ff707"
+ },
+ "Snowy Chalet Vanity": {
+  "name": "Snowy Chalet Vanity",
+  "category": "Decor",
+  "group": "",
+  "subcategories": [
+   [
+    "Decor Set",
+    "Snowy Chalet Decor"
+   ],
+   [
+    "Mirror"
+   ]
+  ],
+  "description": "Even if your outfit is covered with layers and layers of warm clothing, you can still make sure you're looking your best.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Snowy_Chalet_Vanity.png/128px-Snowy_Chalet_Vanity.png?v=bdfde9"
  },
  "Snowy Chapaa": {
   "name": "Snowy Chapaa",
@@ -35623,7 +37062,12 @@
   "name": "Spectator's Binoculars",
   "category": "Decor",
   "group": "",
-  "subcategories": [],
+  "subcategories": [
+   [
+    "Decor Set",
+    "Champion Decor"
+   ]
+  ],
   "description": "For watching the game from the back of the crowd!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Spectator%27s_Binoculars.png/128px-Spectator%27s_Binoculars.png?v=ad0578"
  },
@@ -36520,6 +37964,14 @@
   "description": "A palcat loaf for your couch, your bed, your shelf, your drawers... Anywhere, really. Honestly, how do these guys keep getting into the strangest places?",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Stackable_Palcat_Pillow.png/128px-Stackable_Palcat_Pillow.png?v=573476"
  },
+ "Staff of the Cosmos": {
+  "name": "Staff of the Cosmos",
+  "category": "Tool",
+  "group": "Staffs",
+  "subcategories": [],
+  "description": "An Ancient Human staff that catalyzes ambient Flow. Eshelon's made a few tweaks to the design.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Staff_of_the_Cosmos.png?v=3d5bf4"
+ },
  "Stained Wood Paneling": {
   "name": "Stained Wood Paneling",
   "category": "Wallpaper",
@@ -36783,6 +38235,14 @@
   "description": "A gift from the Elderwood that contains a random starstone. What will you get?",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Starstone_Mystery_Bag.png/128px-Starstone_Mystery_Bag.png?v=0c6148"
  },
+ "Starstone Pack": {
+  "name": "Starstone Pack",
+  "category": "Material Pack",
+  "group": "",
+  "subcategories": [],
+  "description": "A rather special pack containing a variety of random Starstones, all bundled up so you can trade with a friend.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Starstone_Pack.png/128px-Starstone_Pack.png?v=4a38e8"
+ },
  "Steady Aim Sticker": {
   "name": "Steady Aim Sticker",
   "category": "Sticker",
@@ -36882,6 +38342,14 @@
   ],
   "description": "This stone brick is sure to rock you! Can be used in crafting or house building.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Stone_Brick.png?v=394496"
+ },
+ "Stone Brick Flooring": {
+  "name": "Stone Brick Flooring",
+  "category": "Floor",
+  "group": "",
+  "subcategories": [],
+  "description": "Solidly built, but always cold to the touch.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Stone_Brick_Flooring.png/128px-Stone_Brick_Flooring.png?v=f6348e"
  },
  "Stonefish": {
   "name": "Stonefish",
@@ -37639,6 +39107,14 @@
   "description": "Used to change the color of decor. Recipe can be acquired from Nai'o's Beach Booth.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Sunset_Tint.png/128px-Sunset_Tint.png?v=6651eb"
  },
+ "Sunset Vaporscape Landscape": {
+  "name": "Sunset Vaporscape Landscape",
+  "category": "Landscaping",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": ""
+ },
  "Sunstone": {
   "name": "Sunstone",
   "category": "Material",
@@ -37750,6 +39226,14 @@
   "subcategories": [],
   "description": "An apex predator eel that uses its own body to cut down prey. Found in Bahari rivers using glow worms.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Swordfin_Eel.png/128px-Swordfin_Eel.png?v=7e1a18"
+ },
+ "Tailor Ticket": {
+  "name": "Tailor Ticket",
+  "category": "Currency",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Tailor_Ticket.png/128px-Tailor_Ticket.png?v=d08f50"
  },
  "Tall Enchanted Candle": {
   "name": "Tall Enchanted Candle",
@@ -38405,6 +39889,14 @@
   "description": "A brand-new sticker for you!",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/This_Is_Fine_Sticker.png/128px-This_Is_Fine_Sticker.png?v=b73979"
  },
+ "This One! Sticker": {
+  "name": "This One! Sticker",
+  "category": "Sticker",
+  "group": "",
+  "subcategories": [],
+  "description": "Point the whole party at the right target, no shouting required.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/This_One%21_Sticker.png/128px-This_One%21_Sticker.png?v=8c9003"
+ },
  "Three-Pronged Candelabrum": {
   "name": "Three-Pronged Candelabrum",
   "category": "Decor",
@@ -38595,6 +40087,14 @@
   "subcategories": [],
   "description": "Every expert gardener loves watching vines grow. This wallpaper lets you observe your crops indoors or out. As long as you plant tomatoes.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Tomato_Vines_Wallpaper.png/128px-Tomato_Vines_Wallpaper.png?v=fbf7b8"
+ },
+ "Tour Ticket": {
+  "name": "Tour Ticket",
+  "category": "Currency",
+  "group": "",
+  "subcategories": [],
+  "description": "",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Tour_Ticket.png?v=6278a9"
  },
  "Tracker Arrow": {
   "name": "Tracker Arrow",
@@ -41342,6 +42842,14 @@
   "description": "Don't let this ornament's familiar pattern fool you. It is very inedible.",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Winterlights_Stripe_Ornament.png/128px-Winterlights_Stripe_Ornament.png?v=e404ed"
  },
+ "Winterlights Token": {
+  "name": "Winterlights Token",
+  "category": "Equipment",
+  "group": "Currency",
+  "subcategories": [],
+  "description": "A special token, so scarce none have ever found two within a single year. It might purchase something special at the right store.",
+  "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/Celebration_Token.png?v=e1ffd5"
+ },
  "Winterlights Tree": {
   "name": "Winterlights Tree",
   "category": "Decor",
@@ -41468,6 +42976,14 @@
   "subcategories": [],
   "description": "",
   "image": "https://wikis.cdn.nucleus.bot/paliawiki.org/thumb/Wolpunny.png/128px-Wolpunny.png?v=7a411e"
+ },
+ "Wolpunny Voucher": {
+  "name": "Wolpunny Voucher",
+  "category": "Quest Item",
+  "group": "",
+  "subcategories": [],
+  "description": "Trade for a Wolpunny at the store. Unlocks the ability to purchase more Wolpunnies.",
+  "image": ""
  },
  "Wood Plank Paver": {
   "name": "Wood Plank Paver",
