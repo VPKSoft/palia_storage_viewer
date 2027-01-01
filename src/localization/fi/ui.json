@@ -43,7 +43,7 @@
     "sortName": "Nimi",
     "sortCategory": "Kategoria",
     "processNotRunning": "Palia ei ole käynnissä. Käynnistä peli, siirry pelimaailmaan ja lue varasto uudelleen.",
-    "storageInconsistent": "Peli päivitti varastoa lukemisen aikana, joten osa määristä voi olla virheellisiä. Lue varasto uudelleen.",
+    "storageInconsistent": "Peli päivitti varastoa lukemisen aikana. Vain latautuneet tavarat päivitettiin, joten osa tavaroista voi puuttua tai olla vanhentuneita. Lue varasto uudelleen.",
     "pressRefresh": "Käynnistä Palia ja paina Virkistä (F5) lukeaksesi varastosi.",
     "noItems": "Varasto on tyhjä.",
     "itemsShown": "{{shown}} / {{total}} tavaraa, yhteismäärä {{amount}}",

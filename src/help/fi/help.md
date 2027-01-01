@@ -11,7 +11,7 @@ Palia Storage Viewer näyttää Palian varastoarkkujesi ja lukkolaatikkosi tavar
 
 Varasto luetaan vain pyydettäessä. Lue se uudelleen aina, kun haluat nähdä pelissä tehdyt muutokset.
 
-Jos peli siirteli tavaroita lukemisen aikana, varoitus pyytää lukemaan varaston uudelleen, koska osa määristä voi olla virheellisiä.
+Jos peli päivittää varastoa lukemisen aikana, sovellus yrittää hetken uudelleen. Jos osa tavaroista ei silloinkaan lataudu, vain latautuneet tavarat päivitetään, muut säilyttävät aiemmat määränsä ja varoitus pyytää lukemaan varaston uudelleen.
 
 ### Kun peli on suljettu
 

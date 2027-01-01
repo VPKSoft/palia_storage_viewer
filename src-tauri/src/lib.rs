@@ -20,7 +20,7 @@ async fn read_palia_storage(
 ) -> Result<StorageSnapshot, String> {
     let state = Arc::clone(&state);
     tokio::task::spawn_blocking(move || {
-        let snapshot = palia::read_storage(&state);
+        let snapshot = palia::read_storage_onto(&state, || storage_cache::load(&app_handle));
         if snapshot.is_complete() {
             // A failed save only means the copy is not updated; the read itself succeeded.
             let _ = storage_cache::save(&app_handle, &snapshot);
