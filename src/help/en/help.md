@@ -11,7 +11,7 @@ Palia Storage Viewer shows the items in your Palia storage chests and lockbox as
 
 The storage is read only when you ask for it. Read it again whenever you want to see changes made in the game.
 
-If the game was moving items while the storage was read, a warning asks you to refresh again, because some amounts may be off.
+If the game is updating the storage while it is read, the app tries again for a moment. If some items still do not load, only the loaded items are updated, the others keep their earlier amounts, and a warning asks you to refresh again.
 
 ### When the game is closed
 

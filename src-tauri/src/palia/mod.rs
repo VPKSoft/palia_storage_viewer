@@ -5,10 +5,13 @@
 
 use std::collections::{HashMap, HashSet};
 use std::sync::Mutex;
+#[cfg(windows)]
+use std::time::Duration;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
+mod merge;
 #[cfg(windows)]
 pub(crate) mod process;
 #[cfg(windows)]
@@ -61,6 +64,13 @@ pub struct StoragePoolInfo {
     pub consistent: bool,
 }
 
+impl StoragePoolInfo {
+    /// Returns `true` when every item of the pool was read.
+    pub fn is_complete(&self) -> bool {
+        self.fully_loaded && self.consistent
+    }
+}
+
 /// The result of a storage read.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase", default)]
@@ -82,13 +92,13 @@ pub struct StorageSnapshot {
 }
 
 impl StorageSnapshot {
-    /// Returns `true` when the read succeeded and the game had fully loaded the storage, so the
-    /// snapshot is worth keeping as the latest known storage.
+    /// Returns `true` when the read succeeded and got every item of the storage, so the snapshot is
+    /// worth keeping as the latest known storage.
     pub fn is_complete(&self) -> bool {
         self.process_found
             && self.error.is_empty()
             && !self.pools.is_empty()
-            && self.pools.iter().all(|p| p.fully_loaded)
+            && self.pools.iter().all(StoragePoolInfo::is_complete)
     }
 }
 
@@ -122,6 +132,32 @@ pub struct PaliaState {
     cache: Mutex<Option<Session>>,
     #[cfg(not(windows))]
     cache: Mutex<()>,
+    /// The storage returned by the latest successful [`read_storage_onto`].
+    latest: Mutex<Option<StorageSnapshot>>,
+}
+
+/// Reads the storage and, if the game was updating it, keeps the latest known amounts of the items
+/// that were not loaded (see [`merge::fill_incomplete_pools`]).
+///
+/// `load_saved` gives the storage saved by an earlier run; it is used when this run has not read
+/// the storage yet.
+pub fn read_storage_onto(
+    state: &PaliaState,
+    load_saved: impl FnOnce() -> Option<StorageSnapshot>,
+) -> StorageSnapshot {
+    let mut snapshot = read_storage(state);
+    if !snapshot.error.is_empty() {
+        return snapshot;
+    }
+    if let Ok(mut latest) = state.latest.lock() {
+        if !snapshot.is_complete() {
+            if let Some(previous) = latest.take().or_else(load_saved) {
+                merge::fill_incomplete_pools(&mut snapshot, &previous);
+            }
+        }
+        *latest = Some(snapshot.clone());
+    }
+    snapshot
 }
 
 /// Returns `true` for the Palia client executable names.
@@ -396,19 +432,81 @@ fn read_storage_from(
     if offsets.item_size == 0 {
         return Err("The storage item size could not be resolved".into());
     }
-    let component = session.component;
-    let assets = &session.assets;
+    let mut reader = PoolReader {
+        process: &process,
+        ue: &ue,
+        offsets: &offsets,
+        assets: &session.assets,
+        asset_info: HashMap::new(),
+    };
 
-    struct AssetInfo {
-        display_name: String,
-        description: String,
-        category: String,
-        unlimited_storage: bool,
+    // The game refills the item array when it syncs the storage, so an incomplete pool is read
+    // again until it is complete or the attempts run out; then the fullest read is used.
+    let mut pools: Vec<(StoragePoolInfo, Vec<StorageItem>)> = offsets
+        .pools
+        .iter()
+        .map(|(name, offset)| reader.read(name, session.component + offset))
+        .collect();
+    for _ in 1..READ_ATTEMPTS {
+        if pools.iter().all(|(info, _)| info.is_complete()) || !process.is_alive() {
+            break;
+        }
+        std::thread::sleep(READ_RETRY_DELAY);
+        // Definitions that were not loaded yet may be by now.
+        reader.asset_info.clear();
+        for (best, (name, offset)) in pools.iter_mut().zip(&offsets.pools) {
+            if best.0.is_complete() {
+                continue;
+            }
+            let read = reader.read(name, session.component + offset);
+            if read.0.is_complete() || read.1.len() >= best.1.len() {
+                *best = read;
+            }
+        }
     }
-    let mut asset_info: HashMap<String, AssetInfo> = HashMap::new();
+    for (info, items) in pools {
+        snapshot.pools.push(info);
+        snapshot.items.extend(items);
+    }
 
-    for (pool_name, pool_offset) in &offsets.pools {
-        let pool = component + pool_offset;
+    if !process.is_alive() {
+        return Err("The Palia client exited while reading.".into());
+    }
+    Ok(())
+}
+
+/// How many times an incomplete pool is read before giving up.
+#[cfg(windows)]
+const READ_ATTEMPTS: u32 = 10;
+
+/// The pause between the attempts, giving the game time to finish the update.
+#[cfg(windows)]
+const READ_RETRY_DELAY: Duration = Duration::from_millis(150);
+
+#[cfg(windows)]
+struct AssetInfo {
+    display_name: String,
+    description: String,
+    category: String,
+    unlimited_storage: bool,
+}
+
+/// Reads storage pools, remembering the item definitions between the reads.
+#[cfg(windows)]
+struct PoolReader<'a> {
+    process: &'a process::Process,
+    ue: &'a unreal::Unreal<'a>,
+    offsets: &'a Offsets,
+    /// Loaded item definition assets by asset name.
+    assets: &'a HashMap<String, u64>,
+    asset_info: HashMap<String, AssetInfo>,
+}
+
+#[cfg(windows)]
+impl PoolReader<'_> {
+    /// Reads the pool at the address `pool` once.
+    fn read(&mut self, pool_name: &str, pool: u64) -> (StoragePoolInfo, Vec<StorageItem>) {
+        let (process, ue, offsets) = (self.process, self.ue, self.offsets);
         let item_count = process
             .read_i32(pool + offsets.pool_item_count)
             .unwrap_or(0);
@@ -427,9 +525,8 @@ fn read_storage_from(
         let fully_loaded = process
             .read_u8(pool + offsets.pool_fully_loaded)
             .is_some_and(|v| v & 1 == 1);
-        let pool_index = snapshot.pools.len();
-        snapshot.pools.push(StoragePoolInfo {
-            name: pool_name.clone(),
+        let mut info = StoragePoolInfo {
+            name: pool_name.to_string(),
             item_count,
             item_count_unlimited,
             item_capacity,
@@ -437,15 +534,20 @@ fn read_storage_from(
             amount_total: 0,
             fully_loaded,
             consistent: item_count + item_count_unlimited == 0,
-        });
+        };
 
         if data == 0 || count == 0 {
-            continue;
+            return (info, Vec::new());
         }
         let item_size = offsets.item_size as usize;
-        let bytes = process
-            .read_bytes(data, count * item_size)
-            .ok_or("The storage items could not be read")?;
+        let bytes = process.read_bytes(data, count * item_size);
+        // The game may have moved the array during the read, leaving something else in its place.
+        let unchanged = process.read_u64(pool + offsets.pool_items) == Some(data)
+            && process.read_i32(pool + offsets.pool_items + 8) == Some(count as i32);
+        let Some(bytes) = bytes.filter(|_| unchanged) else {
+            info.consistent = false;
+            return (info, Vec::new());
+        };
 
         // Aggregate the stacks per item type, star quality and ingredient value, preserving the
         // first-seen order.
@@ -470,8 +572,9 @@ fn read_storage_from(
                 continue;
             }
 
-            if !asset_info.contains_key(&asset_name) {
-                let asset = assets
+            if !self.asset_info.contains_key(&asset_name) {
+                let asset = self
+                    .assets
                     .get(&asset_name)
                     .copied()
                     .filter(|&o| ue.object_name(o) == asset_name)
@@ -479,7 +582,7 @@ fn read_storage_from(
                         ue.object_by_index(weak_index)
                             .filter(|&o| ue.object_name(o) == asset_name)
                     });
-                let info = match asset {
+                let definition = match asset {
                     Some(asset) => AssetInfo {
                         display_name: ue
                             .ftext(asset + offsets.asset_display_name)
@@ -491,7 +594,7 @@ fn read_storage_from(
                             .read_u8(asset + offsets.asset_category)
                             .and_then(|v| offsets.category_names.get(&(v as i64)).cloned())
                             .unwrap_or_default(),
-                        unlimited_storage: offsets.unlimited_storage.applies(&process, asset),
+                        unlimited_storage: offsets.unlimited_storage.applies(process, asset),
                     },
                     None => AssetInfo {
                         display_name: String::new(),
@@ -500,7 +603,7 @@ fn read_storage_from(
                         unlimited_storage: false,
                     },
                 };
-                asset_info.insert(asset_name.clone(), info);
+                self.asset_info.insert(asset_name.clone(), definition);
             }
 
             let quality_stars = item[at(offsets.item_quality_stars)];
@@ -516,20 +619,20 @@ fn read_storage_from(
         }
 
         let amount_total: i64 = totals.values().map(|(amount, _)| amount).sum();
-        let info = &mut snapshot.pools[pool_index];
         info.amount_total = amount_total;
         info.consistent = amount_total == (item_count as i64 + item_count_unlimited as i64);
 
+        let mut items = Vec::with_capacity(order.len());
         for key in order {
             let (amount, stacks) = totals[&key];
             let (asset_name, quality_stars, ingredient_value) = key;
-            let info = &asset_info[&asset_name];
-            snapshot.items.push(StorageItem {
-                pool: pool_name.clone(),
-                display_name: info.display_name.trim().to_string(),
-                description: info.description.trim().to_string(),
-                game_category: info.category.clone(),
-                unlimited_storage: info.unlimited_storage,
+            let definition = &self.asset_info[&asset_name];
+            items.push(StorageItem {
+                pool: pool_name.to_string(),
+                display_name: definition.display_name.trim().to_string(),
+                description: definition.description.trim().to_string(),
+                game_category: definition.category.clone(),
+                unlimited_storage: definition.unlimited_storage,
                 asset_name,
                 quality_stars,
                 ingredient_value,
@@ -537,12 +640,8 @@ fn read_storage_from(
                 stacks,
             });
         }
+        (info, items)
     }
-
-    if !process.is_alive() {
-        return Err("The Palia client exited while reading.".into());
-    }
-    Ok(())
 }
 
 /// Scans the whole object array for the reflection types, the player's storage component and the
